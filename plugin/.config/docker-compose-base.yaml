@@ -1,0 +1,26 @@
+services:
+  grafana:
+    user: root
+    container_name: 'canardayetis-incidentlens-panel'
+
+    build:
+      context: .
+      args:
+        grafana_image: ${GRAFANA_IMAGE:-grafana}
+        grafana_repository: ${GRAFANA_REPOSITORY:-}
+        grafana_version: ${GRAFANA_VERSION:-13.2.4}
+        development: ${DEVELOPMENT:-false}
+        anonymous_auth_enabled: ${ANONYMOUS_AUTH_ENABLED:-true}
+    ports:
+      - 3000:3000/tcp
+    volumes:
+      - ../dist:/var/lib/grafana/plugins/canardayetis-incidentlens-panel
+      - ../provisioning:/etc/grafana/provisioning
+      - ..:/root/canardayetis-incidentlens-panel
+
+    environment:
+      NODE_ENV: development
+      GF_LOG_FILTERS: plugin.canardayetis-incidentlens-panel:debug
+      GF_LOG_LEVEL: debug
+      GF_DATAPROXY_LOGGING: 1
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: canardayetis-incidentlens-panel

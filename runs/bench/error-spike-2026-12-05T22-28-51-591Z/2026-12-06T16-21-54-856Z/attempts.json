@@ -1,0 +1,142 @@
+[
+  {
+    "arm": "raw",
+    "phase": "first",
+    "startedAt": "2026-12-06T16:21:54.867Z",
+    "wallMs": 7103,
+    "exitCode": 0,
+    "timedOut": false,
+    "cwdWasEmpty": true,
+    "promptChars": 14155,
+    "promptSha256": "0761a286535c14919d6b082ff0f7705ec48ed46231819abb239068d63f493bff",
+    "ok": true,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 649,
+      "cache_creation_input_tokens": 11770,
+      "cache_read_input_tokens": 0
+    },
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 2,
+        "outputTokens": 649,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 11770
+      }
+    ],
+    "modelMatches": true,
+    "subtype": "success",
+    "isError": false,
+    "numTurns": 2,
+    "durationMs": 6160,
+    "durationApiMs": 6099,
+    "stopReason": "tool_use",
+    "notionalCostUsd": 0.107148
+  },
+  {
+    "arm": "summary",
+    "phase": "first",
+    "startedAt": "2026-12-06T16:22:01.978Z",
+    "wallMs": 9298,
+    "exitCode": 0,
+    "timedOut": false,
+    "cwdWasEmpty": true,
+    "promptChars": 3993,
+    "promptSha256": "fb1cdb00e8ffb167caaec5b5114ddbf15d9fc1d67a77467ada75d3e8ec71f20d",
+    "ok": true,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 908,
+      "cache_creation_input_tokens": 2802,
+      "cache_read_input_tokens": 1709
+    },
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 2,
+        "outputTokens": 908,
+        "cacheReadInputTokens": 1709,
+        "cacheCreationInputTokens": 2802
+      }
+    ],
+    "modelMatches": true,
+    "subtype": "success",
+    "isError": false,
+    "numTurns": 2,
+    "durationMs": 8611,
+    "durationApiMs": 8276,
+    "stopReason": "tool_use",
+    "notionalCostUsd": 0.0409258
+  },
+  {
+    "arm": "summary",
+    "phase": "follow_up",
+    "startedAt": "2026-12-06T16:22:11.279Z",
+    "wallMs": 6925,
+    "exitCode": 0,
+    "timedOut": false,
+    "cwdWasEmpty": true,
+    "promptChars": 7963,
+    "promptSha256": "2e0a6831be1366dbf659e965b38aae74eaf8b247edde9f90551335b2ac9b99ba",
+    "ok": true,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 629,
+      "cache_creation_input_tokens": 5032,
+      "cache_read_input_tokens": 1709
+    },
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 2,
+        "outputTokens": 629,
+        "cacheReadInputTokens": 1709,
+        "cacheCreationInputTokens": 5032
+      }
+    ],
+    "modelMatches": true,
+    "subtype": "success",
+    "isError": false,
+    "numTurns": 2,
+    "durationMs": 6169,
+    "durationApiMs": 6007,
+    "stopReason": "tool_use",
+    "notionalCostUsd": 0.0531858
+  },
+  {
+    "arm": "selected",
+    "phase": "first",
+    "startedAt": "2026-12-06T16:22:18.207Z",
+    "wallMs": 8475,
+    "exitCode": 0,
+    "timedOut": false,
+    "cwdWasEmpty": true,
+    "promptChars": 2309,
+    "promptSha256": "273d41b6de7796f3df347a71fcad7cd17edf970c4ab52bd8d35938667aeb3c16",
+    "ok": true,
+    "usage": {
+      "input_tokens": 2,
+      "output_tokens": 860,
+      "cache_creation_input_tokens": 1871,
+      "cache_read_input_tokens": 1709
+    },
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 2,
+        "outputTokens": 860,
+        "cacheReadInputTokens": 1709,
+        "cacheCreationInputTokens": 1871
+      }
+    ],
+    "modelMatches": true,
+    "subtype": "success",
+    "isError": false,
+    "numTurns": 2,
+    "durationMs": 7798,
+    "durationApiMs": 7471,
+    "stopReason": "tool_use",
+    "notionalCostUsd": 0.0325178
+  }
+]

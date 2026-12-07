@@ -1,0 +1,12 @@
+{
+  "imports": {
+    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.17.0",
+    "@anthropic-ai/sdk/": "npm:/@anthropic-ai/sdk@1.17.0/",
+    "zod": "npm:zod@4.1.12",
+    "zod/": "npm:/zod@4.1.12/"
+  },
+  "tasks": {
+    "start": "deno run --allow-net --allow-env --allow-read --allow-write=../runs main.ts",
+    "test": "deno test --allow-read --allow-write --allow-env"
+  }
+}

@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+ui
+tests
+docs
+scripts
+uploads
+*.db
+*.db-*
+*.sqlite3*
+.env
+.env.*

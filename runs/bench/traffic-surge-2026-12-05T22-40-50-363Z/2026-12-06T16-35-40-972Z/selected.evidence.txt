@@ -1,0 +1,22 @@
+window 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z, step 15s (frame)
+thresholds: errorRatio 0.05, p95 500 ms, traffic change ±100% vs the previous window of equal length
+endpoints: GET /api/tasks, GET /api/tasks/{id}, GET /health, POST /api/tasks, POST /auth/login, POST /auth/register
+evidence:
+E1 | GET /api/tasks | traffic | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | mean 5.21 req/s | n=25/25 | threshold change ±100% vs previous BREACH
+E2 | GET /api/tasks | traffic | previous 2026-12-05T22:41:00Z..2026-12-05T22:47:00Z | mean 2 req/s | n=25/25
+E3 | GET /api/tasks | traffic | detail 2026-12-05T22:50:15Z..2026-12-05T22:52:30Z | mean 9.96 req/s | n=10/10 | threshold change ±100% vs previous BREACH
+E4 | GET /api/tasks | errorRatio | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E5 | GET /api/tasks | errorRatio | previous 2026-12-05T22:41:00Z..2026-12-05T22:47:00Z | whole-window error ratio 0.000 | n=25/25
+E6 | GET /api/tasks | p95 | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | max 10 ms | n=25/25 | threshold 500 ms
+E7 | GET /api/tasks | p95 | previous 2026-12-05T22:41:00Z..2026-12-05T22:47:00Z | max 21 ms | n=25/25
+E8 | GET /api/tasks/{id} | errorRatio | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E9 | GET /api/tasks/{id} | p95 | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | max 23 ms | n=25/25 | threshold 500 ms
+E10 | GET /health | errorRatio | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E11 | GET /health | p95 | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | max 17 ms | n=25/25 | threshold 500 ms
+E12 | POST /api/tasks | errorRatio | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E13 | POST /api/tasks | p95 | current 2026-12-05T22:47:00Z..2026-12-05T22:53:00Z | max 17 ms | n=25/25 | threshold 500 ms
+gaps (not citable):
+gap | POST /auth/login | errorRatio | current | idle (25 samples)
+gap | POST /auth/login | p95 | current | idle (0 samples)
+gap | POST /auth/register | errorRatio | current | idle (25 samples)
+gap | POST /auth/register | p95 | current | idle (0 samples)

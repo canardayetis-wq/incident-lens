@@ -1,0 +1,80 @@
+{
+  "incident": "traffic-surge-2026-12-05T22-40-50-363Z",
+  "snapshotSha256": "cd1b1fff55656f4fa28c04a79b0a9f3c5b90114282fb665080b0a5b753bb9aba",
+  "responseSha256": "d10cd6e341c11e8157fe44fea6ea9d6b27e8d6c67c7d49133047c1d1b709b0ba",
+  "from": "2026-12-05T22:47:00.000Z",
+  "to": "2026-12-05T22:53:00.000Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "timeoutMs": 300000,
+  "cli": [
+    "claude"
+  ],
+  "cliVersion": null,
+  "subscriptionType": null,
+  "args": [
+    "-p",
+    "--output-format",
+    "json",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--system-prompt",
+    "<system prompt>",
+    "--json-schema",
+    "<answer schema>",
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "isolation": [
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "systemPromptSha256": "a8f592b585cdb6d1d066fc8f4c25d39a0beb2b8b72206d527aad1bcd97add695",
+  "schemaSha256": "970ad058deb7a4327d6fa520515c2679edb0b81b80061464cb1e08274b196cc5",
+  "armOrder": [
+    "raw",
+    "summary",
+    "selected"
+  ],
+  "evidence": [
+    {
+      "arm": "raw",
+      "chars": 14098,
+      "sha256": "1791315226ef4699f7e6a69c6bbed9ce0c4de3a213f90f19fc55ce06bf5c29b7",
+      "items": 34,
+      "gaps": 0
+    },
+    {
+      "arm": "summary",
+      "chars": 3817,
+      "sha256": "d9864335413803b13f1df708d8820e883995043c2af82797151eebd3d0a8d083",
+      "items": 26,
+      "gaps": 6
+    },
+    {
+      "arm": "selected",
+      "chars": 2201,
+      "sha256": "9da69f25aeee7b61e00b63f99f1b17976c905df68c2297744232574198556309",
+      "items": 13,
+      "gaps": 4
+    }
+  ],
+  "stepMs": 15000,
+  "stepSource": "frame",
+  "startedAt": "2026-12-05T23:18:43.619Z",
+  "baselineGaps": []
+}

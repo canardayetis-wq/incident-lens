@@ -1,0 +1,37 @@
+window 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z, step 15s (frame)
+thresholds: errorRatio 0.05, p95 500 ms, traffic change ±100% vs the previous window of equal length
+endpoints: GET /api/tasks, GET /api/tasks/{id}, GET /health, POST /api/tasks, POST /auth/login, POST /auth/register
+evidence:
+E1 | GET /api/tasks | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 2 req/s | n=25/25 | threshold change ±100% vs previous
+E2 | GET /api/tasks | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 2 req/s | n=25/25
+E3 | GET /api/tasks | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | ratio 0.000 | n=25/25 | threshold 0.050
+E4 | GET /api/tasks | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | ratio 0.000 | n=25/25
+E5 | GET /api/tasks | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 975 ms | n=25/25 | threshold 500 ms BREACH
+E6 | GET /api/tasks | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 10 ms | n=25/25
+E7 | GET /api/tasks/{id} | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 1 req/s | n=25/25 | threshold change ±100% vs previous
+E8 | GET /api/tasks/{id} | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 0.997 req/s | n=25/25
+E9 | GET /api/tasks/{id} | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | ratio 0.000 | n=25/25 | threshold 0.050
+E10 | GET /api/tasks/{id} | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | ratio 0.000 | n=25/25
+E11 | GET /api/tasks/{id} | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 975 ms | n=25/25 | threshold 500 ms BREACH
+E12 | GET /api/tasks/{id} | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 21 ms | n=25/25
+E13 | GET /health | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 0.5 req/s | n=25/25 | threshold change ±100% vs previous
+E14 | GET /health | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 0.5 req/s | n=25/25
+E15 | GET /health | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | ratio 0.000 | n=25/25 | threshold 0.050
+E16 | GET /health | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | ratio 0.000 | n=25/25
+E17 | GET /health | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 9 ms | n=25/25 | threshold 500 ms
+E18 | GET /health | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 9 ms | n=25/25
+E19 | POST /api/tasks | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 2 req/s | n=25/25 | threshold change ±100% vs previous
+E20 | POST /api/tasks | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 2 req/s | n=25/25
+E21 | POST /api/tasks | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | ratio 0.000 | n=25/25 | threshold 0.050
+E22 | POST /api/tasks | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | ratio 0.000 | n=25/25
+E23 | POST /api/tasks | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 15 ms | n=25/25 | threshold 500 ms
+E24 | POST /api/tasks | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 14 ms | n=25/25
+E25 | POST /auth/login | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 0 req/s | n=25/25
+E26 | POST /auth/register | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 0 req/s | n=25/25
+gaps (not citable):
+gap | POST /auth/login | errorRatio | current | idle (25 samples)
+gap | POST /auth/login | p95 | current | idle (0 samples)
+gap | POST /auth/login | baseline | previous | inactive
+gap | POST /auth/register | errorRatio | current | idle (25 samples)
+gap | POST /auth/register | p95 | current | idle (0 samples)
+gap | POST /auth/register | baseline | previous | inactive

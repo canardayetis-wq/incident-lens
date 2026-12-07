@@ -1,0 +1,146 @@
+{
+  "uid": "incident-lens",
+  "title": "Incident Lens · Tasks API",
+  "tags": [
+    "mis233"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "refresh": "10s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "canardayetis-incidentlens-panel",
+      "title": "Incident Lens",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 22
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "req",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m])))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "req_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m] offset $__range)))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ],
+      "options": {
+        "endpoint": "POST /api/tasks",
+        "errorRatioThreshold": 0.05,
+        "p95ThresholdMs": 500,
+        "trafficChangeThreshold": 1.0,
+        "minPoints": 4
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Reference: 5xx/s by route (built-in panel)",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "err",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Reference: requests/s by route (built-in panel)",
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "req",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ]
+    }
+  ]
+}

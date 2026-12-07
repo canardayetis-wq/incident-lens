@@ -1,0 +1,79 @@
+{
+  "incident": "error-spike-2026-12-05T22-28-51-591Z",
+  "snapshotSha256": "afdec025bc29c4a3238997acaa10fb27bcb523a99841c97830a21e99592da291",
+  "responseSha256": "18b3ab89866fcf4adf6ba168eb27cc872b109725b25a792ab0134e30cf3bd6a6",
+  "from": "2026-12-05T22:35:00.000Z",
+  "to": "2026-12-05T22:41:00.000Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "timeoutMs": 300000,
+  "cli": [
+    "claude"
+  ],
+  "cliVersion": "2.1.335 (Claude Code)",
+  "subscriptionType": null,
+  "args": [
+    "-p",
+    "--output-format",
+    "json",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--system-prompt",
+    "<system prompt>",
+    "--json-schema",
+    "<answer schema>",
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "isolation": [
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "systemPromptSha256": "a8f592b585cdb6d1d066fc8f4c25d39a0beb2b8b72206d527aad1bcd97add695",
+  "schemaSha256": "970ad058deb7a4327d6fa520515c2679edb0b81b80061464cb1e08274b196cc5",
+  "armOrder": [
+    "raw",
+    "summary",
+    "selected"
+  ],
+  "evidence": [
+    {
+      "arm": "raw",
+      "chars": 14145,
+      "sha256": "088a586370867a0f17f449f418eb47a39a9ed13bd6f7ba25f81e53693cd7c639",
+      "items": 34,
+      "gaps": 0
+    },
+    {
+      "arm": "summary",
+      "chars": 3831,
+      "sha256": "1ba6d204e88a80c300b5bb006f8c12ee71ee98ba2496b1a8e877f0b2b9e24131",
+      "items": 26,
+      "gaps": 6
+    },
+    {
+      "arm": "selected",
+      "chars": 2189,
+      "sha256": "482c1c8f41130ce240db49ce1f89404a8cf31361538c92f39f813fd007678b56",
+      "items": 13,
+      "gaps": 4
+    }
+  ],
+  "stepMs": 15000,
+  "stepSource": "frame",
+  "startedAt": "2026-12-06T04:42:06.602Z"
+}

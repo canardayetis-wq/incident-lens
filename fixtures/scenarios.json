@@ -1,0 +1,66 @@
+[
+  {
+    "incident": "error-spike-2026-12-05T22-28-51-591Z",
+    "snapshotSha256": "afdec025bc29c4a3238997acaa10fb27bcb523a99841c97830a21e99592da291",
+    "verdict": "incident",
+    "injection": {
+      "onset": "2026-12-05T22:37:51.298Z",
+      "resolved": "2026-12-05T22:39:50.812Z"
+    },
+    "expected": [
+      {
+        "endpoint": "POST /api/tasks",
+        "metric": "errorRatio",
+        "from": "2026-12-05T22:38:15Z",
+        "to": "2026-12-05T22:40:45Z"
+      }
+    ]
+  },
+  {
+    "incident": "traffic-surge-2026-12-05T22-40-50-363Z",
+    "snapshotSha256": "cd1b1fff55656f4fa28c04a79b0a9f3c5b90114282fb665080b0a5b753bb9aba",
+    "verdict": "incident",
+    "injection": {
+      "onset": "2026-12-05T22:49:50.046Z",
+      "resolved": "2026-12-05T22:51:50.068Z"
+    },
+    "expected": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "from": "2026-12-05T22:50:15Z",
+        "to": "2026-12-05T22:52:30Z"
+      }
+    ]
+  },
+  {
+    "incident": "db-slowdown-2026-12-05T22-52-49-623Z",
+    "snapshotSha256": "48b742419ab1f5440beeb495f3fe6c04269c5e1962c7884fc31cdb58eb4bad9f",
+    "verdict": "incident",
+    "injection": {
+      "onset": "2026-12-05T23:01:49.302Z",
+      "resolved": "2026-12-05T23:03:49.718Z"
+    },
+    "expected": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "from": "2026-12-05T23:02:15Z",
+        "to": "2026-12-05T23:04:45Z"
+      },
+      {
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "from": "2026-12-05T23:02:15Z",
+        "to": "2026-12-05T23:04:30Z"
+      }
+    ]
+  },
+  {
+    "incident": "normal-2026-12-05T23-04-49-270Z",
+    "snapshotSha256": "26245d9aacde2ebd94b30d96021296d434407041a219028db9dcf89a394673c1",
+    "verdict": "no_incident",
+    "injection": null,
+    "expected": []
+  }
+]

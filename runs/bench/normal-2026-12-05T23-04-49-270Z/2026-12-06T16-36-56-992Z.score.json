@@ -1,0 +1,79 @@
+{
+  "incident": "normal-2026-12-05T23-04-49-270Z",
+  "expectedVerdict": "no_incident",
+  "onsetToleranceSeconds": 30,
+  "arms": [
+    {
+      "arm": "raw",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 10037,
+        "cacheRead": 1709,
+        "output": 902,
+        "total": 12650
+      },
+      "wallMs": 9364,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 0,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 0,
+        "unsupportedNumbers": 0,
+        "qualityPass": true,
+        "expected": []
+      }
+    },
+    {
+      "arm": "summary",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 2791,
+        "cacheRead": 1709,
+        "output": 144,
+        "total": 4646
+      },
+      "wallMs": 3036,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 0,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 0,
+        "unsupportedNumbers": 0,
+        "qualityPass": true,
+        "expected": []
+      }
+    },
+    {
+      "arm": "selected",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 1499,
+        "cacheRead": 1709,
+        "output": 708,
+        "total": 3918
+      },
+      "wallMs": 8028,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 0,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 0,
+        "unsupportedNumbers": 0,
+        "qualityPass": true,
+        "expected": []
+      }
+    }
+  ]
+}

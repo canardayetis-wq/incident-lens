@@ -1,0 +1,79 @@
+{
+  "incident": "normal-2026-12-05T23-04-49-270Z",
+  "snapshotSha256": "26245d9aacde2ebd94b30d96021296d434407041a219028db9dcf89a394673c1",
+  "responseSha256": "fa68c0d0b1bb05b1d2c7773c5157310293869d68a194fa81b6723523708dc8ca",
+  "from": "2026-12-05T23:11:00.000Z",
+  "to": "2026-12-05T23:17:00.000Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "timeoutMs": 300000,
+  "cli": [
+    "claude"
+  ],
+  "cliVersion": "2.1.335 (Claude Code)",
+  "subscriptionType": null,
+  "args": [
+    "-p",
+    "--output-format",
+    "json",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--system-prompt",
+    "<system prompt>",
+    "--json-schema",
+    "<answer schema>",
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "isolation": [
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "systemPromptSha256": "96caa28d101423126e29d1efa7499dae5ff6a9df43912441d41efb1057bcfc93",
+  "schemaSha256": "970ad058deb7a4327d6fa520515c2679edb0b81b80061464cb1e08274b196cc5",
+  "armOrder": [
+    "raw",
+    "summary",
+    "selected"
+  ],
+  "evidence": [
+    {
+      "arm": "raw",
+      "chars": 14108,
+      "sha256": "3761b29dcadff8474c69ad2b2fe9013dec3158f75bb6583db79e679a6214f50f",
+      "items": 34,
+      "gaps": 0
+    },
+    {
+      "arm": "summary",
+      "chars": 3967,
+      "sha256": "73478566a2ac2227d61520979c1cb284a265c57b4feee37e812e970eabfd8537",
+      "items": 26,
+      "gaps": 6
+    },
+    {
+      "arm": "selected",
+      "chars": 1642,
+      "sha256": "a84be60b5916b46d5fb19afa879027e3f9d4e079060cf55d531994ea5d89611e",
+      "items": 8,
+      "gaps": 4
+    }
+  ],
+  "stepMs": 15000,
+  "stepSource": "frame",
+  "startedAt": "2026-12-06T16:36:57.001Z"
+}

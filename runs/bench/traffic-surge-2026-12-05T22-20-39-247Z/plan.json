@@ -1,0 +1,79 @@
+{
+  "incident": "traffic-surge-2026-12-05T22-20-39-247Z",
+  "snapshotSha256": "62d5c0e90f7133f3ada8273972e2ce698ed4939fe920a2d32d59eef8bc8541aa",
+  "responseSha256": "584ce986cb191fac03d5c0bdb92d5ff18dbdd9d75fe634b1a0e96867a87ddf94",
+  "from": "2026-12-05T22:21:00.000Z",
+  "to": "2026-12-05T22:27:00.000Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "timeoutMs": 300000,
+  "cli": [
+    "claude"
+  ],
+  "cliVersion": null,
+  "subscriptionType": null,
+  "args": [
+    "-p",
+    "--output-format",
+    "json",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--system-prompt",
+    "<system prompt>",
+    "--json-schema",
+    "<answer schema>",
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "isolation": [
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "systemPromptSha256": "a8f592b585cdb6d1d066fc8f4c25d39a0beb2b8b72206d527aad1bcd97add695",
+  "schemaSha256": "970ad058deb7a4327d6fa520515c2679edb0b81b80061464cb1e08274b196cc5",
+  "armOrder": [
+    "raw",
+    "summary",
+    "selected"
+  ],
+  "evidence": [
+    {
+      "arm": "raw",
+      "chars": 12973,
+      "sha256": "432c0ba4830a715b3c3cdd9b89bd39db462c4b0e7ee74545dbb6005e7a85f4c5",
+      "items": 36,
+      "gaps": 0
+    },
+    {
+      "arm": "summary",
+      "chars": 2845,
+      "sha256": "9358bee5f68c62420c5ab18b689f55650798ddd4cdb85155e89bb2590da42738",
+      "items": 18,
+      "gaps": 6
+    },
+    {
+      "arm": "selected",
+      "chars": 1827,
+      "sha256": "fb96d93ebb013031f0bb97af1d50fcee5ef25942bf8843ae6679600ee9b675e1",
+      "items": 12,
+      "gaps": 0
+    }
+  ],
+  "stepMs": 15000,
+  "stepSource": "frame",
+  "startedAt": "2026-12-05T22:27:19.834Z"
+}

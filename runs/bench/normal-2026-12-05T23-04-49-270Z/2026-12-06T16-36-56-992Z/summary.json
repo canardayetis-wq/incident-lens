@@ -1,0 +1,83 @@
+[
+  {
+    "arm": "raw",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 2,
+    "cacheCreationTokens": 10037,
+    "cacheReadTokens": 1709,
+    "outputTokens": 902,
+    "totalTokens": 12650,
+    "unresolvedCalls": 0,
+    "wallMs": 9364,
+    "apiMs": 8536,
+    "turns": 2,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "modelMatches": true,
+    "verdict": "no_incident",
+    "verdictState": "no_incident",
+    "accepted": 0,
+    "rejected": 0,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 14108,
+    "notionalCostUsd": 0.098686
+  },
+  {
+    "arm": "summary",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 2,
+    "cacheCreationTokens": 2791,
+    "cacheReadTokens": 1709,
+    "outputTokens": 144,
+    "totalTokens": 4646,
+    "unresolvedCalls": 0,
+    "wallMs": 3036,
+    "apiMs": 1735,
+    "turns": 2,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "modelMatches": true,
+    "verdict": "no_incident",
+    "verdictState": "no_incident",
+    "accepted": 0,
+    "rejected": 0,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 3967,
+    "notionalCostUsd": 0.025558
+  },
+  {
+    "arm": "selected",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 2,
+    "cacheCreationTokens": 1499,
+    "cacheReadTokens": 1709,
+    "outputTokens": 708,
+    "totalTokens": 3918,
+    "unresolvedCalls": 0,
+    "wallMs": 8028,
+    "apiMs": 7033,
+    "turns": 2,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "modelMatches": true,
+    "verdict": "no_incident",
+    "verdictState": "no_incident",
+    "accepted": 0,
+    "rejected": 0,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 1642,
+    "notionalCostUsd": 0.026502
+  }
+]

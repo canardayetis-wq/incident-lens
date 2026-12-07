@@ -1,0 +1,42 @@
+{
+  "runId": "error-spike-2026-12-05T22-28-51-591Z",
+  "scenario": "error-spike",
+  "description": "POST /api/tasks answers HTTP 500 (injected by the proxy)",
+  "source": "scripts/scenario.ts (load generator and proxy fault injection, docs/ARCHITECTURE.md)",
+  "command": "deno run -A scripts/scenario.ts error-spike 540 120 60",
+  "window": {
+    "from": "2026-12-05T22:28:51.766Z",
+    "to": "2026-12-05T22:40:50.324Z"
+  },
+  "injection": {
+    "endpoints": [
+      "POST /api/tasks"
+    ],
+    "symptom": "errorRatio",
+    "rules": [
+      {
+        "method": "POST",
+        "route": "/api/tasks",
+        "status": 500
+      }
+    ],
+    "surge": {},
+    "onset": "2026-12-05T22:37:51.298Z",
+    "resolved": "2026-12-05T22:39:50.812Z"
+  },
+  "baseRatePerSec": {
+    "GET /api/tasks": 2,
+    "POST /api/tasks": 2,
+    "GET /api/tasks/{id}": 1,
+    "GET /health": 0.5
+  },
+  "observedClientCounts": {
+    "POST /auth/register 201": 1,
+    "POST /auth/login 200": 1,
+    "GET /api/tasks 200": 1440,
+    "GET /health 200": 360,
+    "POST /api/tasks 201": 1200,
+    "GET /api/tasks/{id} 200": 719,
+    "POST /api/tasks 500": 240
+  }
+}

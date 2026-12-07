@@ -1,0 +1,114 @@
+{
+  "incident": "error-spike-2026-12-05T22-28-51-591Z",
+  "expectedVerdict": "incident",
+  "onsetToleranceSeconds": 30,
+  "arms": [
+    {
+      "arm": "raw",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 11455,
+        "cacheRead": 0,
+        "output": 975,
+        "total": 12432
+      },
+      "wallMs": 10040,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 1,
+        "endpointMetricMatches": 1,
+        "timedMatches": 1,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 0,
+        "unsupportedNumbers": 0,
+        "qualityPass": true,
+        "expected": [
+          {
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "endpointMetricMatch": true,
+            "bestTime": {
+              "onsetErrorSeconds": 0,
+              "overlapRatio": 1,
+              "timeMatch": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "summary",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 2759,
+        "cacheRead": 1397,
+        "output": 839,
+        "total": 4997
+      },
+      "wallMs": 8417,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 1,
+        "endpointMetricMatches": 1,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 0,
+        "unsupportedNumbers": 0,
+        "qualityPass": false,
+        "expected": [
+          {
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "endpointMetricMatch": true,
+            "bestTime": {
+              "onsetErrorSeconds": -195,
+              "overlapRatio": 0.4166666666666667,
+              "timeMatch": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "selected",
+      "calls": 1,
+      "tokens": {
+        "input": 2,
+        "cacheWrite": 1841,
+        "cacheRead": 1397,
+        "output": 1019,
+        "total": 4259
+      },
+      "wallMs": 10197,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": false,
+        "expectedFindings": 1,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 1,
+        "unsupportedNumbers": 1,
+        "qualityPass": false,
+        "expected": [
+          {
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          }
+        ]
+      }
+    }
+  ]
+}

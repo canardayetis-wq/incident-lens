@@ -1,0 +1,457 @@
+{
+  "arm": "selected",
+  "mode": "live",
+  "status": "complete",
+  "doc": {
+    "arm": "selected",
+    "from": 1796510820000,
+    "to": 1796511180000,
+    "stepMs": 15000,
+    "stepSource": "frame",
+    "thresholds": {
+      "errorRatio": 0.05,
+      "p95Ms": 500,
+      "trafficChange": 1
+    },
+    "endpoints": [
+      "GET /api/tasks",
+      "GET /api/tasks/{id}",
+      "GET /health",
+      "POST /api/tasks",
+      "POST /auth/login",
+      "POST /auth/register"
+    ],
+    "items": [
+      {
+        "id": "E1",
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "mean",
+        "value": 5.20525232059444,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 1,
+        "breach": true
+      },
+      {
+        "id": "E2",
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "window": "previous",
+        "from": 1796510460000,
+        "to": 1796510820000,
+        "stat": "mean",
+        "value": 2.002655966423943,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E3",
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "window": "detail",
+        "from": 1796511015000,
+        "to": 1796511150000,
+        "stat": "mean",
+        "value": 9.957610049930633,
+        "unit": "req/s",
+        "points": 10,
+        "applicable": 10,
+        "threshold": 1,
+        "breach": true
+      },
+      {
+        "id": "E4",
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E5",
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "window": "previous",
+        "from": 1796510460000,
+        "to": 1796510820000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E6",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "max",
+        "value": 9.891304347826088,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E7",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "previous",
+        "from": 1796510460000,
+        "to": 1796510820000,
+        "stat": "max",
+        "value": 21.249999999999993,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E8",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E9",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "max",
+        "value": 22.75,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E10",
+        "endpoint": "GET /health",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E11",
+        "endpoint": "GET /health",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "max",
+        "value": 16.74999999999999,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E12",
+        "endpoint": "POST /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E13",
+        "endpoint": "POST /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796510820000,
+        "to": 1796511180000,
+        "stat": "max",
+        "value": 17.499999999999996,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      }
+    ],
+    "gaps": [
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "phase": "first",
+      "ok": true,
+      "result": {
+        "answer": {
+          "verdict": "incident",
+          "findings": [
+            {
+              "endpoint": "GET /api/tasks",
+              "metric": "traffic",
+              "from": "2026-12-05T22:50:15Z",
+              "to": "2026-12-05T22:52:30Z",
+              "claim": "Traffic on GET /api/tasks went over the ±100% change threshold. It averaged 9.96 req/s from 22:50:15Z to 22:52:30Z, and the mean over the current window was 5.21 req/s. Both values are marked BREACH against the previous window.",
+              "evidence_ids": [
+                "E1",
+                "E3"
+              ]
+            }
+          ],
+          "follow_up": null
+        },
+        "usage": {
+          "input_tokens": 2,
+          "output_tokens": 675,
+          "cache_creation_input_tokens": 1870,
+          "cache_read_input_tokens": 1709
+        },
+        "estimated": false,
+        "provider": "claude-code",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "latencyMs": 7235,
+        "fallbackRan": false,
+        "stopReason": "tool_use"
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 675,
+        "cache_creation_input_tokens": 1870,
+        "cache_read_input_tokens": 1709
+      },
+      "providerCalled": true,
+      "estimated": false,
+      "latencyMs": 7235
+    }
+  ],
+  "first": {
+    "verdict": "incident",
+    "verdictState": "incident",
+    "findings": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "from": "2026-12-05T22:50:15Z",
+        "to": "2026-12-05T22:52:30Z",
+        "claim": "Traffic on GET /api/tasks went over the ±100% change threshold. It averaged 9.96 req/s from 22:50:15Z to 22:52:30Z, and the mean over the current window was 5.21 req/s. Both values are marked BREACH against the previous window.",
+        "evidence_ids": [
+          "E1",
+          "E3"
+        ],
+        "status": "accepted",
+        "cited": [
+          {
+            "id": "E1",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "current",
+            "from": 1796510820000,
+            "to": 1796511180000,
+            "stat": "mean",
+            "value": 5.20525232059444,
+            "unit": "req/s",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 1,
+            "breach": true
+          },
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "detail",
+            "from": 1796511015000,
+            "to": 1796511150000,
+            "stat": "mean",
+            "value": 9.957610049930633,
+            "unit": "req/s",
+            "points": 10,
+            "applicable": 10,
+            "threshold": 1,
+            "breach": true
+          }
+        ],
+        "support": [
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "detail",
+            "from": 1796511015000,
+            "to": 1796511150000,
+            "stat": "mean",
+            "value": 9.957610049930633,
+            "unit": "req/s",
+            "points": 10,
+            "applicable": 10,
+            "threshold": 1,
+            "breach": true
+          }
+        ],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511015000,
+          "to": 1796511150000
+        }
+      }
+    ],
+    "accepted": 1,
+    "rejected": 0,
+    "unsupportedNumbers": 0
+  },
+  "final": {
+    "verdict": "incident",
+    "verdictState": "incident",
+    "findings": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "from": "2026-12-05T22:50:15Z",
+        "to": "2026-12-05T22:52:30Z",
+        "claim": "Traffic on GET /api/tasks went over the ±100% change threshold. It averaged 9.96 req/s from 22:50:15Z to 22:52:30Z, and the mean over the current window was 5.21 req/s. Both values are marked BREACH against the previous window.",
+        "evidence_ids": [
+          "E1",
+          "E3"
+        ],
+        "status": "accepted",
+        "cited": [
+          {
+            "id": "E1",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "current",
+            "from": 1796510820000,
+            "to": 1796511180000,
+            "stat": "mean",
+            "value": 5.20525232059444,
+            "unit": "req/s",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 1,
+            "breach": true
+          },
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "detail",
+            "from": 1796511015000,
+            "to": 1796511150000,
+            "stat": "mean",
+            "value": 9.957610049930633,
+            "unit": "req/s",
+            "points": 10,
+            "applicable": 10,
+            "threshold": 1,
+            "breach": true
+          }
+        ],
+        "support": [
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "traffic",
+            "window": "detail",
+            "from": 1796511015000,
+            "to": 1796511150000,
+            "stat": "mean",
+            "value": 9.957610049930633,
+            "unit": "req/s",
+            "points": 10,
+            "applicable": 10,
+            "threshold": 1,
+            "breach": true
+          }
+        ],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511015000,
+          "to": 1796511150000
+        }
+      }
+    ],
+    "accepted": 1,
+    "rejected": 0,
+    "unsupportedNumbers": 0
+  },
+  "followUp": {
+    "status": "none"
+  },
+  "totals": {
+    "calls": 1,
+    "input": 3581,
+    "output": 675,
+    "total": 4256,
+    "estimated": false,
+    "latencyMs": 7235,
+    "fallbackRan": false,
+    "unresolvedCalls": 0,
+    "complete": true
+  }
+}

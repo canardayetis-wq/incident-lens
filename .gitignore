@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.eslintcache
+.DS_Store
+runs/ai-calls.jsonl
+.env
+.env.*

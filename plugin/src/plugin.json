@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Incident Lens",
+  "id": "canardayetis-incidentlens-panel",
+  "info": {
+    "keywords": ["panel", "incident", "observability", "llm", "tokens"],
+    "description": "Token-budgeted incident investigation panel that selects relevant evidence and links AI findings to the chart.",
+    "author": {
+      "name": "Can Arda Yetiş"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

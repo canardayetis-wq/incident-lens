@@ -1,0 +1,33 @@
+{
+  "runId": "normal-2026-12-05T23-04-49-270Z",
+  "scenario": "normal",
+  "description": "steady traffic, nothing injected",
+  "source": "scripts/scenario.ts (load generator and proxy fault injection, docs/ARCHITECTURE.md)",
+  "command": "deno run -A scripts/scenario.ts normal 540 120 60",
+  "window": {
+    "from": "2026-12-05T23:04:49.425Z",
+    "to": "2026-12-05T23:16:47.974Z"
+  },
+  "injection": {
+    "endpoints": [],
+    "symptom": null,
+    "rules": [],
+    "surge": {},
+    "onset": "2026-12-05T23:13:48.940Z",
+    "resolved": "2026-12-05T23:15:48.461Z"
+  },
+  "baseRatePerSec": {
+    "GET /api/tasks": 2,
+    "POST /api/tasks": 2,
+    "GET /api/tasks/{id}": 1,
+    "GET /health": 0.5
+  },
+  "observedClientCounts": {
+    "POST /auth/register 201": 1,
+    "POST /auth/login 200": 1,
+    "GET /api/tasks 200": 1440,
+    "GET /health 200": 360,
+    "POST /api/tasks 201": 1440,
+    "GET /api/tasks/{id} 200": 719
+  }
+}

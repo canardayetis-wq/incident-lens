@@ -1,0 +1,190 @@
+{
+  "run": "runs/bench/error-spike-2026-12-05T22-28-51-591Z/2026-12-06T13-27-36-635Z",
+  "replayedAt": "2026-12-06T15:00:59.971Z",
+  "arms": [
+    {
+      "arm": "raw",
+      "source": "arm-raw.json",
+      "evidenceMatches": true,
+      "itemsMatch": true,
+      "before": {
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "findings": [
+          {
+            "status": "accepted",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Errors began at 22:38:15 (0.511 err/s) and reached 2 err/s from 22:39:00 to 22:40:00, equal to the 2 req/s traffic, so every request failed (well above the 0.05 threshold). Errors fell back to 0 by 22:41:00. The previous window had 0 errors throughout.",
+            "evidence_ids": [
+              "E21",
+              "E19",
+              "E22"
+            ],
+            "support": [
+              "E21"
+            ],
+            "denominator": [
+              "E19"
+            ],
+            "baseline": [
+              "E22"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "findings": [
+          {
+            "status": "accepted",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Errors began at 22:38:15 (0.511 err/s) and reached 2 err/s from 22:39:00 to 22:40:00, equal to the 2 req/s traffic, so every request failed (well above the 0.05 threshold). Errors fell back to 0 by 22:41:00. The previous window had 0 errors throughout.",
+            "evidence_ids": [
+              "E21",
+              "E19",
+              "E22"
+            ],
+            "support": [
+              "E21"
+            ],
+            "denominator": [
+              "E19"
+            ],
+            "baseline": [
+              "E22"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "arm": "summary",
+      "source": "arm-summary.json",
+      "evidenceMatches": false,
+      "itemsMatch": true,
+      "before": {
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "findings": [
+          {
+            "status": "accepted",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:35:00Z",
+            "to": "2026-12-05T22:41:00Z",
+            "claim": "Error ratio of 0.319 (31.9%) breaches the 0.050 threshold, up from 0.000 in the previous window.",
+            "evidence_ids": [
+              "E21",
+              "E22"
+            ],
+            "support": [
+              "E21"
+            ],
+            "denominator": [],
+            "baseline": [
+              "E22"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "findings": [
+          {
+            "status": "accepted",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:35:00Z",
+            "to": "2026-12-05T22:41:00Z",
+            "claim": "Error ratio of 0.319 (31.9%) breaches the 0.050 threshold, up from 0.000 in the previous window.",
+            "evidence_ids": [
+              "E21",
+              "E22"
+            ],
+            "support": [
+              "E21"
+            ],
+            "denominator": [],
+            "baseline": [
+              "E22"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "arm": "selected",
+      "source": "arm-selected.json",
+      "evidenceMatches": false,
+      "itemsMatch": true,
+      "before": {
+        "verdictState": "unsupported_verdict",
+        "accepted": 0,
+        "rejected": 1,
+        "findings": [
+          {
+            "status": "rejected",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Error ratio breached the 0.050 threshold: 0.319 over the current window, up from 0.000 in the previous window, peaking at 0.723 between 22:38:15Z and 22:40:45Z.",
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "unsupported number(s): 0.723",
+            "support": [
+              "E11"
+            ],
+            "denominator": [],
+            "baseline": [
+              "E10"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "verdictState": "unsupported_verdict",
+        "accepted": 0,
+        "rejected": 1,
+        "findings": [
+          {
+            "status": "rejected",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Error ratio breached the 0.050 threshold: 0.319 over the current window, up from 0.000 in the previous window, peaking at 0.723 between 22:38:15Z and 22:40:45Z.",
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "unsupported number(s): 0.723",
+            "support": [
+              "E11"
+            ],
+            "denominator": [],
+            "baseline": [
+              "E10"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "runId": "db-slowdown-2026-12-05T22-52-49-623Z",
+  "scenario": "db-slowdown",
+  "description": "read routes delayed 900 ms by the proxy, standing in for a slow database",
+  "source": "scripts/scenario.ts (load generator and proxy fault injection, docs/ARCHITECTURE.md)",
+  "command": "deno run -A scripts/scenario.ts db-slowdown 540 120 60",
+  "window": {
+    "from": "2026-12-05T22:52:49.780Z",
+    "to": "2026-12-05T23:04:49.231Z"
+  },
+  "injection": {
+    "endpoints": [
+      "GET /api/tasks",
+      "GET /api/tasks/{id}"
+    ],
+    "symptom": "p95",
+    "rules": [
+      {
+        "method": "GET",
+        "route": "/api/tasks",
+        "delayMs": 900
+      },
+      {
+        "method": "GET",
+        "route": "/api/tasks/{id}",
+        "delayMs": 900
+      }
+    ],
+    "surge": {},
+    "onset": "2026-12-05T23:01:49.302Z",
+    "resolved": "2026-12-05T23:03:49.718Z"
+  },
+  "baseRatePerSec": {
+    "GET /api/tasks": 2,
+    "POST /api/tasks": 2,
+    "GET /api/tasks/{id}": 1,
+    "GET /health": 0.5
+  },
+  "observedClientCounts": {
+    "POST /auth/register 201": 1,
+    "POST /auth/login 200": 1,
+    "GET /api/tasks 200": 1440,
+    "POST /api/tasks 201": 1440,
+    "GET /health 200": 360,
+    "GET /api/tasks/{id} 200": 719
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "runId": "traffic-surge-2026-12-05T22-40-50-363Z",
+  "scenario": "traffic-surge",
+  "description": "GET /api/tasks request rate ×6 from the load generator",
+  "source": "scripts/scenario.ts (load generator and proxy fault injection, docs/ARCHITECTURE.md)",
+  "command": "deno run -A scripts/scenario.ts traffic-surge 540 120 60",
+  "window": {
+    "from": "2026-12-05T22:40:50.532Z",
+    "to": "2026-12-05T22:52:49.582Z"
+  },
+  "injection": {
+    "endpoints": [
+      "GET /api/tasks"
+    ],
+    "symptom": "traffic",
+    "rules": [],
+    "surge": {
+      "GET /api/tasks": 6
+    },
+    "onset": "2026-12-05T22:49:50.046Z",
+    "resolved": "2026-12-05T22:51:50.068Z"
+  },
+  "baseRatePerSec": {
+    "GET /api/tasks": 2,
+    "POST /api/tasks": 2,
+    "GET /api/tasks/{id}": 1,
+    "GET /health": 0.5
+  },
+  "observedClientCounts": {
+    "POST /auth/register 201": 1,
+    "POST /auth/login 200": 1,
+    "GET /api/tasks 200": 2641,
+    "GET /health 200": 360,
+    "POST /api/tasks 201": 1440,
+    "GET /api/tasks/{id} 200": 719
+  }
+}

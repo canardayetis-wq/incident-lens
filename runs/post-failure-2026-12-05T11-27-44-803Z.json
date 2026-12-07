@@ -1,0 +1,30 @@
+{
+  "runId": "post-failure-2026-12-05T11-27-44-803Z",
+  "scenario": "single-endpoint error spike",
+  "source": "scripts/demo-post-failure.ts via proxy fault injection (docs/ARCHITECTURE.md)",
+  "command": "deno run -A scripts/demo-post-failure.ts 180 120 60",
+  "window": {
+    "from": "2026-12-05T11:27:44.997Z",
+    "to": "2026-12-05T11:33:45.382Z"
+  },
+  "expected": {
+    "endpoint": "POST /api/tasks",
+    "symptom": "5xx error rate",
+    "onset": "2026-12-05T11:30:45.147Z",
+    "resolved": "2026-12-05T11:32:45.237Z",
+    "unaffected": [
+      "GET /api/tasks",
+      "GET /api/tasks/{id}",
+      "GET /health"
+    ]
+  },
+  "observedClientCounts": {
+    "POST /auth/register 201": 1,
+    "POST /auth/login 200": 1,
+    "GET /api/tasks 200": 703,
+    "GET /health 200": 177,
+    "POST /api/tasks 201": 468,
+    "GET /api/tasks/{id} 200": 352,
+    "POST /api/tasks 500": 235
+  }
+}

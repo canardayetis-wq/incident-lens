@@ -1,0 +1,85 @@
+{
+  "incident": "post-failure-2026-12-05T13-12-01-641Z",
+  "snapshotSha256": "7b4dc6c7bfb7b836b8b0635413d414c1e500cd186367910a3541b027e6207e5f",
+  "responseSha256": "e926d5f63a2f6fcf32f3d04bb01c0d0fd28d0ad359b06c574be576bf29b8416f",
+  "from": "2026-12-05T13:13:00.000Z",
+  "to": "2026-12-05T13:19:00.000Z",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "timeoutMs": 300000,
+  "cli": [
+    "claude"
+  ],
+  "cliVersion": null,
+  "subscriptionType": null,
+  "args": [
+    "-p",
+    "--output-format",
+    "json",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "medium",
+    "--system-prompt",
+    "<system prompt>",
+    "--json-schema",
+    "<answer schema>",
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "isolation": [
+    "--no-session-persistence",
+    "--safe-mode",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    ""
+  ],
+  "systemPromptSha256": "a8f592b585cdb6d1d066fc8f4c25d39a0beb2b8b72206d527aad1bcd97add695",
+  "schemaSha256": "970ad058deb7a4327d6fa520515c2679edb0b81b80061464cb1e08274b196cc5",
+  "armOrder": [
+    "raw",
+    "summary",
+    "selected"
+  ],
+  "evidence": [
+    {
+      "arm": "raw",
+      "chars": 9693,
+      "sha256": "3c78617ab159d278aa317cdac0fa88a97935747400cd18e1f1eba03b1a28a0e5",
+      "items": 32,
+      "gaps": 0
+    },
+    {
+      "arm": "summary",
+      "chars": 2572,
+      "sha256": "9872eec4a41c33b6a23c5ef0f909077bbec7b7c940078bb1e407edc345d0c598",
+      "items": 14,
+      "gaps": 10
+    },
+    {
+      "arm": "selected",
+      "chars": 1874,
+      "sha256": "906c303ddc1aaac76131d54cc1afe2e206f21e9a07e085126aec9269e1649e4a",
+      "items": 10,
+      "gaps": 5
+    }
+  ],
+  "stepMs": 15000,
+  "stepSource": "frame",
+  "startedAt": "2026-12-05T23:18:43.724Z",
+  "baselineGaps": [
+    "GET /api/tasks (sparse)",
+    "GET /api/tasks/{id} (sparse)",
+    "GET /health (sparse)",
+    "POST /api/tasks (sparse)"
+  ]
+}

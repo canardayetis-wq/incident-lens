@@ -1,0 +1,126 @@
+{
+  "run": "runs/bench/error-spike-2026-12-05T22-28-51-591Z/2026-12-06T04-42-06-576Z",
+  "replayedAt": "2026-12-06T11:55:52.463Z",
+  "arms": [
+    {
+      "arm": "raw",
+      "source": "raw.json",
+      "evidenceMatches": true,
+      "before": {
+        "verdictState": "unsupported_verdict",
+        "accepted": 0,
+        "rejected": 1,
+        "findings": [
+          {
+            "status": "rejected",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Errors began at 22:38:15 at 0.511 err/s. From 22:39:00 to 22:40:00 they held at 2 err/s while traffic was 2 req/s, so nearly every request failed, far above the 0.05 threshold. Errors then fell to 0.156 err/s by 22:40:45. The previous window had 0 errors.",
+            "evidence_ids": [
+              "E21",
+              "E19",
+              "E22"
+            ],
+            "reason": "cites E19 (POST /api/tasks traffic), not POST /api/tasks errorRatio",
+            "support": [],
+            "denominator": [],
+            "baseline": []
+          }
+        ]
+      },
+      "after": {
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "findings": [
+          {
+            "status": "accepted",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Errors began at 22:38:15 at 0.511 err/s. From 22:39:00 to 22:40:00 they held at 2 err/s while traffic was 2 req/s, so nearly every request failed, far above the 0.05 threshold. Errors then fell to 0.156 err/s by 22:40:45. The previous window had 0 errors.",
+            "evidence_ids": [
+              "E21",
+              "E19",
+              "E22"
+            ],
+            "support": [
+              "E21"
+            ],
+            "denominator": [
+              "E19"
+            ],
+            "baseline": [
+              "E22"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "arm": "summary",
+      "source": "summary.json holds the run-level summary: the arm's record was overwritten",
+      "evidenceMatches": true,
+      "before": null,
+      "after": null
+    },
+    {
+      "arm": "selected",
+      "source": "selected.json",
+      "evidenceMatches": true,
+      "before": {
+        "verdictState": "unsupported_verdict",
+        "accepted": 0,
+        "rejected": 1,
+        "findings": [
+          {
+            "status": "rejected",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Error ratio breached the 0.050 threshold: 31.9% over the current window, peaking at 72.3% between 22:38:15 and 22:40:45.",
+            "evidence_ids": [
+              "E9",
+              "E11"
+            ],
+            "reason": "unsupported number(s): 31.9",
+            "support": [
+              "E11"
+            ],
+            "denominator": [],
+            "baseline": []
+          }
+        ]
+      },
+      "after": {
+        "verdictState": "unsupported_verdict",
+        "accepted": 0,
+        "rejected": 1,
+        "findings": [
+          {
+            "status": "rejected",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "from": "2026-12-05T22:38:15Z",
+            "to": "2026-12-05T22:40:45Z",
+            "claim": "Error ratio breached the 0.050 threshold: 31.9% over the current window, peaking at 72.3% between 22:38:15 and 22:40:45.",
+            "evidence_ids": [
+              "E9",
+              "E11"
+            ],
+            "reason": "unsupported number(s): 72.3%",
+            "support": [
+              "E11"
+            ],
+            "denominator": [],
+            "baseline": []
+          }
+        ]
+      }
+    }
+  ]
+}

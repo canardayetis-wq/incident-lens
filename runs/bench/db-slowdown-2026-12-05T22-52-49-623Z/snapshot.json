@@ -1,0 +1,3808 @@
+{
+  "version": 1,
+  "incident": "db-slowdown-2026-12-05T22-52-49-623Z",
+  "runRecord": "runs/db-slowdown-2026-12-05T22-52-49-623Z.json",
+  "from": 1796511540000,
+  "to": 1796511900000,
+  "requestIntervalMs": 15000,
+  "maxDataPoints": 800,
+  "panelOptions": {
+    "endpoint": "POST /api/tasks",
+    "errorRatioThreshold": 0.05,
+    "p95ThresholdMs": 500,
+    "trafficChangeThreshold": 1,
+    "minPoints": 4
+  },
+  "queries": [
+    {
+      "refId": "req",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m]))",
+      "legendFormat": "{{method}} {{route}}"
+    },
+    {
+      "refId": "err",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m]))",
+      "legendFormat": "{{method}} {{route}}"
+    },
+    {
+      "refId": "p95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m])))",
+      "legendFormat": "{{method}} {{route}}"
+    },
+    {
+      "refId": "req_prev",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m] offset $__range))",
+      "legendFormat": "{{method}} {{route}}"
+    },
+    {
+      "refId": "err_prev",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m] offset $__range))",
+      "legendFormat": "{{method}} {{route}}"
+    },
+    {
+      "refId": "p95_prev",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m] offset $__range)))",
+      "legendFormat": "{{method}} {{route}}"
+    }
+  ],
+  "response": {
+    "results": {
+      "err": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum by (method, route) (rate(tasks_http_errors_total[1m]))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "err_prev": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum by (method, route) (rate(tasks_http_errors_total[1m] offset 360s))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "err_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "p95": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m])))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.009326923076923076,
+                  0.008875,
+                  0.0090625,
+                  0.009204545454545453,
+                  0.009027777777777779,
+                  0.008653846153846154,
+                  0.00903846153846154,
+                  0.009305555555555555,
+                  0.009264705882352939,
+                  0.008928571428571428,
+                  0.008269230769230767,
+                  0.008833333333333334,
+                  0.008541666666666668,
+                  0.9109999999999999,
+                  0.9595454545454545,
+                  0.9738235294117646,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.965,
+                  0.9349999999999999,
+                  0.5449999999999998,
+                  0.009963235294117648
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.00971875,
+                  0.009703947368421053,
+                  0.009821428571428571,
+                  0.009965277777777778,
+                  0.009967948717948719,
+                  0.009851190476190477,
+                  0.013749999999999993,
+                  0.016562499999999994,
+                  0.01656249999999999,
+                  0.009839743589743589,
+                  0.00971875,
+                  0.00984375,
+                  0.009847560975609756,
+                  0.9134615384615383,
+                  0.9598214285714286,
+                  0.9738372093023255,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.975,
+                  0.96484375,
+                  0.9338235294117646,
+                  0.02424999999999999,
+                  0.019374999999999996
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.004976190476190476,
+                  0.00475,
+                  0.00475,
+                  0.00496590909090909,
+                  0.007249999999999998,
+                  0.007124999999999997,
+                  0.00949999999999999,
+                  0.009249999999999994,
+                  0.009499999999999998,
+                  0.007124999999999998,
+                  0.00725,
+                  0.008083333333333331,
+                  0.0072499999999999995,
+                  0.004965909090909091,
+                  0.007124999999999996,
+                  0.008083333333333331,
+                  0.008562499999999999,
+                  0.007249999999999998,
+                  0.004965909090909091,
+                  0.004750000000000001,
+                  0.00475,
+                  0.008166666666666666,
+                  0.0089,
+                  0.009214285714285713,
+                  0.009083333333333332
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.009679487179487179,
+                  0.009671052631578947,
+                  0.0096875,
+                  0.00969512195121951,
+                  0.009583333333333333,
+                  0.009602272727272728,
+                  0.009744897959183674,
+                  0.009788135593220339,
+                  0.009795081967213114,
+                  0.009631147540983606,
+                  0.009625,
+                  0.009642857142857142,
+                  0.009631147540983606,
+                  0.009726923076923076,
+                  0.009756849315068494,
+                  0.009788690476190477,
+                  0.009796511627906977,
+                  0.009789156626506024,
+                  0.00978395061728395,
+                  0.009711538461538462,
+                  0.009722222222222222,
+                  0.009789634146341463,
+                  0.013874999999999992,
+                  0.015464285714285713,
+                  0.013750000000000005
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              ],
+              "entities": [
+                null,
+                {
+                  "NaN": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              ],
+              "entities": [
+                null,
+                {
+                  "NaN": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "p95_prev": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m] offset 360s)))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.009891304347826087,
+                  0.009759615384615384,
+                  0.00975,
+                  0.008611111111111113,
+                  0.0064999999999999945,
+                  0.008055555555555559,
+                  0.008749999999999997,
+                  0.008833333333333334,
+                  0.009078947368421051,
+                  0.009326923076923078,
+                  0.009416666666666665,
+                  0.009134615384615383,
+                  0.008875,
+                  0.008749999999999999,
+                  0.008928571428571428,
+                  0.008875,
+                  0.008977272727272726,
+                  0.008815789473684211,
+                  0.00881578947368421,
+                  0.008676470588235292,
+                  0.008499999999999999,
+                  0.00881578947368421,
+                  0.009375,
+                  0.009416666666666667,
+                  0.009326923076923076
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.021249999999999995,
+                  0.019499999999999997,
+                  0.016749999999999994,
+                  0.00985,
+                  0.009725609756097561,
+                  0.00983974358974359,
+                  0.009835526315789473,
+                  0.009835526315789473,
+                  0.009835526315789473,
+                  0.009967948717948719,
+                  0.009967948717948717,
+                  0.009835526315789473,
+                  0.009703947368421052,
+                  0.00983108108108108,
+                  0.009967948717948719,
+                  0.01374999999999998,
+                  0.009967105263157895,
+                  0.009835526315789473,
+                  0.009703947368421053,
+                  0.009732142857142858,
+                  0.00971153846153846,
+                  0.009835526315789473,
+                  0.00982638888888889,
+                  0.00983974358974359,
+                  0.00971875
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.008624999999999999,
+                  0.007124999999999996,
+                  0.008624999999999999,
+                  0.008849999999999998,
+                  0.0089,
+                  0.008083333333333333,
+                  0.0089,
+                  0.009041666666666667,
+                  0.0093125,
+                  0.009041666666666667,
+                  0.009083333333333332,
+                  0.008849999999999998,
+                  0.008624999999999999,
+                  0.008083333333333331,
+                  0.008166666666666666,
+                  0.00808333333333333,
+                  0.008624999999999999,
+                  0.007124999999999995,
+                  0.007249999999999996,
+                  0.00475,
+                  0.00475,
+                  0.00475,
+                  0.004976190476190476,
+                  0.00496590909090909,
+                  0.004976190476190476
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.013750000000000004,
+                  0.01149999999999997,
+                  0.011499999999999976,
+                  0.009801587301587303,
+                  0.0096484375,
+                  0.0097265625,
+                  0.009722222222222222,
+                  0.009717741935483871,
+                  0.009708333333333333,
+                  0.009698275862068966,
+                  0.009663461538461537,
+                  0.009550000000000001,
+                  0.00951086956521739,
+                  0.009567307692307693,
+                  0.00965686274509804,
+                  0.009663461538461537,
+                  0.00965686274509804,
+                  0.009575471698113206,
+                  0.00955,
+                  0.009521276595744681,
+                  0.009451219512195122,
+                  0.009423076923076923,
+                  0.009527027027027025,
+                  0.00951388888888889,
+                  0.009679487179487179
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  null,
+                  0.0975,
+                  0.0975,
+                  0.0975,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              ],
+              "entities": [
+                null,
+                {
+                  "NaN": [
+                    0,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "p95_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  null,
+                  0.0975,
+                  0.0975,
+                  0.0975,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              ],
+              "entities": [
+                null,
+                {
+                  "NaN": [
+                    0,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "req": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum by (method, route) (rate(tasks_http_requests_total[1m]))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  1.9999555565431881,
+                  1.9999555565431881,
+                  1.9996889372764237,
+                  2.000355618776671,
+                  1.9998222380232873,
+                  2.000266702226964,
+                  1.9998222380232873,
+                  1.9999555565431881,
+                  1.999600079984003,
+                  1.9996889372764237,
+                  2.0002222469163238,
+                  2.000311159513702,
+                  2.0004000800160036,
+                  1.9777338281371528,
+                  1.9779096384203392,
+                  1.9777777777777776,
+                  1.9998666755549632,
+                  1.9999555565431881,
+                  1.999600079984003,
+                  1.9999999999999998,
+                  1.9996445076430858,
+                  2.0222671614924774,
+                  2.0223121027601225,
+                  2.022222222222222,
+                  2.000311159513702
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.9999777782715941,
+                  0.9999777782715941,
+                  0.9998444686382119,
+                  1.0001778093883356,
+                  0.9999111190116436,
+                  1.000133351113482,
+                  0.9999111190116436,
+                  0.9999777782715941,
+                  0.9998000399920015,
+                  0.9998444686382119,
+                  1.0001111234581619,
+                  1.000155579756851,
+                  1.0002000400080018,
+                  0.9999777782715941,
+                  1.0000666711114075,
+                  0.9999999999999999,
+                  0.9999333377774816,
+                  0.9999777782715941,
+                  0.9998000399920015,
+                  0.9999999999999999,
+                  0.9998222538215429,
+                  1.0000222227160604,
+                  1.0000444464198408,
+                  0.9999999999999999,
+                  1.000155579756851
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.4888780249327793,
+                  0.5110997533388147,
+                  0.4888128513342369,
+                  0.5112019914651493,
+                  0.48884543596124796,
+                  0.5111792683468908,
+                  0.48884543596124796,
+                  0.5110997533388147,
+                  0.4887911306627563,
+                  0.511031617303975,
+                  0.4889432159128792,
+                  0.5111906296535016,
+                  0.48898668622613417,
+                  0.5110997533388147,
+                  0.5111451874569416,
+                  0.5111111111111111,
+                  0.5110770393084906,
+                  0.4888780249327793,
+                  0.5110089093292453,
+                  0.4888888888888888,
+                  0.5110202630643441,
+                  0.48889975332785174,
+                  0.4889106182497,
+                  0.4888888888888888,
+                  0.4889649501033494
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  1.9999555565431881,
+                  1.9999555565431881,
+                  1.9996889372764237,
+                  2.000355618776671,
+                  1.9998222380232873,
+                  2.000266702226964,
+                  1.9998222380232873,
+                  1.9999555565431881,
+                  1.999600079984003,
+                  1.9996889372764237,
+                  2.0002222469163238,
+                  2.000311159513702,
+                  2.0004000800160036,
+                  2.0221772849492234,
+                  2.0223570460252906,
+                  2.022222222222222,
+                  1.9998666755549632,
+                  1.9999555565431881,
+                  1.999600079984003,
+                  1.9999999999999998,
+                  1.9996445076430858,
+                  1.9778217293717637,
+                  1.977865682919241,
+                  1.9777777777777776,
+                  2.000311159513702
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "req_prev": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 15000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum by (method, route) (rate(tasks_http_requests_total[1m] offset 360s))\nStep: 15s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  1.9998666755549632,
+                  2.000133342222815,
+                  1.9999555565431881,
+                  1.9998222380232873,
+                  1.9999555565431881,
+                  2.000177793581652,
+                  1.9999999999999998,
+                  1.9998222380232873,
+                  1.9995112305880784,
+                  2.000044445432121,
+                  1.9997333688841485,
+                  1.9998222380232873,
+                  1.9998222380232873,
+                  2.000355618776671,
+                  1.9999555565431881,
+                  1.9997778024663921,
+                  1.9999999999999998,
+                  2.0004000800160036,
+                  2.000133342222815,
+                  1.9999999999999998,
+                  1.9996445076430858,
+                  1.9999999999999998,
+                  1.9999999999999998,
+                  2.000311159513702,
+                  1.9999555565431881
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/api/tasks/{id}"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /api/tasks/{id}"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.9999333377774816,
+                  0.9778429673089317,
+                  0.9777560498655586,
+                  0.9776908719224959,
+                  0.9999777782715941,
+                  1.000088896790826,
+                  0.9999999999999999,
+                  0.9999111190116436,
+                  0.9997556152940392,
+                  1.0000222227160604,
+                  0.9998666844420743,
+                  0.9999111190116436,
+                  0.9999111190116436,
+                  1.0001778093883356,
+                  0.9999777782715941,
+                  0.9998889012331961,
+                  0.9999999999999999,
+                  1.0002000400080018,
+                  1.0000666711114075,
+                  0.9999999999999999,
+                  0.9998222538215429,
+                  0.9999999999999999,
+                  0.9999999999999999,
+                  1.000155579756851,
+                  0.9999777782715941
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "GET",
+                    "route": "/health"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GET /health"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0.488856298468991,
+                  0.5111451874569416,
+                  0.4888780249327793,
+                  0.5110656830503956,
+                  0.4888780249327793,
+                  0.5111565472486443,
+                  0.4888888888888888,
+                  0.5110656830503956,
+                  0.4887694119215303,
+                  0.5111224693882086,
+                  0.488823712393903,
+                  0.5110656830503956,
+                  0.48884543596124796,
+                  0.5112019914651493,
+                  0.4888780249327793,
+                  0.5110543272969669,
+                  0.4888888888888888,
+                  0.5112133537818675,
+                  0.48892148365446586,
+                  0.5111111111111111,
+                  0.4888019907571987,
+                  0.5111111111111111,
+                  0.4888888888888888,
+                  0.5111906296535016,
+                  0.4888780249327793
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/api/tasks"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /api/tasks"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  1.9998666755549632,
+                  2.000133342222815,
+                  1.9999555565431881,
+                  1.9998222380232873,
+                  1.9999555565431881,
+                  2.000177793581652,
+                  1.9999999999999998,
+                  1.9998222380232873,
+                  1.9995112305880784,
+                  2.000044445432121,
+                  1.9997333688841485,
+                  1.9998222380232873,
+                  1.9998222380232873,
+                  2.000355618776671,
+                  1.9999555565431881,
+                  1.9997778024663921,
+                  1.9999999999999998,
+                  2.0004000800160036,
+                  2.000133342222815,
+                  1.9999999999999998,
+                  1.9996445076430858,
+                  1.9999999999999998,
+                  1.9999999999999998,
+                  2.000311159513702,
+                  1.9999555565431881
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/login"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/login"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0.022223703802475722,
+                  0.022221728406035424,
+                  0.022220247089147636,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "schema": {
+              "refId": "req_prev",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "resultType": "matrix"
+                }
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 15000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "method": "POST",
+                    "route": "/auth/register"
+                  },
+                  "config": {
+                    "displayNameFromDS": "POST /auth/register"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1796511540000,
+                  1796511555000,
+                  1796511570000,
+                  1796511585000,
+                  1796511600000,
+                  1796511615000,
+                  1796511630000,
+                  1796511645000,
+                  1796511660000,
+                  1796511675000,
+                  1796511690000,
+                  1796511705000,
+                  1796511720000,
+                  1796511735000,
+                  1796511750000,
+                  1796511765000,
+                  1796511780000,
+                  1796511795000,
+                  1796511810000,
+                  1796511825000,
+                  1796511840000,
+                  1796511855000,
+                  1796511870000,
+                  1796511885000,
+                  1796511900000
+                ],
+                [
+                  0,
+                  0.022223703802475722,
+                  0.022221728406035424,
+                  0.022220247089147636,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "responseSha256": "42127a18e68db2e8e6d5330f0a8aaddc09402d3663df52452b15ecbead4e7b79",
+  "grafanaVersion": "13.2.4",
+  "pluginVersion": "1.2.3",
+  "takenAt": "2026-12-05T23:18:18.340Z"
+}

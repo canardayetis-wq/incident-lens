@@ -1,0 +1,79 @@
+# Can Arda Yetiş — local stack for the Incident Lens panel (docs/ARCHITECTURE.md)
+name: mis233-incident-lens
+
+services:
+  tasks-api:
+    # Snapshot of the Assignment 5 Tasks API (demo-api/SOURCE.md).
+    build: ../demo-api
+    environment:
+      APP_ENV: development # dev JWT secret is accepted only outside production
+      WELCOME_TASK: "false"
+    volumes:
+      - tasks-data:/data
+
+  proxy:
+    image: denoland/deno:2.6.3
+    working_dir: /proxy
+    command: ["run", "--allow-net", "--allow-env", "main.ts"]
+    environment:
+      UPSTREAM: http://tasks-api:8000
+      PORT: "8080"
+      ADMIN_PORT: "9091"
+    volumes:
+      - ../proxy:/proxy:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9091:9091"
+    depends_on: [tasks-api]
+
+  ai-proxy:
+    # The only component that talks to the model provider (docs/EVIDENCE.md). The credential comes
+    # from the host shell (export ANTHROPIC_API_KEY before `up`); nothing is stored in the project.
+    image: denoland/deno:2.6.3
+    working_dir: /ai-proxy
+    command: ["run", "--frozen", "--allow-net", "--allow-env", "--allow-read", "--allow-write=/runs", "main.ts"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_EFFORT: ${AI_EFFORT:-medium}
+      AI_PROXY_HOST: 0.0.0.0
+      AI_ALLOWED_ORIGIN: http://localhost:3000
+      AI_LOG_PATH: /runs/ai-calls.jsonl
+      DENO_DIR: /deno-dir
+    volumes:
+      - ../ai-proxy:/ai-proxy:ro
+      - ../runs:/runs
+      - ai-proxy-deno:/deno-dir
+    ports:
+      - "127.0.0.1:8787:8787"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on: [proxy]
+
+  grafana:
+    # Grafana 13.2.4 with the panel built from ../plugin inside the image (grafana/Dockerfile).
+    build:
+      context: ./grafana
+      additional_contexts:
+        plugin: ../plugin
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: canardayetis-incidentlens-panel
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/incident-lens.json
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [prometheus]
+
+volumes:
+  tasks-data:
+  ai-proxy-deno:

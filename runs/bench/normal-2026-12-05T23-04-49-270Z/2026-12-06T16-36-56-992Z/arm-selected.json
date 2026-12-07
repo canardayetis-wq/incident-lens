@@ -1,0 +1,238 @@
+{
+  "arm": "selected",
+  "mode": "live",
+  "status": "complete",
+  "doc": {
+    "arm": "selected",
+    "from": 1796512260000,
+    "to": 1796512620000,
+    "stepMs": 15000,
+    "stepSource": "frame",
+    "thresholds": {
+      "errorRatio": 0.05,
+      "p95Ms": 500,
+      "trafficChange": 1
+    },
+    "endpoints": [
+      "GET /api/tasks",
+      "GET /api/tasks/{id}",
+      "GET /health",
+      "POST /api/tasks",
+      "POST /auth/login",
+      "POST /auth/register"
+    ],
+    "items": [
+      {
+        "id": "E1",
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E2",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "max",
+        "value": 13.625000000000004,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E3",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E4",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "max",
+        "value": 23.083333333333336,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E5",
+        "endpoint": "GET /health",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E6",
+        "endpoint": "GET /health",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "max",
+        "value": 16.374999999999996,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E7",
+        "endpoint": "POST /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E8",
+        "endpoint": "POST /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796512260000,
+        "to": 1796512620000,
+        "stat": "max",
+        "value": 19.312499999999993,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      }
+    ],
+    "gaps": [
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "phase": "first",
+      "ok": true,
+      "result": {
+        "answer": {
+          "verdict": "no_incident",
+          "findings": [],
+          "follow_up": null
+        },
+        "usage": {
+          "input_tokens": 2,
+          "output_tokens": 708,
+          "cache_creation_input_tokens": 1499,
+          "cache_read_input_tokens": 1709
+        },
+        "estimated": false,
+        "provider": "claude-code",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "latencyMs": 8028,
+        "fallbackRan": false,
+        "stopReason": "tool_use"
+      },
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 708,
+        "cache_creation_input_tokens": 1499,
+        "cache_read_input_tokens": 1709
+      },
+      "providerCalled": true,
+      "estimated": false,
+      "latencyMs": 8028
+    }
+  ],
+  "first": {
+    "verdict": "no_incident",
+    "verdictState": "no_incident",
+    "findings": [],
+    "accepted": 0,
+    "rejected": 0,
+    "unsupportedNumbers": 0
+  },
+  "final": {
+    "verdict": "no_incident",
+    "verdictState": "no_incident",
+    "findings": [],
+    "accepted": 0,
+    "rejected": 0,
+    "unsupportedNumbers": 0
+  },
+  "followUp": {
+    "status": "none"
+  },
+  "totals": {
+    "calls": 1,
+    "input": 3210,
+    "output": 708,
+    "total": 3918,
+    "estimated": false,
+    "latencyMs": 8028,
+    "fallbackRan": false,
+    "unresolvedCalls": 0,
+    "complete": true
+  }
+}
