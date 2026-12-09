@@ -117,3 +117,19 @@ The panel accepts the model's `follow_up` only if no follow-up has been made yet
 - `mode: "mock"` returns a deterministic answer built from the BREACH lines, labelled `provider: "mock"` with estimated tokens. On a first call with a `detail` breach it asks one follow-up for that range, so the follow-up path can be shown without a credential. `mode: "live"` without a credential answers 503. A refusal or an answer that does not parse answers 502 and is logged with its usage.
 - The SDK call is `client.beta.messages.parse` with `betaZodOutputFormat(AnswerSchema)`, beta `server-side-fallback-2026-07-01` (SDK 1.17.0, pinned in `ai-proxy/deno.json`). A follow-up call sends one user message: the original evidence, the first answer as JSON and the follow-up items.
 - Every call is appended to `runs/ai-calls.jsonl`: time, arm, mode, model, effort, usage, latency, fallback flag and an evidence SHA-256. Never the key, and not the evidence text.
+
+## Browser provider (1.3.0)
+
+- The panel's third provider runs `Qwen2.5-3B-Instruct-q4f16_1-MLC` (q4 weights, f16 activations, about 2.5 GB of GPU memory) on WebGPU in the Grafana browser tab through WebLLM 0.2.89 (`plugin/src/evidence/browser.ts`). It implements the same `ProxyCall` as the ai-proxy, so `investigate`, validation, the follow-up rule, `sumTokens` and Show on chart are shared.
+- Same instructions as the Claude runs: `plugin/src/evidence/instructions.ts` is a copy of the ai-proxy's `SYSTEM_PROMPT` and `userMessage`, and of the benchmark's answer schema; `bench/runner_test.ts` checks byte equality. The schema constrains the output grammar (`response_format: json_object` with the schema).
+- Fixed settings for every arm and call: temperature 0, top_p 1, seed 233, max_tokens 1,536, context window 16,384 tokens. Each call starts a fresh chat (`resetChat`), so no KV cache is shared between calls or arms.
+- Nothing leaves the browser: evidence, prompt and answer stay in the tab. The only network traffic is the one-time model download (huggingface.co and its CDN for weights, raw.githubusercontent.com for the WebGPU model library), cached by the browser afterwards. There is no credential.
+- Usage is the runtime's own `prompt_tokens` and `completion_tokens` (Qwen tokenizer), so it is not comparable token-for-token with Claude's counts. There is no cache-read or cache-write split. An answer without usage, invalid JSON, a truncated answer (`finish_reason: length`) or a runtime error is a failed call with whatever usage is known; the run is then incomplete, as for the ai-proxy.
+- Model loading is measured separately (`loadMs`, `fromCache`) and is never part of an investigation's latency.
+- Prefill step (1.3.1): the compiled model library prefills 1,024 tokens per GPU step. After loading, the panel lowers the pipeline's step to 256 (`applyPrefillChunk`; it never raises it) and records `prefillChunk: {compiled, applied}` with each browser result. Two raw-evidence runs (about 13,000 prompt tokens) at 1,024 crashed a 16 GB Mac; at 256 every run completed, and raw's answer and token counts were the same. The step changes speed and memory per step, not the prompt or the output.
+- Unsupported: no `navigator.gpu`, no adapter, or no `shader-f16` feature. The panel states which and keeps Mock and Server available.
+- Size limit (1.3.2): a prompt may use at most 14,848 tokens, the 16,384-token context window minus the 1,536 reserved for the answer.
+  - The panel estimates the size before the model loads or runs, at 0.8 tokens per character of system prompt plus user message. That is above the measured 0.37–0.77.
+  - A larger request is refused with the estimate and a suggestion. In the panel, nothing is called. In `browserCall`, for example a follow-up turn, it becomes a failed call with `providerCalled: false` and no usage.
+  - The 6-minute raw evidence (about 13,500 estimated, 12,966 measured) still runs.
+

@@ -5,6 +5,6 @@ export interface PanelOptions {
   trafficChangeThreshold: number;
   minPoints: number;
   aiProxyUrl?: string;
-  aiMode?: 'mock' | 'live';
+  aiMode?: 'mock' | 'live' | 'browser';
   aiArm?: 'selected' | 'summary' | 'raw';
 }

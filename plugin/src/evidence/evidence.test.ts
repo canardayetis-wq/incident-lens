@@ -1406,6 +1406,16 @@ describe('regression S3-F2: failed calls', () => {
       providerCalled: null,
     });
   });
+
+  // Self-review 1.3 (engineer finding 3): a 200 without an answer used to reach the validator and crash it.
+  it('regression 1.3.2: proxyCall rejects a 200 body without an answer or usage as a failed call', async () => {
+    for (const body of [{}, { answer: { verdict: 'incident' }, usage: { input_tokens: 1, output_tokens: 1 } }, { answer: { verdict: 'incident', findings: [] } }]) {
+      const f = jest.fn().mockResolvedValue({ ok: true, status: 200, json: async () => body });
+      await expect(
+        proxyCall('http://x', f as unknown as typeof fetch)({ mode: 'live', arm: 'selected', evidence: 'e' })
+      ).rejects.toMatchObject({ message: 'ai-proxy answer is malformed: no answer or usage', status: 200 });
+    }
+  });
 });
 
 // review S3-F3 at the evidence level.

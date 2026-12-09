@@ -1,0 +1,113 @@
+[
+  {
+    "arm": "selected",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 1852,
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 0,
+    "outputTokens": 266,
+    "totalTokens": 2118,
+    "unresolvedCalls": 0,
+    "wallMs": 25008,
+    "apiMs": 25006,
+    "turns": null,
+    "models": [
+      "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+    ],
+    "modelMatches": true,
+    "verdict": "incident",
+    "verdictState": "incident",
+    "accepted": 1,
+    "rejected": 1,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 2296,
+    "notionalCostUsd": null,
+    "tokenSource": "runtime (WebLLM usage)",
+    "prefillTokensPerS": [
+      297.83538644622956
+    ],
+    "decodeTokensPerS": [
+      14.13386099747808
+    ],
+    "timeToFirstTokenS": [
+      6.218200000000186
+    ]
+  },
+  {
+    "arm": "summary",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 2827,
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 0,
+    "outputTokens": 309,
+    "totalTokens": 3136,
+    "unresolvedCalls": 0,
+    "wallMs": 38739,
+    "apiMs": 38738,
+    "turns": null,
+    "models": [
+      "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+    ],
+    "modelMatches": true,
+    "verdict": "incident",
+    "verdictState": "incident",
+    "accepted": 2,
+    "rejected": 0,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 3969,
+    "notionalCostUsd": null,
+    "tokenSource": "runtime (WebLLM usage)",
+    "prefillTokensPerS": [
+      276.04456552519775
+    ],
+    "decodeTokensPerS": [
+      10.823461610098818
+    ],
+    "timeToFirstTokenS": [
+      10.241099999999628
+    ]
+  },
+  {
+    "arm": "raw",
+    "status": "complete",
+    "complete": true,
+    "calls": 1,
+    "inputTokens": 12919,
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 0,
+    "outputTokens": 292,
+    "totalTokens": 13211,
+    "unresolvedCalls": 0,
+    "wallMs": 174944,
+    "apiMs": 174942,
+    "turns": null,
+    "models": [
+      "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+    ],
+    "modelMatches": true,
+    "verdict": "incident",
+    "verdictState": "incident",
+    "accepted": 1,
+    "rejected": 1,
+    "unsupportedNumbers": 0,
+    "followUp": "none",
+    "evidenceChars": 14098,
+    "notionalCostUsd": null,
+    "tokenSource": "runtime (WebLLM usage)",
+    "prefillTokensPerS": [
+      160.89680759511606
+    ],
+    "decodeTokensPerS": [
+      3.076096929822724
+    ],
+    "timeToFirstTokenS": [
+      80.29370000000019
+    ]
+  }
+]

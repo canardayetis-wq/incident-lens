@@ -1,0 +1,959 @@
+[
+  {
+    "name": "error-spike",
+    "incident": "error-spike-2026-12-05T22-28-51-591Z",
+    "loadMs": 2149.7999999998137,
+    "fromCache": true,
+    "rows": [
+      {
+        "arm": "summary",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2841,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 163,
+        "totalTokens": 3004,
+        "unresolvedCalls": 0,
+        "wallMs": 24739,
+        "apiMs": 24737,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 3983,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          289.82106787994746
+        ],
+        "decodeTokensPerS": [
+          10.86351535309486
+        ],
+        "timeToFirstTokenS": [
+          9.802600000000092
+        ]
+      },
+      {
+        "arm": "selected",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 1855,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 151,
+        "totalTokens": 2006,
+        "unresolvedCalls": 0,
+        "wallMs": 15688,
+        "apiMs": 15687,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 2299,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          342.491045382389
+        ],
+        "decodeTokensPerS": [
+          14.631006027972877
+        ],
+        "timeToFirstTokenS": [
+          5.416199999999721
+        ]
+      },
+      {
+        "arm": "raw",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 12966,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 27,
+        "totalTokens": 12993,
+        "unresolvedCalls": 0,
+        "wallMs": 91727,
+        "apiMs": 91726,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "insufficient_evidence",
+        "verdictState": "insufficient_evidence",
+        "accepted": 0,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 14145,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          155.6346438924265
+        ],
+        "decodeTokensPerS": [
+          3.0907858917514766
+        ],
+        "timeToFirstTokenS": [
+          83.3105
+        ]
+      }
+    ],
+    "score": {
+      "incident": "error-spike-2026-12-05T22-28-51-591Z",
+      "expectedVerdict": "incident",
+      "onsetToleranceSeconds": 30,
+      "arms": [
+        {
+          "arm": "summary",
+          "calls": 1,
+          "tokens": {
+            "input": 2841,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 163,
+            "total": 3004
+          },
+          "wallMs": 24739,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.4166666666666667,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "selected",
+          "calls": 1,
+          "tokens": {
+            "input": 1855,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 151,
+            "total": 2006
+          },
+          "wallMs": 15688,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.4166666666666667,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "raw",
+          "calls": 1,
+          "tokens": {
+            "input": 12966,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 27,
+            "total": 12993
+          },
+          "wallMs": 91727,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "allMatch": true,
+    "highlighted": {
+      "summary": [
+        "highlight-Error ratio"
+      ],
+      "selected": [
+        "highlight-Error ratio"
+      ],
+      "raw": null
+    }
+  },
+  {
+    "name": "traffic-surge",
+    "incident": "traffic-surge-2026-12-05T22-40-50-363Z",
+    "loadMs": 2086.600000000093,
+    "fromCache": true,
+    "rows": [
+      {
+        "arm": "selected",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 1852,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 266,
+        "totalTokens": 2118,
+        "unresolvedCalls": 0,
+        "wallMs": 25008,
+        "apiMs": 25006,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 1,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 2296,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          297.83538644622956
+        ],
+        "decodeTokensPerS": [
+          14.13386099747808
+        ],
+        "timeToFirstTokenS": [
+          6.218200000000186
+        ]
+      },
+      {
+        "arm": "summary",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2827,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 309,
+        "totalTokens": 3136,
+        "unresolvedCalls": 0,
+        "wallMs": 38739,
+        "apiMs": 38738,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 2,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 3969,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          276.04456552519775
+        ],
+        "decodeTokensPerS": [
+          10.823461610098818
+        ],
+        "timeToFirstTokenS": [
+          10.241099999999628
+        ]
+      },
+      {
+        "arm": "raw",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 12919,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 292,
+        "totalTokens": 13211,
+        "unresolvedCalls": 0,
+        "wallMs": 174944,
+        "apiMs": 174942,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 1,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 14098,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          160.89680759511606
+        ],
+        "decodeTokensPerS": [
+          3.076096929822724
+        ],
+        "timeToFirstTokenS": [
+          80.29370000000019
+        ]
+      }
+    ],
+    "score": {
+      "incident": "traffic-surge-2026-12-05T22-40-50-363Z",
+      "expectedVerdict": "incident",
+      "onsetToleranceSeconds": 30,
+      "arms": [
+        {
+          "arm": "selected",
+          "calls": 1,
+          "tokens": {
+            "input": 1852,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 266,
+            "total": 2118
+          },
+          "wallMs": 25008,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 1,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "traffic",
+                "from": "2026-12-05T22:50:15Z",
+                "to": "2026-12-05T22:52:30Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.375,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "summary",
+          "calls": 1,
+          "tokens": {
+            "input": 2827,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 309,
+            "total": 3136
+          },
+          "wallMs": 38739,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 1,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "traffic",
+                "from": "2026-12-05T22:50:15Z",
+                "to": "2026-12-05T22:52:30Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.375,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "raw",
+          "calls": 1,
+          "tokens": {
+            "input": 12919,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 292,
+            "total": 13211
+          },
+          "wallMs": 174944,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 1,
+            "rejectedFindings": 1,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "traffic",
+                "from": "2026-12-05T22:50:15Z",
+                "to": "2026-12-05T22:52:30Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "allMatch": true,
+    "highlighted": {
+      "selected": [
+        "highlight-Requests/s"
+      ],
+      "summary": [
+        "highlight-Requests/s"
+      ],
+      "raw": [
+        "highlight-Error ratio"
+      ]
+    }
+  },
+  {
+    "name": "db-slowdown",
+    "incident": "db-slowdown-2026-12-05T22-52-49-623Z",
+    "loadMs": 1981.3999999999069,
+    "fromCache": true,
+    "rows": [
+      {
+        "arm": "summary",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2828,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 276,
+        "totalTokens": 3104,
+        "unresolvedCalls": 0,
+        "wallMs": 35182,
+        "apiMs": 35180,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 1,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 3975,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          292.013010480665
+        ],
+        "decodeTokensPerS": [
+          10.80176599054087
+        ],
+        "timeToFirstTokenS": [
+          9.6845
+        ]
+      },
+      {
+        "arm": "selected",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2243,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 281,
+        "totalTokens": 2524,
+        "unresolvedCalls": 0,
+        "wallMs": 29385,
+        "apiMs": 29383,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 1,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 2921,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          334.93108751808677
+        ],
+        "decodeTokensPerS": [
+          12.365415698776285
+        ],
+        "timeToFirstTokenS": [
+          6.696900000000372
+        ]
+      },
+      {
+        "arm": "raw",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 12890,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 366,
+        "totalTokens": 13256,
+        "unresolvedCalls": 0,
+        "wallMs": 196255,
+        "apiMs": 196254,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "no_incident",
+        "verdictState": "no_incident",
+        "accepted": 0,
+        "rejected": 3,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 14069,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          166.52671016084233
+        ],
+        "decodeTokensPerS": [
+          3.072556097298204
+        ],
+        "timeToFirstTokenS": [
+          77.405
+        ]
+      }
+    ],
+    "score": {
+      "incident": "db-slowdown-2026-12-05T22-52-49-623Z",
+      "expectedVerdict": "incident",
+      "onsetToleranceSeconds": 30,
+      "arms": [
+        {
+          "arm": "summary",
+          "calls": 1,
+          "tokens": {
+            "input": 2828,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 276,
+            "total": 3104
+          },
+          "wallMs": 35182,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 2,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 1,
+            "rejectedFindings": 1,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:45Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              },
+              {
+                "endpoint": "GET /api/tasks/{id}",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:30Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        },
+        {
+          "arm": "selected",
+          "calls": 1,
+          "tokens": {
+            "input": 2243,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 281,
+            "total": 2524
+          },
+          "wallMs": 29385,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 2,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 1,
+            "rejectedFindings": 1,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:45Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              },
+              {
+                "endpoint": "GET /api/tasks/{id}",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:30Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        },
+        {
+          "arm": "raw",
+          "calls": 1,
+          "tokens": {
+            "input": 12890,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 366,
+            "total": 13256
+          },
+          "wallMs": 196255,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 2,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 3,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "GET /api/tasks",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:45Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              },
+              {
+                "endpoint": "GET /api/tasks/{id}",
+                "metric": "p95",
+                "from": "2026-12-05T23:02:15Z",
+                "to": "2026-12-05T23:04:30Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "allMatch": true,
+    "highlighted": {
+      "summary": [
+        "highlight-Error ratio"
+      ],
+      "selected": [
+        "highlight-p95 latency"
+      ],
+      "raw": null
+    }
+  },
+  {
+    "name": "normal",
+    "incident": "normal-2026-12-05T23-04-49-270Z",
+    "loadMs": 1973.6000000000931,
+    "fromCache": true,
+    "rows": [
+      {
+        "arm": "selected",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 1470,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 263,
+        "totalTokens": 1733,
+        "unresolvedCalls": 0,
+        "wallMs": 20658,
+        "apiMs": 20656,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 2,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 1642,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          314.14955228347367
+        ],
+        "decodeTokensPerS": [
+          16.433441426069937
+        ],
+        "timeToFirstTokenS": [
+          4.679299999999814
+        ]
+      },
+      {
+        "arm": "summary",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2830,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 395,
+        "totalTokens": 3225,
+        "unresolvedCalls": 0,
+        "wallMs": 46335,
+        "apiMs": 46334,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 3,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 3967,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          306.19752445252624
+        ],
+        "decodeTokensPerS": [
+          10.639044754194352
+        ],
+        "timeToFirstTokenS": [
+          9.242399999999908
+        ]
+      },
+      {
+        "arm": "raw",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 12929,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 296,
+        "totalTokens": 13225,
+        "unresolvedCalls": 0,
+        "wallMs": 179355,
+        "apiMs": 179353,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 1,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 14108,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          155.3490216339944
+        ],
+        "decodeTokensPerS": [
+          3.0702334105921874
+        ],
+        "timeToFirstTokenS": [
+          83.2255
+        ]
+      }
+    ],
+    "score": {
+      "incident": "normal-2026-12-05T23-04-49-270Z",
+      "expectedVerdict": "no_incident",
+      "onsetToleranceSeconds": 30,
+      "arms": [
+        {
+          "arm": "selected",
+          "calls": 1,
+          "tokens": {
+            "input": 1470,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 263,
+            "total": 1733
+          },
+          "wallMs": 20658,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 0,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 2,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": []
+          }
+        },
+        {
+          "arm": "summary",
+          "calls": 1,
+          "tokens": {
+            "input": 2830,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 395,
+            "total": 3225
+          },
+          "wallMs": 46335,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 0,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 3,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": []
+          }
+        },
+        {
+          "arm": "raw",
+          "calls": 1,
+          "tokens": {
+            "input": 12929,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 296,
+            "total": 13225
+          },
+          "wallMs": 179355,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 0,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 1,
+            "rejectedFindings": 1,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": []
+          }
+        }
+      ]
+    },
+    "allMatch": true,
+    "highlighted": {
+      "selected": [
+        "highlight-Error ratio"
+      ],
+      "summary": [
+        "highlight-Requests/s"
+      ],
+      "raw": [
+        "highlight-Error ratio"
+      ]
+    }
+  }
+]

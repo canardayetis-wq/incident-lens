@@ -1,0 +1,40 @@
+{
+  "total": 183,
+  "aiProxyRequests": 0,
+  "duringInvestigations": {
+    "total": 26,
+    "nonGrafana": [],
+    "grafana": [
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR107",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR108",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR109",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR110",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR111",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR112",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR113",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR114",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR115",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR116",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR117",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR118",
+      "GET /api/annotations?from=1796510100000&to=1796510460000&limit=100&matchAny=false&dashboardUID=incident-lens",
+      "POST /api/ds/query?ds_type=prometheus&requestId=SQR119"
+    ]
+  },
+  "modelFileHosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co"
+  ]
+}

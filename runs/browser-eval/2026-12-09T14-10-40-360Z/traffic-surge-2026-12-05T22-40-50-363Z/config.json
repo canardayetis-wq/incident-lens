@@ -1,0 +1,88 @@
+{
+  "experiment": "browser model through the Grafana panel (separate from the Claude Code benchmark)",
+  "incident": "traffic-surge-2026-12-05T22-40-50-363Z",
+  "snapshotSha256": "cd1b1fff55656f4fa28c04a79b0a9f3c5b90114282fb665080b0a5b753bb9aba",
+  "evidenceMatchesPinnedSnapshot": true,
+  "from": "2026-12-05T22:47:00.000Z",
+  "to": "2026-12-05T22:53:00.000Z",
+  "provider": "webllm",
+  "model": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 233,
+    "max_tokens": 1536,
+    "context_window_size": 16384,
+    "prefill_chunk_size": 256
+  },
+  "adapter": "apple metal-3",
+  "modelLoad": {
+    "loadMs": 2087,
+    "fromCache": true,
+    "note": "once per page load, not part of any investigation"
+  },
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.108",
+    "headless": true
+  },
+  "grafana": "13.2.4",
+  "plugin": "1.3.1",
+  "panelLayout": "wide",
+  "armOrder": [
+    "selected",
+    "summary",
+    "raw"
+  ],
+  "armsNotRun": [],
+  "memory": {
+    "selected": {
+      "minFreePercent": 28,
+      "guardPercent": 20
+    },
+    "summary": {
+      "minFreePercent": 29,
+      "guardPercent": 20
+    },
+    "raw": {
+      "minFreePercent": 27,
+      "guardPercent": 20
+    }
+  },
+  "safety": "prefill 256 tokens per GPU step (compiled 1,024); raw last; Chrome closed below the free-memory guard",
+  "evidence": [
+    {
+      "arm": "selected",
+      "chars": 2296,
+      "sha256": "3710bb8b0355e3c399407436a25eec93880cf20272b77c196c42ca075323a32a",
+      "benchSha256": "3710bb8b0355e3c399407436a25eec93880cf20272b77c196c42ca075323a32a",
+      "matchesBench": true
+    },
+    {
+      "arm": "summary",
+      "chars": 3969,
+      "sha256": "85bf520195cb411ae91f1e7894d4862e716c719b6eab232a1b8d623637bf65a9",
+      "benchSha256": "85bf520195cb411ae91f1e7894d4862e716c719b6eab232a1b8d623637bf65a9",
+      "matchesBench": true
+    },
+    {
+      "arm": "raw",
+      "chars": 14098,
+      "sha256": "1791315226ef4699f7e6a69c6bbed9ce0c4de3a213f90f19fc55ce06bf5c29b7",
+      "benchSha256": "1791315226ef4699f7e6a69c6bbed9ce0c4de3a213f90f19fc55ce06bf5c29b7",
+      "matchesBench": true
+    }
+  ],
+  "startedAt": "2026-12-09T14:13:00.720Z",
+  "showOnChart": {
+    "selected": [
+      "highlight-Requests/s"
+    ],
+    "summary": [
+      "highlight-Requests/s"
+    ],
+    "raw": [
+      "highlight-Error ratio"
+    ]
+  }
+}

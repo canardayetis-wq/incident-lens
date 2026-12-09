@@ -1,0 +1,86 @@
+{
+  "experiment": "browser model through the Grafana panel (separate from the Claude Code benchmark)",
+  "incident": "error-spike-2026-12-05T22-28-51-591Z",
+  "snapshotSha256": "afdec025bc29c4a3238997acaa10fb27bcb523a99841c97830a21e99592da291",
+  "evidenceMatchesPinnedSnapshot": true,
+  "from": "2026-12-05T22:35:00.000Z",
+  "to": "2026-12-05T22:41:00.000Z",
+  "provider": "webllm",
+  "model": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 233,
+    "max_tokens": 1536,
+    "context_window_size": 16384,
+    "prefill_chunk_size": 256
+  },
+  "adapter": "apple metal-3",
+  "modelLoad": {
+    "loadMs": 2150,
+    "fromCache": true,
+    "note": "once per page load, not part of any investigation"
+  },
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.108",
+    "headless": true
+  },
+  "grafana": "13.2.4",
+  "plugin": "1.3.1",
+  "panelLayout": "wide",
+  "armOrder": [
+    "summary",
+    "selected",
+    "raw"
+  ],
+  "armsNotRun": [],
+  "memory": {
+    "summary": {
+      "minFreePercent": 28,
+      "guardPercent": 20
+    },
+    "selected": {
+      "minFreePercent": 29,
+      "guardPercent": 20
+    },
+    "raw": {
+      "minFreePercent": 27,
+      "guardPercent": 20
+    }
+  },
+  "safety": "prefill 256 tokens per GPU step (compiled 1,024); raw last; Chrome closed below the free-memory guard",
+  "evidence": [
+    {
+      "arm": "summary",
+      "chars": 3983,
+      "sha256": "080dc56cb7d89000ece9864b017011d27cff0265d74eea486109c27962d25adb",
+      "benchSha256": "080dc56cb7d89000ece9864b017011d27cff0265d74eea486109c27962d25adb",
+      "matchesBench": true
+    },
+    {
+      "arm": "selected",
+      "chars": 2299,
+      "sha256": "12f05f9235676a6e9fe36a3d7db391476384526dabb212093da1e7890f2528c1",
+      "benchSha256": "12f05f9235676a6e9fe36a3d7db391476384526dabb212093da1e7890f2528c1",
+      "matchesBench": true
+    },
+    {
+      "arm": "raw",
+      "chars": 14145,
+      "sha256": "088a586370867a0f17f449f418eb47a39a9ed13bd6f7ba25f81e53693cd7c639",
+      "benchSha256": "088a586370867a0f17f449f418eb47a39a9ed13bd6f7ba25f81e53693cd7c639",
+      "matchesBench": true
+    }
+  ],
+  "startedAt": "2026-12-09T14:10:44.809Z",
+  "showOnChart": {
+    "summary": [
+      "highlight-Error ratio"
+    ],
+    "selected": [
+      "highlight-Error ratio"
+    ],
+    "raw": null
+  }
+}

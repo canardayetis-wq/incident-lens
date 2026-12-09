@@ -3,7 +3,8 @@ import { FollowUpDecision, decideFollowUp } from './followUp';
 import { validateAnswer } from './validate';
 import { Arm, CheckedAnswer, EvidenceDoc, EvidenceItem, ModelAnswer, ProxyResult, TokenTotals, Usage } from './types';
 
-export type ProviderMode = 'mock' | 'live';
+/** mock: estimates; live: the ai-proxy's Claude call; browser: the in-browser model (no request leaves the browser). */
+export type ProviderMode = 'mock' | 'live' | 'browser';
 
 export interface ProxyRequest {
   mode: ProviderMode;
@@ -108,6 +109,9 @@ export function proxyCall(url: string, fetchFn: typeof fetch = fetch): ProxyCall
         body?.usage ?? null,
         typeof body?.providerCalled === 'boolean' ? body.providerCalled : null
       );
+    }
+    if (!body || typeof body !== 'object' || !body.answer || !Array.isArray(body.answer.findings) || !body.usage) {
+      throw new ProxyCallError('ai-proxy answer is malformed: no answer or usage', res.status, null, null);
     }
     return body as ProxyResult;
   };

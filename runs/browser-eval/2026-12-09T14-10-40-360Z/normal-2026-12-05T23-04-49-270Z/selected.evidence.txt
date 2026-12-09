@@ -1,0 +1,17 @@
+window 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z, step 15s (frame)
+thresholds: errorRatio 0.05, p95 500 ms, traffic change ±100% vs the previous window of equal length
+endpoints: GET /api/tasks, GET /api/tasks/{id}, GET /health, POST /api/tasks, POST /auth/login, POST /auth/register
+evidence:
+E1 | GET /api/tasks | errorRatio | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E2 | GET /api/tasks | p95 | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | max 14 ms | n=25/25 | threshold 500 ms
+E3 | GET /api/tasks/{id} | errorRatio | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E4 | GET /api/tasks/{id} | p95 | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | max 23 ms | n=25/25 | threshold 500 ms
+E5 | GET /health | errorRatio | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E6 | GET /health | p95 | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | max 16 ms | n=25/25 | threshold 500 ms
+E7 | POST /api/tasks | errorRatio | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050
+E8 | POST /api/tasks | p95 | current 2026-12-05T23:11:00Z..2026-12-05T23:17:00Z | max 19 ms | n=25/25 | threshold 500 ms
+gaps (not citable):
+gap | POST /auth/login | errorRatio | current | idle (25 samples)
+gap | POST /auth/login | p95 | current | idle (0 samples)
+gap | POST /auth/register | errorRatio | current | idle (25 samples)
+gap | POST /auth/register | p95 | current | idle (0 samples)

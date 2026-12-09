@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-09T16:08:27.238Z",
+  "plugin": "1.3.2",
+  "sizeLimit": {
+    "range": "2026-12-05 22:00–23:20 UTC",
+    "arm": "raw",
+    "alert": "Evidence too large for the browser model: about 58,656 prompt tokens (estimated), limit 14,848. Choose selected or summary evidence, or a shorter time range.",
+    "browserPhaseBefore": "idle",
+    "browserPhaseAfter": "idle",
+    "investigationsRun": 0
+  },
+  "inference": {
+    "range": "2026-12-05 22:35–22:41 UTC",
+    "arm": "selected",
+    "status": "complete",
+    "verdict": "incident",
+    "accepted": [
+      "POST /api/tasks · errorRatio"
+    ],
+    "tokens": {
+      "input": 1855,
+      "output": 151,
+      "total": 2006,
+      "estimated": false
+    },
+    "wallS": 16.2,
+    "prefillChunk": {
+      "compiled": 1024,
+      "applied": 256
+    },
+    "highlight": "highlight-Error ratio"
+  },
+  "notice": {
+    "range": "2026-12-05 11:20–11:32 UTC",
+    "insufficientNoticeShown": false,
+    "notTested": "Not tested for POST /api/tasks: errorRatio, p95 (missing, sparse or partial samples)"
+  },
+  "aiProxyRequests": 0
+}

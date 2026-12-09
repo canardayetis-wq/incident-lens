@@ -58,6 +58,10 @@ export const InvestigationView: React.FC<Props> = ({ state, panelFrom, panelTo, 
   const t = inv.totals;
   const mock = t.estimated || inv.calls.some((c) => c.result?.provider === 'mock');
   const last = [...inv.calls].reverse().find((c) => c.result)?.result;
+  const browser = inv.mode === 'browser' || inv.calls.some((c) => c.result?.provider === 'webllm');
+  const speeds = inv.calls
+    .map((c) => c.result?.runtime)
+    .filter((r): r is NonNullable<typeof r> => !!r && r.prefillTokensPerS !== undefined);
   const fu = inv.followUp;
   const final = inv.final;
   const fuLine =
@@ -105,6 +109,10 @@ export const InvestigationView: React.FC<Props> = ({ state, panelFrom, panelTo, 
         <div>
           {mock ? (
             <span className={styles.badge}>MOCK provider · estimated tokens</span>
+          ) : browser ? (
+            <span className={styles.browserBadge} data-testid="browser-provider">
+              Browser model · {last.model} · WebGPU in this tab · runtime token counts
+            </span>
           ) : (
             <span>
               {last.model} · effort {last.effort ?? 'n/a'}
@@ -117,6 +125,16 @@ export const InvestigationView: React.FC<Props> = ({ state, panelFrom, panelTo, 
         Tokens: input {t.input} · output {t.output} · total {t.total} · {t.calls} call{t.calls === 1 ? '' : 's'} ·{' '}
         {(t.latencyMs / 1000).toFixed(1)} s
       </div>
+      {speeds.length > 0 && (
+        <div className={styles.muted} data-testid="browser-speed">
+          {speeds
+            .map(
+              (r, i) =>
+                `call ${i + 1}: prefill ${Math.round(r.prefillTokensPerS ?? 0)} tok/s, decode ${Math.round(r.decodeTokensPerS ?? 0)} tok/s`
+            )
+            .join(' · ')}
+        </div>
+      )}
       <div className={styles.muted}>
         evidence: {inv.doc.items.length} items, {inv.doc.gaps.length} gaps
       </div>
@@ -193,6 +211,15 @@ const getStyles = (theme: GrafanaTheme2) => ({
     background: theme.colors.warning.transparent,
     border: `1px solid ${theme.colors.warning.border}`,
     color: theme.colors.warning.text,
+    fontSize: theme.typography.bodySmall.fontSize,
+  }),
+  browserBadge: css({
+    display: 'inline-block',
+    padding: theme.spacing(0, 1),
+    borderRadius: theme.shape.radius.default,
+    background: theme.colors.primary.transparent,
+    border: `1px solid ${theme.colors.primary.border}`,
+    color: theme.colors.primary.text,
     fontSize: theme.typography.bodySmall.fontSize,
   }),
   list: css({

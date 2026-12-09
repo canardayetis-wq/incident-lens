@@ -1,0 +1,671 @@
+{
+  "mode": "browser",
+  "status": "complete",
+  "doc": {
+    "arm": "selected",
+    "from": 1796511540000,
+    "to": 1796511900000,
+    "stepMs": 15000,
+    "stepSource": "frame",
+    "thresholds": {
+      "errorRatio": 0.05,
+      "p95Ms": 500,
+      "trafficChange": 1
+    },
+    "endpoints": [
+      "GET /api/tasks",
+      "GET /api/tasks/{id}",
+      "GET /health",
+      "POST /api/tasks",
+      "POST /auth/login",
+      "POST /auth/register"
+    ],
+    "items": [
+      {
+        "id": "E1",
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "mean",
+        "value": 1.9999858247084676,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 1,
+        "breach": false
+      },
+      {
+        "id": "E2",
+        "endpoint": "GET /api/tasks",
+        "metric": "traffic",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "mean",
+        "value": 1.9999680218067337,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E3",
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E4",
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E5",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "max",
+        "value": 975,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": true
+      },
+      {
+        "id": "E6",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "max",
+        "value": 9.891304347826088,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E7",
+        "endpoint": "GET /api/tasks",
+        "metric": "p95",
+        "window": "detail",
+        "from": 1796511735000,
+        "to": 1796511885000,
+        "stat": "max",
+        "value": 975,
+        "unit": "ms",
+        "points": 11,
+        "applicable": 11,
+        "threshold": 500,
+        "breach": true
+      },
+      {
+        "id": "E8",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "traffic",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "mean",
+        "value": 0.999992902478788,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 1,
+        "breach": false
+      },
+      {
+        "id": "E9",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "traffic",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "mean",
+        "value": 0.9973173837314606,
+        "unit": "req/s",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E10",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E11",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "errorRatio",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E12",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "max",
+        "value": 975,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": true
+      },
+      {
+        "id": "E13",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "window": "previous",
+        "from": 1796511180000,
+        "to": 1796511540000,
+        "stat": "max",
+        "value": 21.249999999999993,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25
+      },
+      {
+        "id": "E14",
+        "endpoint": "GET /api/tasks/{id}",
+        "metric": "p95",
+        "window": "detail",
+        "from": 1796511735000,
+        "to": 1796511870000,
+        "stat": "max",
+        "value": 975,
+        "unit": "ms",
+        "points": 10,
+        "applicable": 10,
+        "threshold": 500,
+        "breach": true
+      },
+      {
+        "id": "E15",
+        "endpoint": "GET /health",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E16",
+        "endpoint": "GET /health",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "max",
+        "value": 9.499999999999998,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      },
+      {
+        "id": "E17",
+        "endpoint": "POST /api/tasks",
+        "metric": "errorRatio",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "ratio",
+        "value": 0,
+        "unit": "ratio",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 0.05,
+        "breach": false
+      },
+      {
+        "id": "E18",
+        "endpoint": "POST /api/tasks",
+        "metric": "p95",
+        "window": "current",
+        "from": 1796511540000,
+        "to": 1796511900000,
+        "stat": "max",
+        "value": 15.464285714285714,
+        "unit": "ms",
+        "points": 25,
+        "applicable": 25,
+        "threshold": 500,
+        "breach": false
+      }
+    ],
+    "gaps": [
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/login",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "errorRatio",
+        "window": "current",
+        "reason": "idle (25 samples)"
+      },
+      {
+        "endpoint": "POST /auth/register",
+        "metric": "p95",
+        "window": "current",
+        "reason": "idle (0 samples)"
+      }
+    ],
+    "text": "window 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z, step 15s (frame)\nthresholds: errorRatio 0.05, p95 500 ms, traffic change ±100% vs the previous window of equal length\nendpoints: GET /api/tasks, GET /api/tasks/{id}, GET /health, POST /api/tasks, POST /auth/login, POST /auth/register\nevidence:\nE1 | GET /api/tasks | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 2 req/s | n=25/25 | threshold change ±100% vs previous\nE2 | GET /api/tasks | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 2 req/s | n=25/25\nE3 | GET /api/tasks | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050\nE4 | GET /api/tasks | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | whole-window error ratio 0.000 | n=25/25\nE5 | GET /api/tasks | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 975 ms | n=25/25 | threshold 500 ms BREACH\nE6 | GET /api/tasks | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 10 ms | n=25/25\nE7 | GET /api/tasks | p95 | detail 2026-12-05T23:02:15Z..2026-12-05T23:04:45Z | max 975 ms | n=11/11 | threshold 500 ms BREACH\nE8 | GET /api/tasks/{id} | traffic | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | mean 1 req/s | n=25/25 | threshold change ±100% vs previous\nE9 | GET /api/tasks/{id} | traffic | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | mean 0.997 req/s | n=25/25\nE10 | GET /api/tasks/{id} | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050\nE11 | GET /api/tasks/{id} | errorRatio | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | whole-window error ratio 0.000 | n=25/25\nE12 | GET /api/tasks/{id} | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 975 ms | n=25/25 | threshold 500 ms BREACH\nE13 | GET /api/tasks/{id} | p95 | previous 2026-12-05T22:53:00Z..2026-12-05T22:59:00Z | max 21 ms | n=25/25\nE14 | GET /api/tasks/{id} | p95 | detail 2026-12-05T23:02:15Z..2026-12-05T23:04:30Z | max 975 ms | n=10/10 | threshold 500 ms BREACH\nE15 | GET /health | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050\nE16 | GET /health | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 9 ms | n=25/25 | threshold 500 ms\nE17 | POST /api/tasks | errorRatio | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | whole-window error ratio 0.000 | n=25/25 | threshold 0.050\nE18 | POST /api/tasks | p95 | current 2026-12-05T22:59:00Z..2026-12-05T23:05:00Z | max 15 ms | n=25/25 | threshold 500 ms\ngaps (not citable):\ngap | POST /auth/login | errorRatio | current | idle (25 samples)\ngap | POST /auth/login | p95 | current | idle (0 samples)\ngap | POST /auth/register | errorRatio | current | idle (25 samples)\ngap | POST /auth/register | p95 | current | idle (0 samples)"
+  },
+  "calls": [
+    {
+      "phase": "first",
+      "ok": true,
+      "result": {
+        "answer": {
+          "verdict": "incident",
+          "findings": [
+            {
+              "endpoint": "GET /api/tasks",
+              "metric": "errorRatio",
+              "from": "2026-12-05T22:59:00Z",
+              "to": "2026-12-05T23:05:00Z",
+              "claim": "The whole-window error ratio is 0.000 over the current window, which exceeds the threshold of 0.050.",
+              "evidence_ids": [
+                "E3",
+                "E8",
+                "E17"
+              ]
+            },
+            {
+              "endpoint": "POST /api/tasks",
+              "metric": "p95",
+              "from": "2026-12-05T22:59:00Z",
+              "to": "2026-12-05T23:05:00Z",
+              "claim": "The max p95 latency is 15 ms, which exceeds the threshold of 500 ms.",
+              "evidence_ids": [
+                "E18"
+              ]
+            }
+          ],
+          "follow_up": null
+        },
+        "usage": {
+          "input_tokens": 2243,
+          "output_tokens": 281
+        },
+        "estimated": false,
+        "provider": "webllm",
+        "model": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+        "latencyMs": 29383.30000000028,
+        "fallbackRan": false,
+        "stopReason": "stop",
+        "runtime": {
+          "prefillTokensPerS": 334.93108751808677,
+          "decodeTokensPerS": 12.365415698776285,
+          "timeToFirstTokenS": 6.696900000000372,
+          "e2eLatencyS": 29.384
+        }
+      },
+      "usage": {
+        "input_tokens": 2243,
+        "output_tokens": 281
+      },
+      "providerCalled": true,
+      "estimated": false,
+      "latencyMs": 29383.30000000028
+    }
+  ],
+  "first": {
+    "verdict": "incident",
+    "verdictState": "incident",
+    "findings": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "from": "2026-12-05T22:59:00Z",
+        "to": "2026-12-05T23:05:00Z",
+        "claim": "The whole-window error ratio is 0.000 over the current window, which exceeds the threshold of 0.050.",
+        "evidence_ids": [
+          "E3",
+          "E8",
+          "E17"
+        ],
+        "status": "rejected",
+        "cited": [
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "errorRatio",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "ratio",
+            "value": 0,
+            "unit": "ratio",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 0.05,
+            "breach": false
+          },
+          {
+            "id": "E8",
+            "endpoint": "GET /api/tasks/{id}",
+            "metric": "traffic",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "mean",
+            "value": 0.999992902478788,
+            "unit": "req/s",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 1,
+            "breach": false
+          },
+          {
+            "id": "E17",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "ratio",
+            "value": 0,
+            "unit": "ratio",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 0.05,
+            "breach": false
+          }
+        ],
+        "support": [],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511540000,
+          "to": 1796511900000
+        },
+        "reason": "cites E8 (GET /api/tasks/{id} traffic), E17 (POST /api/tasks errorRatio), not GET /api/tasks errorRatio"
+      },
+      {
+        "endpoint": "POST /api/tasks",
+        "metric": "p95",
+        "from": "2026-12-05T22:59:00Z",
+        "to": "2026-12-05T23:05:00Z",
+        "claim": "The max p95 latency is 15 ms, which exceeds the threshold of 500 ms.",
+        "evidence_ids": [
+          "E18"
+        ],
+        "status": "accepted",
+        "cited": [
+          {
+            "id": "E18",
+            "endpoint": "POST /api/tasks",
+            "metric": "p95",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "max",
+            "value": 15.464285714285714,
+            "unit": "ms",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 500,
+            "breach": false
+          }
+        ],
+        "support": [
+          {
+            "id": "E18",
+            "endpoint": "POST /api/tasks",
+            "metric": "p95",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "max",
+            "value": 15.464285714285714,
+            "unit": "ms",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 500,
+            "breach": false
+          }
+        ],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511540000,
+          "to": 1796511900000
+        }
+      }
+    ],
+    "accepted": 1,
+    "rejected": 1,
+    "unsupportedNumbers": 0
+  },
+  "final": {
+    "verdict": "incident",
+    "verdictState": "incident",
+    "findings": [
+      {
+        "endpoint": "GET /api/tasks",
+        "metric": "errorRatio",
+        "from": "2026-12-05T22:59:00Z",
+        "to": "2026-12-05T23:05:00Z",
+        "claim": "The whole-window error ratio is 0.000 over the current window, which exceeds the threshold of 0.050.",
+        "evidence_ids": [
+          "E3",
+          "E8",
+          "E17"
+        ],
+        "status": "rejected",
+        "cited": [
+          {
+            "id": "E3",
+            "endpoint": "GET /api/tasks",
+            "metric": "errorRatio",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "ratio",
+            "value": 0,
+            "unit": "ratio",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 0.05,
+            "breach": false
+          },
+          {
+            "id": "E8",
+            "endpoint": "GET /api/tasks/{id}",
+            "metric": "traffic",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "mean",
+            "value": 0.999992902478788,
+            "unit": "req/s",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 1,
+            "breach": false
+          },
+          {
+            "id": "E17",
+            "endpoint": "POST /api/tasks",
+            "metric": "errorRatio",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "ratio",
+            "value": 0,
+            "unit": "ratio",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 0.05,
+            "breach": false
+          }
+        ],
+        "support": [],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511540000,
+          "to": 1796511900000
+        },
+        "reason": "cites E8 (GET /api/tasks/{id} traffic), E17 (POST /api/tasks errorRatio), not GET /api/tasks errorRatio"
+      },
+      {
+        "endpoint": "POST /api/tasks",
+        "metric": "p95",
+        "from": "2026-12-05T22:59:00Z",
+        "to": "2026-12-05T23:05:00Z",
+        "claim": "The max p95 latency is 15 ms, which exceeds the threshold of 500 ms.",
+        "evidence_ids": [
+          "E18"
+        ],
+        "status": "accepted",
+        "cited": [
+          {
+            "id": "E18",
+            "endpoint": "POST /api/tasks",
+            "metric": "p95",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "max",
+            "value": 15.464285714285714,
+            "unit": "ms",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 500,
+            "breach": false
+          }
+        ],
+        "support": [
+          {
+            "id": "E18",
+            "endpoint": "POST /api/tasks",
+            "metric": "p95",
+            "window": "current",
+            "from": 1796511540000,
+            "to": 1796511900000,
+            "stat": "max",
+            "value": 15.464285714285714,
+            "unit": "ms",
+            "points": 25,
+            "applicable": 25,
+            "threshold": 500,
+            "breach": false
+          }
+        ],
+        "baseline": [],
+        "denominator": [],
+        "unsupportedNumbers": [],
+        "range": {
+          "from": 1796511540000,
+          "to": 1796511900000
+        }
+      }
+    ],
+    "accepted": 1,
+    "rejected": 1,
+    "unsupportedNumbers": 0
+  },
+  "followUp": {
+    "status": "none"
+  },
+  "totals": {
+    "calls": 1,
+    "input": 2243,
+    "output": 281,
+    "total": 2524,
+    "estimated": false,
+    "latencyMs": 29383.30000000028,
+    "fallbackRan": false,
+    "unresolvedCalls": 0,
+    "complete": true
+  },
+  "panel": {
+    "from": 1796511540000,
+    "to": 1796511900000,
+    "width": 1014,
+    "height": 778,
+    "layout": "wide"
+  },
+  "browser": {
+    "model": "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+    "settings": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 233,
+      "max_tokens": 1536,
+      "context_window_size": 16384,
+      "prefill_chunk_size": 256
+    },
+    "adapter": "apple metal-3",
+    "loadMs": 1981.3999999999069,
+    "fromCache": true,
+    "prefillChunk": {
+      "compiled": 1024,
+      "applied": 256
+    }
+  },
+  "startedAt": "2026-12-09T14:17:39.058Z",
+  "wallMs": 29384.899999999907
+}

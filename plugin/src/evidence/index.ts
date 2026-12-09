@@ -29,4 +29,5 @@ export type {
   ProxyRequest,
 } from './investigate';
 export { evidenceFor, prepareAnalysis } from './prepare';
+export { ANSWER_JSON_SCHEMA, SYSTEM_PROMPT, userMessage } from './instructions';
 export type { AnalysisSettings, Prepared } from './prepare';

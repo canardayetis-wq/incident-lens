@@ -1,0 +1,237 @@
+[
+  {
+    "name": "error-spike",
+    "incident": "error-spike-2026-12-05T22-28-51-591Z",
+    "loadMs": 65746.3999999999,
+    "fromCache": false,
+    "rows": [
+      {
+        "arm": "summary",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 2841,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 163,
+        "totalTokens": 3004,
+        "unresolvedCalls": 0,
+        "wallMs": 25373,
+        "apiMs": 25370,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 3983,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          278.8739030567133
+        ],
+        "decodeTokensPerS": [
+          10.689188743360978
+        ],
+        "timeToFirstTokenS": [
+          10.18740000000014
+        ]
+      },
+      {
+        "arm": "selected",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 1855,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 151,
+        "totalTokens": 2006,
+        "unresolvedCalls": 0,
+        "wallMs": 15999,
+        "apiMs": 15998,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "incident",
+        "verdictState": "incident",
+        "accepted": 1,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 2299,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          326.49828390389865
+        ],
+        "decodeTokensPerS": [
+          14.564803666446847
+        ],
+        "timeToFirstTokenS": [
+          5.6815
+        ]
+      },
+      {
+        "arm": "raw",
+        "status": "complete",
+        "complete": true,
+        "calls": 1,
+        "inputTokens": 12966,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "outputTokens": 27,
+        "totalTokens": 12993,
+        "unresolvedCalls": 0,
+        "wallMs": 85804,
+        "apiMs": 85802,
+        "turns": null,
+        "models": [
+          "Qwen2.5-3B-Instruct-q4f16_1-MLC"
+        ],
+        "modelMatches": true,
+        "verdict": "insufficient_evidence",
+        "verdictState": "insufficient_evidence",
+        "accepted": 0,
+        "rejected": 0,
+        "unsupportedNumbers": 0,
+        "followUp": "none",
+        "evidenceChars": 14145,
+        "notionalCostUsd": null,
+        "tokenSource": "runtime (WebLLM usage)",
+        "prefillTokensPerS": [
+          167.51418560664754
+        ],
+        "decodeTokensPerS": [
+          3.0967127203431066
+        ],
+        "timeToFirstTokenS": [
+          77.40240000000014
+        ]
+      }
+    ],
+    "score": {
+      "incident": "error-spike-2026-12-05T22-28-51-591Z",
+      "expectedVerdict": "incident",
+      "onsetToleranceSeconds": 30,
+      "arms": [
+        {
+          "arm": "summary",
+          "calls": 1,
+          "tokens": {
+            "input": 2841,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 163,
+            "total": 3004
+          },
+          "wallMs": 25373,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.4166666666666667,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "selected",
+          "calls": 1,
+          "tokens": {
+            "input": 1855,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 151,
+            "total": 2006
+          },
+          "wallMs": 15999,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": true,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 1,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": true,
+                "bestTime": {
+                  "onsetErrorSeconds": -195,
+                  "overlapRatio": 0.4166666666666667,
+                  "timeMatch": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "raw",
+          "calls": 1,
+          "tokens": {
+            "input": 12966,
+            "cacheWrite": 0,
+            "cacheRead": 0,
+            "output": 27,
+            "total": 12993
+          },
+          "wallMs": 85804,
+          "exclusions": [],
+          "quality": {
+            "verdictCorrect": false,
+            "expectedFindings": 1,
+            "endpointMetricMatches": 0,
+            "timedMatches": 0,
+            "unexpectedAccepted": 0,
+            "rejectedFindings": 0,
+            "unsupportedNumbers": 0,
+            "qualityPass": false,
+            "expected": [
+              {
+                "endpoint": "POST /api/tasks",
+                "metric": "errorRatio",
+                "from": "2026-12-05T22:38:15Z",
+                "to": "2026-12-05T22:40:45Z",
+                "endpointMetricMatch": false,
+                "bestTime": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "allMatch": true,
+    "highlighted": null
+  }
+]

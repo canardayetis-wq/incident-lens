@@ -17,10 +17,13 @@ interface Props {
   /** The dashboard time zone (PanelProps.timeZone), so axis labels match Grafana's own. */
   timeZone?: TimeZone;
   onChangeTimeRange?: (range: { from: number; to: number }) => void;
+  /** Drawing size in CSS pixels. Without it the chart scales a 600×110 drawing to the available width. */
+  width?: number;
+  height?: number;
 }
 
-const W = 600;
-const H = 110;
+const DEFAULT_W = 600;
+const DEFAULT_H = 110;
 const PAD = { l: 8, r: 8, t: 16, b: 16 };
 
 export function fmtTime(ms: number, timeZone?: TimeZone): string {
@@ -48,7 +51,12 @@ export const MetricChart: React.FC<Props> = ({
   highlight,
   timeZone,
   onChangeTimeRange,
+  width,
+  height,
 }) => {
+  // A pixel-sized drawing keeps labels at their real size in a narrow panel.
+  const W = Math.max(Math.round(width ?? DEFAULT_W), 160);
+  const H = Math.max(Math.round(height ?? DEFAULT_H), 80);
   const theme = useTheme2();
   const c = colors(theme);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -96,7 +104,7 @@ export const MetricChart: React.FC<Props> = ({
       role="img"
       aria-label={`${title} chart`}
       data-testid={`chart-${title}`}
-      style={{ display: 'block', cursor: 'crosshair', userSelect: 'none', maxHeight: 160 }}
+      style={{ display: 'block', cursor: 'crosshair', userSelect: 'none', maxHeight: height ? undefined : 160 }}
       onMouseDown={(e) => {
         const f = frac(e.clientX);
         setDrag({ a: f, b: f });

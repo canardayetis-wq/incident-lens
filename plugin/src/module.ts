@@ -33,19 +33,21 @@ export const plugin = new PanelPlugin<PanelOptions>(IncidentLensPanel).setPanelO
     .addRadio({
       path: 'aiMode',
       name: 'AI mode',
+      description: 'Default provider. browser model: a small model runs in the browser on WebGPU; live: Claude through the ai-proxy.',
       category: ['AI investigation'],
       defaultValue: 'mock',
       settings: {
         options: [
           { value: 'mock', label: 'mock' },
-          { value: 'live', label: 'live' },
+          { value: 'browser', label: 'browser model' },
+          { value: 'live', label: 'live (ai-proxy)' },
         ],
       },
     })
     .addRadio({
       path: 'aiArm',
       name: 'AI arm',
-      description: 'Evidence arm, for the evaluation.',
+      description: 'Default evidence method; the panel also lets you switch it.',
       category: ['AI investigation'],
       defaultValue: 'selected',
       settings: {

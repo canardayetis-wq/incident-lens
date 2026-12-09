@@ -1,0 +1,101 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "url": "http://localhost:3000/d/incident-lens?from=2026-12-05T22:35:00.000Z&to=2026-12-05T22:41:00.000Z&timezone=utc&refresh=",
+  "wide": {
+    "before": {
+      "layout": "layout-wide",
+      "width": 1014,
+      "height": 778,
+      "panelScrollsSideways": false,
+      "pageScrollsSideways": false,
+      "outside": [],
+      "charts": [
+        "Requests/s chart",
+        "Error ratio chart",
+        "p95 latency chart"
+      ]
+    },
+    "investigation": {
+      "status": "complete",
+      "verdict": "incident",
+      "accepted": 1,
+      "tokens": 2010,
+      "wallS": 19,
+      "panelLayout": "wide",
+      "panelWidth": 1014,
+      "highlight": [
+        "highlight-Error ratio"
+      ]
+    },
+    "after": {
+      "layout": "layout-wide",
+      "width": 1014,
+      "height": 778,
+      "panelScrollsSideways": false,
+      "pageScrollsSideways": false,
+      "outside": [],
+      "charts": [
+        "Requests/s chart",
+        "Error ratio chart",
+        "p95 latency chart"
+      ]
+    }
+  },
+  "compact": {
+    "before": {
+      "layout": "layout-compact",
+      "width": 451,
+      "height": 778,
+      "panelScrollsSideways": false,
+      "pageScrollsSideways": false,
+      "outside": [],
+      "charts": [
+        "Error ratio chart"
+      ]
+    },
+    "metricSwitcher": [
+      "Requests/s chart",
+      "p95 latency chart",
+      "Error ratio chart"
+    ],
+    "investigation": {
+      "status": "complete",
+      "verdict": "incident",
+      "accepted": 1,
+      "tokens": 2010,
+      "wallS": 16.5,
+      "panelLayout": "compact",
+      "panelWidth": 451,
+      "highlight": [
+        "highlight-Error ratio"
+      ]
+    },
+    "after": {
+      "layout": "layout-compact",
+      "width": 451,
+      "height": 778,
+      "panelScrollsSideways": false,
+      "pageScrollsSideways": false,
+      "outside": [],
+      "charts": [
+        "Error ratio chart"
+      ]
+    }
+  },
+  "afterDiscard": {
+    "layout": "layout-wide",
+    "width": 1014,
+    "height": 778,
+    "panelScrollsSideways": false,
+    "pageScrollsSideways": false,
+    "outside": [],
+    "charts": [
+      "Requests/s chart",
+      "Error ratio chart",
+      "p95 latency chart"
+    ]
+  }
+}

@@ -100,6 +100,8 @@ describe('IncidentLensPanel', () => {
     expect(screen.getByTestId('card-p95 latency')).not.toHaveTextContent('0 ms');
     expect(screen.getByTestId('untested')).toHaveTextContent('errorRatio, p95');
     expect(screen.getByTestId('row-POST /api/tasks')).toHaveTextContent('insufficient');
+    // Self-review 1.3 (engineer finding 1): enough traffic points, so the points notice must not appear.
+    expect(screen.queryByText(/Insufficient data/)).toBeNull();
   });
 
   it('regression F1: an idle endpoint shows "no traffic" and status idle', () => {

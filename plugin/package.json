@@ -1,6 +1,6 @@
 {
   "name": "incident-lens",
-  "version": "1.2.6",
+  "version": "1.3.2",
   "scripts": {
     "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
     "dev": "webpack -w -c ./.config/webpack/webpack.config.ts --env development",
@@ -72,8 +72,9 @@
     "@grafana/data": "13.2.4",
     "@grafana/i18n": "13.2.4",
     "@grafana/runtime": "13.2.4",
-    "@grafana/ui": "13.2.4",
     "@grafana/schema": "13.2.4",
+    "@grafana/ui": "13.2.4",
+    "@mlc-ai/web-llm": "0.2.89",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

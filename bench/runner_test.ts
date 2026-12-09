@@ -639,3 +639,18 @@ Deno.test("pilot 2 selected finding: the interval ratio described as a peak is r
     assertEquals(r.findings[0].support.map((i) => i.id), ["E11"]);
   }
 });
+
+Deno.test("browser model: the panel's copy of the instructions, schema and user message equals the ai-proxy and benchmark", async () => {
+  const browser = await import("../plugin/src/evidence/instructions.ts");
+  assertEquals(browser.SYSTEM_PROMPT, SYSTEM_PROMPT);
+  assertEquals(await sha256(browser.SYSTEM_PROMPT), await sha256(SYSTEM_PROMPT));
+  assertEquals(browser.ANSWER_JSON_SCHEMA, ANSWER_JSON_SCHEMA);
+  const first = { mode: "mock" as const, arm: "selected" as const, evidence: "E1 | x" };
+  assertEquals(browser.userMessage(first), userMessage(first));
+  const followUp = {
+    ...first,
+    previousAnswer: { verdict: "incident" as const, findings: [], follow_up: null },
+    followUpEvidence: "Follow-up samples:\nE2 | y",
+  };
+  assertEquals(browser.userMessage(followUp), userMessage(followUp));
+});

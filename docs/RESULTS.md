@@ -2,6 +2,8 @@
 
 Can Arda Yetiş
 
+> A second, separate experiment runs a small model inside the Grafana browser tab through the same panel: [RESULTS-BROWSER.md](RESULTS-BROWSER.md). This page, the Claude Code benchmark, is unchanged.
+
 **Measured with a Claude subscription in the terminal, separately from the Grafana demo.** The Grafana panel in the demo runs in MOCK mode, and its token counts are estimates. The numbers below come from `bench/`, which runs the panel's own evidence, validation and follow-up code against Claude Opus 5.5 (`claude-opus-5-5`, effort medium) through `claude -p`. Token counts are Claude Code's reported usage. No dollar savings are claimed.
 
 ## Question

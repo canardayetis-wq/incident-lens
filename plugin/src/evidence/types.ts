@@ -116,13 +116,20 @@ export interface ProxyResult {
   answer: ModelAnswer;
   usage: Usage;
   estimated: boolean;
-  /** anthropic: the ai-proxy's API call; claude-code: the stage 4 CLI benchmark (bench/); mock: estimates. */
-  provider: 'anthropic' | 'claude-code' | 'mock';
+  /** anthropic: the ai-proxy's API call; claude-code: the stage 4 CLI benchmark (bench/); webllm: the in-browser model; mock: estimates. */
+  provider: 'anthropic' | 'claude-code' | 'webllm' | 'mock';
   model: string;
   effort?: string;
   latencyMs: number;
   fallbackRan: boolean;
   stopReason?: string | null;
+  /** In-browser model only: the runtime's own speed figures for this call. */
+  runtime?: {
+    prefillTokensPerS?: number;
+    decodeTokensPerS?: number;
+    timeToFirstTokenS?: number;
+    e2eLatencyS?: number;
+  };
 }
 
 export interface TokenTotals {

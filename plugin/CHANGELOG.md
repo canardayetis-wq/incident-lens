@@ -2,6 +2,32 @@
 
 Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`) whenever a changed bundle is released. Grafana loads the panel as `module.js?_cache=<version>`, so an unchanged version lets browsers keep the old bundle.
 
+## 1.3.2 (9 December 2026)
+
+Fixes from a code and evidence review of 1.3.1. Inference, prompts, settings and validation are unchanged; the browser evaluation's evidence and results still apply.
+- Browser model: evidence that would not fit the context window is refused before the model loads or runs. The size is estimated at 0.8 tokens per character of system prompt plus user message, above the measured 0.37–0.77. The limit is 14,848 tokens: 16,384 context minus 1,536 for the answer. The message names the estimate and suggests selected or summary evidence or a shorter range. Follow-up turns are checked as well. The 6-minute raw evidence (about 13,500 estimated, 12,966 measured) still runs.
+- The "Insufficient data: N of M required points" notice appears only when traffic has too few points. Untested error ratio or p95 keep their own "Not tested" notice.
+- Unexpected errors are shown as "Investigation failed: <reason>" instead of always "ai-proxy unreachable".
+- The ai-proxy client rejects a 200 response without an answer or usage as a failed call. It used to reach the validator and crash.
+
+## 1.3.1 (9 December 2026)
+
+- Browser model: prefill 256 prompt tokens per GPU step instead of the model library's compiled 1,024 (`prefill_chunk_size`, applied to the loaded pipeline and recorded with every run). With 1,024, raw-evidence prompts (about 13k tokens) crashed the window server and then the whole 16 GB test Mac; shorter GPU jobs avoid this. Same setting for every evidence method.
+
+## 1.3.0 (9 December 2026)
+
+Local build used for the layout check; not evaluated.
+
+
+- **Browser model provider.** A third AI provider runs `Qwen2.5-3B-Instruct-q4f16_1-MLC` in the browser tab on WebGPU through WebLLM (`@mlc-ai/web-llm` 0.2.89, `src/evidence/browser.ts`). It uses the panel's evidence selection, validation, follow-up rule and Show on chart unchanged. The evidence, prompt and answer stay in the browser; nothing is sent to the ai-proxy, and no key exists. Only the model files are downloaded (Hugging Face and the WebLLM model library), then cached by the browser.
+  - Fixed settings for every call: temperature 0, top_p 1, seed 233, max 1,536 output tokens, a 16,384-token context window, JSON output constrained by the same answer schema as the Claude runs. The system prompt, schema and user-message format are a copy of the ai-proxy's (`src/evidence/instructions.ts`); a bench test checks they are identical.
+  - Token counts are the runtime's own (`usage`), not estimates; an answer without usage fails instead of being estimated. Prefill and decode speeds are shown per call.
+  - WebGPU and `shader-f16` are checked before loading. The panel shows the reason when the browser or GPU cannot run the model, a progress bar while loading, the load time (separate from inference), and load or inference errors with a retry.
+  - The runtime is a separate on-demand chunk (`webllm.js`, about 6 MB), so the panel bundle stays at about 72 KB.
+- The panel now has its own provider (Mock, Browser model, Server) and evidence-method (selected, summary, raw) selectors; the panel options set their defaults. Each run publishes its record (`incidentlens:investigation` event) and can be downloaded as JSON.
+- **Compact layout from the panel's own size.** Below 640 px panel width the panel shows an incident status line, a compact one-line endpoint summary, one chart with a metric switcher (Requests/s, Error ratio, p95) drawn at the panel's pixel size and height, and an endpoint list instead of the table. Show on chart switches the chart to the finding's metric. Wider panels keep the cards, three charts and table.
+- The system prompt is now part of the bundle (needed to run the model in the browser). It holds no secret; the bundle still has no key.
+
 ## 1.2.6 (6 December 2026)
 
 - Evidence text labels aggregated error ratios: `whole-window error ratio` (current and previous items) and `interval error ratio` (detail items) instead of `ratio`. `statLabel` is exported. Items, stats and validation are unchanged; the summary and selected evidence hashes change, the raw arm's does not.

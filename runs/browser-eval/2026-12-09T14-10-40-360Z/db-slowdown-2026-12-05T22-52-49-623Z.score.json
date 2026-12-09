@@ -1,0 +1,130 @@
+{
+  "incident": "db-slowdown-2026-12-05T22-52-49-623Z",
+  "expectedVerdict": "incident",
+  "onsetToleranceSeconds": 30,
+  "arms": [
+    {
+      "arm": "summary",
+      "calls": 1,
+      "tokens": {
+        "input": 2828,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 276,
+        "total": 3104
+      },
+      "wallMs": 35182,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 2,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 1,
+        "rejectedFindings": 1,
+        "unsupportedNumbers": 0,
+        "qualityPass": false,
+        "expected": [
+          {
+            "endpoint": "GET /api/tasks",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:45Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          },
+          {
+            "endpoint": "GET /api/tasks/{id}",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:30Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          }
+        ]
+      }
+    },
+    {
+      "arm": "selected",
+      "calls": 1,
+      "tokens": {
+        "input": 2243,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 281,
+        "total": 2524
+      },
+      "wallMs": 29385,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": true,
+        "expectedFindings": 2,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 1,
+        "rejectedFindings": 1,
+        "unsupportedNumbers": 0,
+        "qualityPass": false,
+        "expected": [
+          {
+            "endpoint": "GET /api/tasks",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:45Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          },
+          {
+            "endpoint": "GET /api/tasks/{id}",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:30Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          }
+        ]
+      }
+    },
+    {
+      "arm": "raw",
+      "calls": 1,
+      "tokens": {
+        "input": 12890,
+        "cacheWrite": 0,
+        "cacheRead": 0,
+        "output": 366,
+        "total": 13256
+      },
+      "wallMs": 196255,
+      "exclusions": [],
+      "quality": {
+        "verdictCorrect": false,
+        "expectedFindings": 2,
+        "endpointMetricMatches": 0,
+        "timedMatches": 0,
+        "unexpectedAccepted": 0,
+        "rejectedFindings": 3,
+        "unsupportedNumbers": 0,
+        "qualityPass": false,
+        "expected": [
+          {
+            "endpoint": "GET /api/tasks",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:45Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          },
+          {
+            "endpoint": "GET /api/tasks/{id}",
+            "metric": "p95",
+            "from": "2026-12-05T23:02:15Z",
+            "to": "2026-12-05T23:04:30Z",
+            "endpointMetricMatch": false,
+            "bestTime": null
+          }
+        ]
+      }
+    }
+  ]
+}

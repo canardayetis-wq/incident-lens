@@ -7,8 +7,9 @@
 | `stack/` | Docker Compose for Grafana, Prometheus, Tasks API, metrics proxy. Grafana image with the built plugin. Provisioning. |
 | `demo-api/` | Snapshot of the Assignment 5 Tasks API (`src/`, `drizzle/`, `deno.json`, `deno.lock`, `Dockerfile`), so the project starts on its own. |
 | `proxy/` | Deno reverse proxy in front of the Tasks API. Records Prometheus metrics and injects controlled faults. |
-| `plugin/` | Grafana panel plugin `canardayetis-incidentlens-panel` ("Incident Lens"). |
+| `plugin/` | Grafana panel plugin `canardayetis-incidentlens-panel` ("Incident Lens"). Since 1.3.0 it can also run a small model in the browser on WebGPU (`src/evidence/browser.ts`, WebLLM as an on-demand chunk); that path uses no server. |
 | `ai-proxy/` | Deno service, the only component holding a model credential. Fixed system prompt and output schema, mock and live modes, call log `runs/ai-calls.jsonl`. Contract: [EVIDENCE.md](EVIDENCE.md). |
+| `scripts/browser-eval/` | Browser-model evaluation (`run.cjs`), layout check (`layout.cjs`) and 1.3.2 fixes check (`fixes-check.cjs`): Playwright drives the real Grafana panel in Chrome, results in `runs/browser-eval/`. |
 | `bench/` | Stage 4 benchmark runner: Grafana snapshot, three arms through the panel's evidence code, one isolated `claude -p` call per model request, results in `runs/bench/`. Imports `plugin/src/evidence/` with a small `@grafana/data` shim. Tested with a stub CLI. |
 | `scripts/` | Repeatable demo scenarios that write run records to `runs/`. |
 | `fixtures/`, `eval/` | Scenario definitions and evaluation scorer. |

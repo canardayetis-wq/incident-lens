@@ -2,22 +2,36 @@
 
 MIS 233 Final Project · Can Arda Yetiş
 
-Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.2.6) for investigating incidents in a small Tasks API. It works in four steps:
+Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.3.2) for investigating incidents in a small Tasks API. It works in four steps:
 
 1. Compare the selected time window with the preceding one, per endpoint, and flag threshold breaches.
 2. Select the relevant Grafana evidence with stable IDs.
-3. Ask a model for findings that must cite that evidence; the panel checks every finding.
+3. Ask a model for findings that must cite that evidence. The panel checks every number, endpoint, metric and time range in a finding against the cited evidence.
 4. Show each accepted finding on its chart, along with the total token usage.
 
 The research question is whether incident-specific evidence needs fewer model tokens than raw data, without losing detection accuracy.
 
-**Result (measured separately, see [Benchmark results](#benchmark-results)):** selected evidence used **17,469** tokens against raw data's **50,395**, **65.3% fewer**. Both passed **3 of 4** controlled scenarios. All three methods failed db-slowdown on a validator rule, and that failure is kept in the results.
+**New in 1.3 (instructor feedback):**
+- **The model can run in the Grafana browser tab.** The "Browser model" provider runs Qwen2.5-3B on WebGPU through WebLLM. The evidence never leaves the browser, and there is no server model and no API key.
+- **The panel adapts to its own size.** Below 640 px it switches to a compact layout with one chart and a metric switcher.
+
+**Results, two separate experiments:**
+- **Claude Code benchmark** ([Benchmark results](#benchmark-results)): selected evidence used **17,469** tokens against raw data's **50,395**, **65.3% fewer**. Both passed **3 of 4** controlled scenarios. All three methods failed db-slowdown on a validator rule, and that failure is kept in the results.
+- **Browser model in Grafana** ([Browser model evaluation](#browser-model-evaluation)): selected evidence used **8,381** tokens against raw's **52,685** (**84.1% fewer**) and **86% less inference time**. The 3B model failed quality in **all four scenarios with every method**.
+- **How to read the two:** the browser experiment measures what evidence selection does to a small local model's prompt size and latency; the Claude benchmark is the quality evidence. A 3B model in a browser tab is too weak for this task, and the report says so rather than hiding it.
+
+**Browser model requirements:**
+- Chrome or Edge with WebGPU and a GPU with `shader-f16` (Apple Silicon works).
+- About 2 GB for the first model download.
+- Without these, the panel says why, and Mock mode still shows the whole flow.
 
 ## Repository contents
 
 | Item | Path |
 |---|---|
 | Plugin source, `plugin.json`, build scripts | `plugin/` (`src/plugin.json`, `package.json` scripts, `.config/` webpack and Jest setup) |
+| Browser model evaluation (separate experiment) | [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md); run records in `runs/browser-eval/` |
+| Browser evaluation, layout and fixes checks | `scripts/browser-eval/` |
 | Local stack (Grafana, Prometheus, Tasks API, proxies) | `stack/`, `demo-api/`, `proxy/`, `ai-proxy/` |
 | Incident scripts | `scripts/` |
 | Benchmark runner, scorer, expected results | `bench/`, `eval/`, `fixtures/` |
@@ -74,11 +88,18 @@ The benchmark scenarios use `deno run -A scripts/scenario.ts <error-spike|traffi
 ### 3. Investigate
 
 1. Set an **absolute** time range that lies inside the run's traffic. Take the fault times from the run record `runs/<run-id>.json`: `window` is the traffic period, and `expected.onset` / `expected.resolved` are the fault. For the command above, use 2 minutes before the onset to 1 minute after the resolution.
-   - On a fresh stack, a range that starts before the traffic shows "partial" metrics and "insufficient evidence" instead of a breach. The panel does not judge a window it cannot fully see.
+   - On a fresh stack, a range that starts before the traffic shows "partial" metrics and a "Not tested" notice instead of a breach. The panel does not judge a window it cannot fully see.
    - "No baseline" on the cards only means the stack was idle before the run; the breach is still flagged.
-2. The panel picks the worst endpoint, or choose `POST /api/tasks`.
+2. The dashboard opens on `POST /api/tasks` (the panel's default-endpoint option). Pick another endpoint in the selector or in the endpoint table, which marks every breach.
 3. Click **Investigate (mock)**. The result is labelled "MOCK provider · estimated tokens" and lists the accepted finding with its cited evidence.
 4. Click **Show on chart** to highlight the finding's interval, or **Zoom** to set the dashboard to it.
+5. **Browser model (live inference in the tab):** use a recent Chrome or Edge on a machine with a WebGPU GPU that supports `shader-f16` (Apple Silicon works).
+   - Choose **Browser model** and click **Load model**. The first load downloads about 2 GB from Hugging Face; later loads come from the browser cache in about 2 s.
+   - Pick an evidence method (**selected**, **summary** or **raw**) and click **Investigate (browser)**. The result shows the model, the runtime token counts and the prefill and decode speeds; **Download result (JSON)** saves the record.
+   - An unsupported browser or GPU, a failed load and an inference error are shown in the panel; Mock stays available.
+   - Raw evidence over the 6-minute window is about 13,000 prompt tokens, about 3 minutes on an M4. On a 16 GB machine, close other heavy apps first (see [Limitations](#limitations)).
+   - Evidence that would not fit the model's context (more than 14,848 prompt tokens, estimated before the model runs) is refused with a message. This applies, for example, to raw evidence over an hour. Choose selected or summary evidence, or a shorter range.
+6. **Compact layout:** Edit the dashboard and drag the panel's corner to make it narrower than 640 px. Discard the change afterwards.
 
 To stop the stack: `cd stack && docker compose down`.
 
@@ -88,17 +109,31 @@ To stop the stack: `cd stack && docker compose down`.
 - An endpoint picker and an "All endpoints" table. Clicking a row selects that endpoint.
 - Cards for requests/s, error ratio and p95 latency. Each compares the window with the preceding window of equal length (PromQL `offset $__range`) and is marked when it breaches a threshold.
 - Three charts: the current window as solid lines, the preceding one dashed, and threshold lines on error ratio and p95. Dragging across a chart zooms the dashboard time range.
-- Thresholds, the default endpoint, the evidence method and the AI mode are panel options (Edit → Incident Lens options).
+- Thresholds, the default endpoint, the default evidence method and the default AI provider are panel options (Edit → Incident Lens options). The panel also has its own provider (Mock, Browser model, Server) and evidence-method (selected, summary, raw) switches.
+- **Layout from the panel's own size**, not the browser window's: at 640 px or wider, cards, three charts and the endpoint table. Narrower, it shows:
+  - an incident status line;
+  - a one-line endpoint summary with breach markers;
+  - the investigation controls and findings;
+  - one chart, drawn at the panel's pixel size and height, with a metric switcher (Requests/s, Error ratio, p95);
+  - an endpoint list instead of the table.
+  Show on chart switches the single chart to the finding's metric.
 - No data, too few points, sparse traffic and a missing baseline are reported explicitly instead of as false breaches.
 - **AI investigation:**
-  - The panel builds an evidence document from its Grafana data frames in the browser (`plugin/src/evidence/`) and sends it to the local ai-proxy, which adds the fixed instructions and output schema.
+  - The panel builds an evidence document from its Grafana data frames in the browser (`plugin/src/evidence/`). It sends the document to the provider: the model in the browser tab, or the local ai-proxy, which adds the same fixed instructions and output schema.
   - Every number, endpoint, metric and time range in the answer is checked against the evidence that was sent (`validate.ts`). A finding that fails is shown as rejected with its reason.
   - The model may ask for one scoped follow-up with per-sample data.
   - Token totals cover all calls; MOCK totals are labelled as estimates.
 
 ## AI provider
 
-The default is **MOCK**: a deterministic answer built from the breach lines in the evidence, with estimated token counts. It needs no credential and calls no model. The demo and screenshots use MOCK mode.
+The default is **MOCK**: a deterministic answer built from the breach lines in the evidence, with estimated token counts. It needs no credential and calls no model.
+
+**Browser model** (1.3) runs `Qwen2.5-3B-Instruct-q4f16_1-MLC` in the browser tab on WebGPU through WebLLM (`plugin/src/evidence/browser.ts`):
+- Same instructions, schema, validation, follow-up rule and Show on chart as the other providers.
+- Fixed settings: temperature 0, seed 233, max 1,536 output tokens, a 16,384-token context, 256-token prefill steps.
+- Token counts are the runtime's own. Model loading is reported separately from inference.
+- The runtime is a separate on-demand chunk (about 6 MB); the panel bundle stays at about 72 KB. The bundle contains the system prompt and no credential.
+- Contract: [EVIDENCE.md](docs/EVIDENCE.md#browser-provider-130).
 
 **Live** mode uses Claude Opus 5.5 through the official SDK in the ai-proxy, so the credential never reaches the browser:
 1. Export `ANTHROPIC_API_KEY` in your own shell before `docker compose up -d ai-proxy`.
@@ -147,6 +182,25 @@ cd bench && deno task bench replay --run runs/bench/error-spike-2026-12-05T22-28
 
 `deno task bench run --snapshot <path> --live` makes new subscription-backed calls. It needs `claude` signed in through claude.ai, and it refuses when an API key is set.
 
+## Browser model evaluation
+
+**A separate experiment through the Grafana browser path**, not a comparison with the Claude numbers (different model and tokenizer). `scripts/browser-eval/run.cjs` drives the real panel in Chrome: four scenarios × three methods, same model, settings, validator and scorer. Details, findings and limits: [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md).
+
+| Method | Quality pass | Endpoint+metric found | Calls | **Total tokens** (runtime) | Inference time | Rejected findings |
+|---|---|---|---|---|---|---|
+| raw query series | 0 of 4 | 0 of 4 | 4 | **52,685** | 642.3 s | 5 |
+| fixed summary | 0 of 4 | 2 of 4 | 4 | **12,469** | 145.0 s | 1 |
+| selected evidence | 0 of 4 | 2 of 4 | 4 | **8,381** | 90.7 s | 2 |
+
+- Model load: 2.0–2.1 s from the browser cache per page, not part of inference. The first download took 65.7 s and 103.1 s in two earlier runs.
+- Requests to the ai-proxy during the run: 0. During investigations, only Grafana's own dashboard queries.
+- In every run the evidence the panel built in the browser is byte-identical to the benchmark's evidence for the pinned snapshot.
+- **The 3B model is too weak for this task:**
+  - every accepted finding spans the whole window, so no finding has the incident's timing;
+  - all three methods called the normal scenario an incident;
+  - raw never named the right endpoint and metric.
+- **The validator accepted false comparisons** such as "0.000 exceeds the threshold of 0.050", because it checks that numbers are grounded in the evidence, not that a stated breach is real. The scorer still fails these answers. Adding a direction check is a follow-up; the validator was left unchanged for this experiment.
+
 ## Rubric checklist
 
 Each claim links to its evidence and to the steps a grader can follow to check it.
@@ -154,11 +208,11 @@ Each claim links to its evidence and to the steps a grader can follow to check i
 | Rubric item | Claim | Evidence | How to verify |
 |---|---|---|---|
 | Plugin builds, loads, shows the name (90%) | Builds with the create-plugin toolchain and loads in Grafana 13.2.4; the header shows "Can Arda Yetiş" | `plugin/`, `plugin/src/student.ts` | `cd plugin && npm ci && npm run build`, or `cd stack && docker compose up -d --build`. Then `docker compose logs grafana \| grep "Plugin registered"` and open http://localhost:3000. |
-| README and 1–2 minute demo (10%) | This README; a 95 s captioned demo | The video is submitted with the course submission, not stored here | Play the video. The Grafana part is labelled MOCK; the token table is labelled as the separate measured benchmark. |
-| Panel operations (bonus 1–15) | Endpoint picker and table selection, window-vs-baseline cards, three comparison charts with thresholds, drag-to-zoom, Show on chart highlight, Zoom to finding, panel options, explicit no-data, sparse and baseline states | `plugin/src/components/`, `plugin/src/analysis/` | Generate an incident (Setup step 2), then click a table row, drag across a chart, click Investigate, Show on chart and Zoom. |
-| AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence in the browser, validates every finding against it, and links accepted findings to the chart. The model call goes through the local ai-proxy, so the credential stays out of the browser. | `plugin/src/evidence/` (`select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md) | Click Investigate (mock). Check that the finding's cited IDs and values match the evidence. `npx jest src/evidence` runs 126 validation tests. |
-| Qualitative bonus (originality, research value) | A measured token-budget experiment: three evidence methods, one model, four controlled incidents with pinned expected results and an automatic scorer, failures included | [RESULTS.md](docs/RESULTS.md), [EVALUATION.md](docs/EVALUATION.md), `bench/`, `eval/`, `fixtures/`, `runs/bench/` | Rescore any run with `eval/score.ts` (command above). The totals match the tables. |
-| Tests (bonus 1) | 191 Jest tests for the plugin; Deno tests for the proxy and scripts (11), ai-proxy (8), benchmark runner (28) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/proxy_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
+| README and 1–2 minute demo (10%) | This README; a captioned demo of live in-browser inference and the compact layout (1.3), plus the earlier MOCK demo | The videos are submitted with the course submission, not stored here | Play the 1.3 video: the model loads and answers in the Grafana tab, the network note shows 0 ai-proxy requests, and the panel is resized to its compact layout. |
+| Panel operations (bonus 1–15) | Endpoint picker and table selection, window-vs-baseline cards, three comparison charts with thresholds, drag-to-zoom, Show on chart highlight, Zoom to finding, panel options, explicit no-data, sparse and baseline states; a compact layout from the panel's own size with a single chart and metric switcher (1.3) | `plugin/src/components/`, `plugin/src/analysis/` | Generate an incident (Setup step 2), then click a table row, drag across a chart, click Investigate, Show on chart and Zoom. |
+| AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence and checks every number, endpoint, metric and time range in a finding against it. It does not check whether a stated breach is real. Accepted findings are linked to the chart. Since 1.3 a real model runs in the Grafana browser tab (WebGPU); it was evaluated through that path on four scenarios × three methods. The server provider keeps its credential in the ai-proxy. | `plugin/src/evidence/` (`browser.ts`, `select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) | Setup step 3.5: choose Browser model, Load model, Investigate (browser), Show on chart. `npx jest src/evidence` runs the validation and browser-provider tests. |
+| Qualitative bonus (originality, research value) | Two measured token-budget experiments with three evidence methods and four controlled incidents, pinned expected results and an automatic scorer, failures included: Claude Code in the terminal, and a browser model through the Grafana panel | [RESULTS.md](docs/RESULTS.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md), [EVALUATION.md](docs/EVALUATION.md), `bench/`, `eval/`, `fixtures/`, `runs/bench/`, `runs/browser-eval/` | Rescore any run with `eval/score.ts` (commands above and in RESULTS-BROWSER.md). The totals match the tables. |
+| Tests (bonus 1) | 226 Jest tests for the plugin, including the browser provider and its size limit, browser mode in the panel and both layouts; Deno tests for the proxy and scripts (11), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/proxy_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
 | Data source usage and operations | Prometheus queries per route: request rate, 5xx rate and p95 from histogram buckets, plus the preceding window via `offset $__range`. The metrics come from a custom exporter in the proxy. | `stack/grafana/dashboards/incident-lens.json`, `proxy/metrics.ts`, [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Open the panel's queries (Edit), or http://localhost:9091/metrics. |
 | Code quality and documentation | TypeScript with typecheck and ESLint clean; contracts and decisions documented; changelog per release | `docs/`, [CHANGELOG](plugin/CHANGELOG.md) | `cd plugin && npm run typecheck && npm run lint` |
 | Public GitHub repository (bonus 1) | This repository | https://github.com/canardayetis-wq/incident-lens | Open the link without signing in. |
@@ -187,6 +241,22 @@ cd bench && deno task test
 deno test --config bench/deno.json -A eval/score_test.ts
 ```
 
+Browser model evaluation and layout check (Chrome with WebGPU, stack running; makes no request to the ai-proxy):
+
+```bash
+node scripts/browser-eval/run.cjs
+```
+
+```bash
+node scripts/browser-eval/layout.cjs
+```
+
+Check of the 1.3.2 fixes (size limit, inference, notice); writes `docs/screenshots/fixes-1.3.2-*`:
+
+```bash
+node scripts/browser-eval/fixes-check.cjs
+```
+
 `test:ci` uses `--forceExit`, because Jest otherwise hangs on a React scheduler handle under Node 24.
 
 To release a changed panel:
@@ -198,6 +268,9 @@ Grafana loads `module.js?_cache=<version>`, so without a bump, browsers keep the
 ## Limitations
 
 - The incidents are simulated by a proxy in front of the Tasks API, and the slowdown is a proxy delay, not a real database.
-- The demo uses MOCK mode. Live mode in the panel was not exercised with a credential. The measured results come from the terminal benchmark, which uses the same evidence and validation code.
+- The browser model is a 3B model; it failed quality in every scenario. The browser evaluation shows the token and latency effect of evidence selection in the real Grafana path, not that a small model solves the task.
+- The validator checks that numbers, endpoints, metrics and times are grounded in the evidence. It does not check that a stated breach is real, so a small model's false comparison can be labelled accepted (the scorer still fails it).
+- On the 16 GB test Mac, the first two raw-evidence runs in the browser crashed the window server and then the machine. Release 1.3.1 prefills 256 tokens per GPU step; after that, all runs completed. Release 1.3.2 also refuses evidence that would not fit the context window, before the model runs. Prompts near the limit on small machines remain a risk.
+- The server (Claude) provider in the panel was not exercised with a credential. The Claude results come from the terminal benchmark, which uses the same evidence and validation code.
 - The validator is deliberately strict. It rejected correct previous-window values in db-slowdown and an ambiguous number list in one summary answer.
 - Grafana runs with anonymous admin access for local use only.
