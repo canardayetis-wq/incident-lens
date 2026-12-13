@@ -4,6 +4,13 @@ A Grafana panel plugin for incident investigation on the Tasks API metrics. It c
 
 Panel queries (refIds `req`, `err`, `p95`, `req_prev`, `err_prev`, `p95_prev`) are defined in `docs/ARCHITECTURE.md`. Analysis code lives in `src/analysis/` and has no React dependency.
 
+## Other plugins in this folder
+
+One build produces three plugins (contract: `docs/DATASOURCE.md`):
+
+- `src/datasource/`: the data source "Tasks API Events" (`canardayetis-tasksevents-datasource`), with REST queries and a WebSocket stream.
+- `src/live-panel/`: the panel "Live Requests" (`canardayetis-liverequests-panel`), which shows that stream.
+
 ## Build
 
 ```

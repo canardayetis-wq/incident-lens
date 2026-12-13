@@ -1,14 +1,18 @@
 // Can Arda Yetiş
-// Reverse proxy in front of the Tasks API: Prometheus metrics plus controlled faults.
+// Reverse proxy in front of the Tasks API: Prometheus metrics, request events and controlled faults.
 // The Tasks API itself is not modified.
 import { Metrics, routeOf } from "./metrics.ts";
+import { eventsHandler } from "./events_api.ts";
+import { EventStore } from "./events.ts";
 import { activeRules, type ChaosRule, matchRule, parseRules } from "./chaos.ts";
 
 const UPSTREAM = Deno.env.get("UPSTREAM") ?? "http://localhost:8000";
 const PORT = Number(Deno.env.get("PORT") ?? 8080);
 const ADMIN_PORT = Number(Deno.env.get("ADMIN_PORT") ?? 9091);
+const EVENTS_PORT = Number(Deno.env.get("EVENTS_PORT") ?? 9092);
 
 const metrics = new Metrics();
+const events = new EventStore();
 let rules: ChaosRule[] = [];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -52,12 +56,15 @@ async function proxy(req: Request): Promise<Response> {
   } catch (e) {
     res = json({ error: "upstream unavailable", detail: String(e) }, 502);
   }
-  metrics.observe(
-    req.method,
+  const durationMs = performance.now() - start;
+  metrics.observe(req.method, route, res.status, durationMs / 1000);
+  events.record({
+    method: req.method,
     route,
-    res.status,
-    (performance.now() - start) / 1000,
-  );
+    status: res.status,
+    durationMs: Math.round(durationMs * 100) / 100,
+    injected: rule !== undefined,
+  });
   return res;
 }
 
@@ -98,3 +105,5 @@ async function admin(req: Request): Promise<Response> {
 
 Deno.serve({ port: PORT, hostname: "0.0.0.0" }, proxy);
 Deno.serve({ port: ADMIN_PORT, hostname: "0.0.0.0" }, admin);
+// A port of its own, because Grafana users can reach it and must not reach /__chaos.
+Deno.serve({ port: EVENTS_PORT, hostname: "0.0.0.0" }, eventsHandler(events));

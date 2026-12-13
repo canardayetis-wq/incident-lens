@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Live Requests",
+  "id": "canardayetis-liverequests-panel",
+  "info": {
+    "keywords": ["panel", "live", "websocket", "requests"],
+    "description": "Requests of the Tasks API as they happen, with a way to open an error burst in Incident Lens.",
+    "author": {
+      "name": "Can Arda Yetiş"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

@@ -1,6 +1,6 @@
 {
   "uid": "incident-lens-home",
-  "title": "Incident Lens · browser AI and adaptive layout",
+  "title": "Incident Lens · live data, browser AI and adaptive layout",
   "tags": [
     "mis233"
   ],
@@ -14,6 +14,14 @@
   "links": [
     {
       "type": "link",
+      "title": "Live Requests (WebSocket, data source)",
+      "url": "/d/live-requests",
+      "keepTime": false,
+      "icon": "bolt",
+      "targetBlank": false
+    },
+    {
+      "type": "link",
       "title": "Single full-width panel",
       "url": "/d/incident-lens",
       "keepTime": true,
@@ -25,7 +33,7 @@
     {
       "id": 10,
       "type": "text",
-      "title": "What changed after the feedback",
+      "title": "Start here",
       "gridPos": {
         "x": 0,
         "y": 0,
@@ -34,7 +42,38 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "- **AI in this browser tab:** click **Load model** (about 2 GB, first time only), then **Investigate (browser)**. No server, no API key. No WebGPU? Choose **Mock**.\n- **Layout follows the panel's own size:** the same plugin is below at two widths. To see it switch at 640 px, open [the editable copy](/d/incident-lens-home), press **Edit** and drag a panel's corner.\n- **Sample data:** for its first hour the stack makes its own traffic, with a one-minute failure on POST /api/tasks every five minutes. After a fresh start, wait about 6 minutes."
+        "content": "- **Live data (WebSocket):** every request, through our own data source plugin. [Its REST queries](/d/live-requests) have their own dashboard.\n- **AI in this tab:** in Incident Lens, **Load model** (2 GB, first time only), then **Investigate (browser)**. No WebGPU? Choose **Mock**.\n- **Adaptive layout:** the same plugin at two widths. In [the editable copy](/d/incident-lens-home), press **Edit** and drag a corner past 640 px.\n- **Sample incident:** POST /api/tasks fails one minute in every five. Fresh start: Incident Lens needs about 6 minutes of data."
+      }
+    },
+    {
+      "id": 3,
+      "type": "canardayetis-liverequests-panel",
+      "title": "Live Requests · WebSocket",
+      "datasource": {
+        "type": "canardayetis-tasksevents-datasource",
+        "uid": "tasks-events"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "canardayetis-tasksevents-datasource",
+            "uid": "tasks-events"
+          },
+          "queryType": "live",
+          "historySec": 300
+        }
+      ],
+      "options": {
+        "windowSec": 60,
+        "errorRatioThreshold": 0.05,
+        "showFeed": true
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 7
       }
     },
     {
@@ -43,7 +82,7 @@
       "title": "Incident Lens",
       "gridPos": {
         "x": 0,
-        "y": 5,
+        "y": 12,
         "w": 16,
         "h": 22
       },
@@ -123,7 +162,7 @@
       "title": "Incident Lens · narrow panel",
       "gridPos": {
         "x": 16,
-        "y": 5,
+        "y": 12,
         "w": 8,
         "h": 22
       },

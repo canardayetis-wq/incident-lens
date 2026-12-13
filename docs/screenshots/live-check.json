@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-13T18:26:15.205Z",
+  "results": [
+    {
+      "name": "REST time series",
+      "ok": true,
+      "detail": "4 series"
+    },
+    {
+      "name": "REST request table",
+      "ok": true,
+      "detail": "255 matching"
+    },
+    {
+      "name": "REST refuses a bad parameter",
+      "ok": true,
+      "detail": "metric must be one of: count, rate, errors, errorRatio, avgMs, p50Ms, p95Ms, maxMs"
+    },
+    {
+      "name": "Save & test",
+      "ok": true,
+      "detail": "REST API and live stream work. 500 requests in the history."
+    },
+    {
+      "name": "panel updates from the WebSocket",
+      "ok": true,
+      "detail": "ws://localhost:3000/api/datasources/proxy/uid/tasks-events/api/v1/stream?backfillSec=300"
+    },
+    {
+      "name": "a new fault appears live",
+      "ok": true,
+      "detail": "0.2 s after it was switched on, request 513"
+    },
+    {
+      "name": "pause holds the panel",
+      "ok": true
+    },
+    {
+      "name": "endpoint and error filters",
+      "ok": true,
+      "detail": "80 rows"
+    },
+    {
+      "name": "Zoom to errors sets the time range",
+      "ok": true,
+      "detail": "?from=2026-12-13T18:22:50.811Z&to=2026-12-13T18:25:50.811Z&timezone=browser&var-route=$__all&refresh=30s"
+    },
+    {
+      "name": "variable filters the stream",
+      "ok": true,
+      "detail": "ws://localhost:3000/api/datasources/proxy/uid/tasks-events/api/v1/stream?route=%2Fhealth&backfillSec=300"
+    },
+    {
+      "name": "resumes without a lost or repeated request",
+      "ok": true,
+      "detail": "requests 1–592, each once; 5 of 5 made while frozen were in the 11 sent on resume"
+    },
+    {
+      "name": "unreachable API is explained",
+      "ok": true,
+      "detail": "The events API cannot be reached. Check that the proxy service is running and that the URL is right."
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

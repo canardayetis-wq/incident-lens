@@ -35,6 +35,14 @@ Deno.test("Metrics renders counters and cumulative buckets", () => {
   assertMatch(text, /_count\{method="POST",route="\/api\/tasks"\} 2/);
 });
 
+Deno.test("error series start at 0, so rate() counts the first failure in both counters", () => {
+  const m = new Metrics();
+  m.observe("POST", "/api/tasks", 201, 0.01);
+  const text = m.render();
+  assertMatch(text, /requests_total\{[^}]*status="500"\} 0/);
+  assertMatch(text, /errors_total\{[^}]*\} 0/);
+});
+
 Deno.test("chaos rules validate and match by method, route and probability", () => {
   const rules = parseRules({
     rules: [{ method: "post", route: "/api/tasks", status: 500 }],

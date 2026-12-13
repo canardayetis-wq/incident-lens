@@ -2,6 +2,15 @@
 
 Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`) whenever a changed bundle is released. Grafana loads the panel as `module.js?_cache=<version>`, so an unchanged version lets browsers keep the old bundle.
 
+## 1.4.0 (13 December 2026)
+
+Adds a data source plugin, WebSocket live data and a second panel plugin. Incident Lens itself is unchanged. Contract: `docs/DATASOURCE.md`.
+- New data source `canardayetis-tasksevents-datasource`: time series and request tables over REST, a live stream over WebSocket, filters, dashboard variables, per-query errors and a two-part "Save & test".
+- New panel `canardayetis-liverequests-panel`: requests, errors and p95 of the last minutes as they happen, with pause, filters and "Zoom to errors" for Incident Lens.
+- New dashboard `live-requests`. The home dashboard shows the live panel first, then Incident Lens.
+- Demo stack, outside the plugin: the proxy exports its error series at 0 from the first request on a route. Before, the request rate was too low at the start of an incident, and the error ratio could pass 100% on a fresh stack. The evaluation snapshots are unchanged.
+- `webpack.config.ts` extends the scaffold's configuration to copy the logos of the nested plugins.
+
 ## 1.3.3 (13 December 2026)
 
 Makes the 1.3 features visible as soon as Grafana opens. Prompts, model settings, evidence and validation are unchanged, so the browser evaluation still applies.

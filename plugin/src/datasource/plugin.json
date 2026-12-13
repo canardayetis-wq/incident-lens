@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Tasks API Events",
+  "id": "canardayetis-tasksevents-datasource",
+  "metrics": true,
+  "streaming": true,
+  "info": {
+    "keywords": ["datasource", "requests", "websocket", "streaming", "rest"],
+    "description": "Requests of the Tasks API: time series and tables over REST, and a live stream over WebSocket.",
+    "author": {
+      "name": "Can Arda Yetiş"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

@@ -19,6 +19,8 @@ services:
       UPSTREAM: http://tasks-api:8000
       PORT: "8080"
       ADMIN_PORT: "9091"
+      # Read-only request history (REST and WebSocket). Not published: Grafana's data source proxy serves it.
+      EVENTS_PORT: "9092"
     volumes:
       - ../proxy:/proxy:ro
     ports:
@@ -65,7 +67,7 @@ services:
     depends_on: [proxy]
 
   grafana:
-    # Grafana 13.2.4 with the panel built from ../plugin inside the image (grafana/Dockerfile).
+    # Grafana 13.2.4 with the plugins built from ../plugin inside the image (grafana/Dockerfile).
     build:
       context: ./grafana
       additional_contexts:
@@ -74,7 +76,7 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       GF_AUTH_DISABLE_LOGIN_FORM: "true"
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: canardayetis-incidentlens-panel
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: canardayetis-incidentlens-panel,canardayetis-liverequests-panel,canardayetis-tasksevents-datasource
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/incident-lens-home.json
       GF_NEWS_NEWS_FEED_ENABLED: "false"
     volumes:

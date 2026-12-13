@@ -30,6 +30,9 @@ export function routeOf(path: string): string {
   return "other";
 }
 
+/** Error statuses the proxy or a fault can answer. Their request series start at 0, see observe(). */
+const ERROR_STATUSES = ["500", "502", "503"];
+
 type Hist = { buckets: number[]; sum: number; count: number };
 
 export class Metrics {
@@ -38,11 +41,17 @@ export class Metrics {
   #errors = new Map<string, number>();
 
   observe(method: string, route: string, status: number, seconds: number) {
+    // Error series start at 0 with the first request on a route. A series that first appears
+    // with a value loses its first increase in rate(), so req would be too low during an
+    // incident and the error ratio could pass 100%.
+    for (const s of ERROR_STATUSES) {
+      const k = JSON.stringify([method, route, s]);
+      if (!this.#requests.has(k)) this.#requests.set(k, 0);
+    }
     const rk = JSON.stringify([method, route, String(status)]);
     this.#requests.set(rk, (this.#requests.get(rk) ?? 0) + 1);
     const dk = JSON.stringify([method, route]);
-    // The 5xx counter exists at 0 from the first request on a route, so Prometheus sees
-    // a zero sample before the first failure and rate() counts that first increase.
+    // The 5xx counter starts at 0 for the same reason.
     this.#errors.set(dk, (this.#errors.get(dk) ?? 0) + (status >= 500 ? 1 : 0));
     let h = this.#durations.get(dk);
     if (!h) {

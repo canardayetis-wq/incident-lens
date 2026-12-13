@@ -2,30 +2,35 @@
 
 MIS 233 Final Project · Can Arda Yetiş
 
-## What changed after the feedback
+## New in this version (1.4.0, 13 December)
 
-| Feedback | Change | Where |
+| New | What you see | Where to check it |
 |---|---|---|
-| Run the AI in the browser, inside Grafana | Qwen2.5-3B runs in the Grafana tab on WebGPU. There is no server model and no API key, and the evidence stays in the browser. | `plugin/src/evidence/browser.ts` |
-| Show it live and evaluate it | A recorded live run, and 12 measured investigations through the real panel | [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) |
-| Adapt the panel to its own size | Below 640 px of panel width it switches to a compact layout | `plugin/src/components/IncidentLensPanel.tsx` |
+| **Data source plugin** | "Tasks API Events" queries the proxy's history of requests to the Tasks API over REST, as time series or as a table, with filters, variables and clear errors | [dashboard](http://localhost:3000/d/live-requests), [settings with Save & test](http://localhost:3000/connections/datasources/edit/tasks-events) |
+| **WebSocket live data** | Requests appear as they happen. After a lost connection the panel continues after the last request it saw, as long as the proxy still holds the history; otherwise it says what is missing | first panel of the home dashboard |
+| **Second panel plugin** | "Live Requests". **Zoom to errors** hands an error burst to Incident Lens | first panel of the home dashboard |
 
-![Live run in Grafana: the model loads, investigates, and the panel switches layout when resized](docs/images/browser-ai-demo.gif)
+![Live Requests panel and the data source's REST queries](docs/images/live-requests-dashboard.png)
 
-The home dashboard now opens with both: the browser model is selected, and the same panel is shown at two widths.
+Added after the feedback (1.3):
 
-![Home dashboard: the panel in its wide and compact layouts, with the browser model selected](docs/images/home-dashboard.png)
+| Feedback | Change | Where to check it |
+|---|---|---|
+| Run the AI in the browser, inside Grafana | Qwen2.5-3B runs in the Grafana tab on WebGPU, without a server model or an API key | Incident Lens: **Load model**, then **Investigate (browser)** |
+| Show it live and evaluate it | A recorded live run, and 12 measured investigations through the real panel | demo clip, [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) |
+| Adapt the panel to its own size | Below 640 px of panel width it switches to a compact layout | the two Incident Lens panels of the home dashboard |
 
-A finding from the browser model, with its cited Grafana evidence:
+![Home dashboard: live panel, and Incident Lens in its wide and compact layouts](docs/images/home-dashboard.png)
 
-![A finding from the browser model](docs/images/browser-model-finding.png)
+![AI in the browser: the model loads, investigates, and the panel switches layout when resized](docs/images/browser-ai-demo.gif)
 
-- Code: [commit 3547ea0](https://github.com/canardayetis-wq/incident-lens/commit/3547ea0) (9 December) added both features. Release 1.3.3 (13 December) makes them visible as soon as Grafana opens. Details: [plugin/CHANGELOG.md](plugin/CHANGELOG.md).
-- The full clip is 84 s in real time on an Apple M4, with the model already in the browser cache; the animation above is a shortened version. It shows the controlled incident of 5 December. Full clip: [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4).
+**Demo:** [docs/demo/incident-lens-demo-1.4.0.mp4](docs/demo/incident-lens-demo-1.4.0.mp4) shows live data, AI in the browser and the data source in real time on an Apple M4, with the model already in the browser cache. All releases: [plugin/CHANGELOG.md](plugin/CHANGELOG.md). The saved result of the 13-step live check is [live-check.json](docs/screenshots/live-check.json).
+
+**Run it:** `cd stack && docker compose up -d --build`, then open http://localhost:3000. The first build takes a few minutes. After that the live panel shows requests at once. Incident Lens shows the sample incident after about 6 minutes, because it needs that much data. Every bonus claim has its check steps in the [rubric checklist](#rubric-checklist).
 
 ## Overview
 
-Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.3.3) for investigating incidents in a small Tasks API. It works in four steps:
+Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.4.0) for investigating incidents in a small Tasks API. It works in four steps:
 
 1. Compare the selected time window with the preceding one, per endpoint, and flag threshold breaches.
 2. Select the relevant Grafana evidence with stable IDs.
@@ -51,6 +56,9 @@ The research question is whether incident-specific evidence needs fewer model to
 | Plugin source, `plugin.json`, build scripts | `plugin/` (`src/plugin.json`, `package.json` scripts, `.config/` webpack and Jest setup) |
 | Browser model evaluation (separate experiment) | [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md); run records in `runs/browser-eval/` |
 | Browser evaluation, layout and fixes checks | `scripts/browser-eval/` |
+| **Demo clip, 1.4.0** (live data, browser AI, data source) | [docs/demo/incident-lens-demo-1.4.0.mp4](docs/demo/incident-lens-demo-1.4.0.mp4) |
+| Demo clip, 1.3.3 (browser AI in both layouts, resize) | [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4) |
+| Data source, WebSocket stream and second panel | [docs/DATASOURCE.md](docs/DATASOURCE.md); live check in `scripts/live-check/`, [last result](docs/screenshots/live-check.json) |
 | Local stack (Grafana, Prometheus, Tasks API, proxies) | `stack/`, `demo-api/`, `proxy/`, `ai-proxy/` |
 | Incident scripts | `scripts/` |
 | Benchmark runner, scorer, expected results | `bench/`, `eval/`, `fixtures/` |
@@ -75,12 +83,13 @@ docker compose up -d --build
 
 The first build installs the plugin's npm packages and builds the panel inside the Grafana image (`stack/grafana/Dockerfile`), so no prebuilt `plugin/dist` is needed. It takes a few minutes.
 
-Open http://localhost:3000. Grafana runs with anonymous admin access on localhost only. The home dashboard is "Incident Lens · browser AI and adaptive layout". It shows the panel at two widths, wide and narrow, with the browser model selected. The link **Single full-width panel** opens the original dashboard, "Incident Lens · Tasks API". The panel header shows **Incident Lens · Can Arda Yetiş**.
+Open http://localhost:3000. Grafana runs with anonymous admin access on localhost only. The home dashboard is "Incident Lens · live data, browser AI and adaptive layout". It shows the live panel first, then Incident Lens at two widths, wide and narrow, with the browser model selected. The link **Single full-width panel** opens the original dashboard, "Incident Lens · Tasks API". The link **Live Requests** opens the dashboard of the new data source. The panel header shows **Incident Lens · Can Arda Yetiş**.
 
 | Service | Address | Role |
 |---|---|---|
 | Grafana 13.2.4 | http://localhost:3000 | dashboard with the panel |
 | Proxy | http://localhost:8080 | Tasks API traffic goes through it |
+| Events API | inside Compose only | request history (REST) and live stream (WebSocket) for the data source |
 | Proxy admin | http://localhost:9091 | `/metrics` for Prometheus, `/__chaos` for controlled faults |
 | Prometheus 3.5.0 | http://localhost:9090 | scrapes the proxy every 15 s |
 | ai-proxy | http://localhost:8787 | `/investigate` for the panel's AI findings, `/health` |
@@ -122,6 +131,14 @@ The benchmark scenarios use `deno run -A scripts/scenario.ts <error-spike|traffi
    - Evidence that would not fit the model's context (more than 14,848 prompt tokens, estimated before the model runs) is refused with a message. This applies, for example, to raw evidence over an hour. Choose selected or summary evidence, or a shorter range.
 6. **Compact layout:** the narrow panel on the home dashboard already shows it. To see a panel switch, open http://localhost:3000/d/incident-lens-home (Grafana's home page itself has no Edit button), press **Edit** and drag its corner past 640 px. Discard the change afterwards.
 
+### 4. Live data and the data source
+
+1. Open http://localhost:3000/d/live-requests while the sample traffic runs. The top panel is LIVE and shows each request as it happens. The charts and tables below it use REST queries of the same data source.
+2. When errors appear, click **Zoom to errors** in the live panel. On the home dashboard, this also moves Incident Lens to the burst.
+3. To see the WebSocket, open the browser's developer tools, then Network → WS → `stream`.
+4. To see the recovery, run `docker compose pause proxy` in `stack/`. Within about 15 s the panel says RECONNECTING. After `docker compose unpause proxy` it continues where it stopped.
+5. To query it yourself, open **Explore** and choose "Tasks API Events". The settings page has **Save & test**.
+
 To stop the stack: `cd stack && docker compose down`.
 
 ## Panel features
@@ -144,6 +161,8 @@ To stop the stack: `cd stack && docker compose down`.
   - Every number, endpoint, metric and time range in the answer is checked against the evidence that was sent (`validate.ts`). A finding that fails is shown as rejected with its reason.
   - The model may ask for one scoped follow-up with per-sample data.
   - Token totals cover all calls; MOCK totals are labelled as estimates.
+
+**Live Requests** (second panel plugin): live numbers, bars, an endpoint table and the latest requests from the WebSocket; pause, filters and Zoom to errors. Details: [DATASOURCE.md](docs/DATASOURCE.md#live-requests-panel).
 
 ## AI provider
 
@@ -228,17 +247,20 @@ Each claim links to its evidence and to the steps a grader can follow to check i
 
 | Rubric item | Claim | Evidence | How to verify |
 |---|---|---|---|
-| Plugin builds, loads, shows the name (90%) | Builds with the create-plugin toolchain and loads in Grafana 13.2.4; the header shows "Can Arda Yetiş" | `plugin/`, `plugin/src/student.ts` | `cd plugin && npm ci && npm run build`, or `cd stack && docker compose up -d --build`. Then `docker compose logs grafana \| grep "Plugin registered"` and open http://localhost:3000. |
-| README and 1–2 minute demo (10%) | This README; a captioned real-time demo of in-browser inference in both layouts | [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4) | Play the clip: the model loads and answers in the Grafana tab, the note shows 0 ai-proxy requests, and the panel is resized to its compact layout. |
+| Plugin builds, loads, shows the name (90%) | Builds with the create-plugin toolchain and loads in Grafana 13.2.4; the header shows "Can Arda Yetiş" | `plugin/`, `plugin/src/student.ts` | `cd plugin && npm ci && npm run build`, or `cd stack && docker compose up -d --build`. Then, in `stack/`, `docker compose logs grafana \| grep "Plugin registered"` and open http://localhost:3000. |
+| README and 1–2 minute demo (10%) | This README; a captioned real-time demo of the live data, the in-browser AI and the data source (1.4.0); an earlier one of both layouts and the resize (1.3.3) | [1.4.0 demo](docs/demo/incident-lens-demo-1.4.0.mp4); [1.3.3 demo](docs/demo/incident-lens-demo-1.3.3.mp4) | Play the 1.4.0 clip. The 1.3.3 clip also shows the panel being resized to its compact layout. |
 | Panel operations (bonus 1–15) | Endpoint picker and table selection, window-vs-baseline cards, three comparison charts with thresholds, drag-to-zoom, Show on chart highlight, Zoom to finding, panel options, explicit no-data, sparse and baseline states; a compact layout from the panel's own size with a single chart and metric switcher (1.3) | `plugin/src/components/`, `plugin/src/analysis/` | Generate an incident (Setup step 2), then click a table row, drag across a chart, click Investigate, Show on chart and Zoom. |
-| AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence and checks every number, endpoint, metric and time range in a finding against it. It does not check whether a stated breach is real. Accepted findings are linked to the chart. Since 1.3 a real model runs in the Grafana browser tab (WebGPU); it was evaluated through that path on four scenarios × three methods. The server provider keeps its credential in the ai-proxy. | `plugin/src/evidence/` (`browser.ts`, `select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) | Setup step 3.5: choose Browser model, Load model, Investigate (browser), Show on chart. `npx jest src/evidence` runs the validation and browser-provider tests. |
+| AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence and checks every number, endpoint, metric and time range in a finding against it. It does not check whether a stated breach is real. Accepted findings are linked to the chart. Since 1.3 a real model runs in the Grafana browser tab (WebGPU); it was evaluated through that path on four scenarios × three methods. The server provider keeps its credential in the ai-proxy. | `plugin/src/evidence/` (`browser.ts`, `select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) | Setup step 3.5: choose Browser model, Load model, Investigate (browser), Show on chart. `cd plugin && npx jest src/evidence` runs the validation and browser-provider tests. |
 | Qualitative bonus (originality, research value) | Two measured token-budget experiments with three evidence methods and four controlled incidents, pinned expected results and an automatic scorer, failures included: Claude Code in the terminal, and a browser model through the Grafana panel | [RESULTS.md](docs/RESULTS.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md), [EVALUATION.md](docs/EVALUATION.md), `bench/`, `eval/`, `fixtures/`, `runs/bench/`, `runs/browser-eval/` | Rescore any run with `eval/score.ts` (commands above and in RESULTS-BROWSER.md). The totals match the tables. |
-| Tests (bonus 1) | 228 Jest tests for the plugin, including the browser provider, its size limit and its shared queue, browser mode in the panel and both layouts; Deno tests for the proxy and scripts (11), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/proxy_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
+| Tests (bonus 1) | 276 Jest tests for the three plugins, including the browser provider, its size limit and its shared queue, browser mode in the panel and both layouts, the data source, the WebSocket client and the live panel; Deno tests for the proxy and scripts (26, with a real WebSocket server), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/*_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
 | Data source usage and operations | Prometheus queries per route: request rate, 5xx rate and p95 from histogram buckets, plus the preceding window via `offset $__range`. The metrics come from a custom exporter in the proxy. | `stack/grafana/dashboards/incident-lens.json`, `proxy/metrics.ts`, [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Open the panel's queries (Edit), or http://localhost:9091/metrics. |
+| Custom data source (bonus 5) and its operations | "Tasks API Events" builds and loads in Grafana. It queries a real REST API with many parameters (range, step, metric, grouping, method, route, status, duration, limit, order), returns time series and tables, supports dashboard variables, and explains every failure | `plugin/src/datasource/`, `proxy/events.ts`, `proxy/events_api.ts`, [DATASOURCE.md](docs/DATASOURCE.md), [settings](docs/images/datasource-config.png) | Setup step 4: open the Live Requests dashboard, edit a chart to see the query editor, then run Save & test on the data source's settings page. |
+| WebSocket live data (bonus 5) | The live panel receives each request over a WebSocket through Grafana, notices a dead connection, reconnects and resumes after the last request. If requests were lost all the same, the panel says which part of its window is missing | `plugin/src/datasource/stream.ts`, `proxy/events_api.ts`, [live check](docs/screenshots/live-check.json) | Setup steps 4.1, 4.3 and 4.4, or `node scripts/live-check/check.cjs`. |
+| Second panel plugin (bonus 1) | "Live Requests", a separate plugin with its own id, options and tests | `plugin/src/live-panel/`, [dashboard](docs/images/live-requests-dashboard.png) | It is the first panel of the home dashboard. In Edit, the visualization list shows both panels. |
 | Code quality and documentation | TypeScript with typecheck and ESLint clean; contracts and decisions documented; changelog per release | `docs/`, [CHANGELOG](plugin/CHANGELOG.md) | `cd plugin && npm run typecheck && npm run lint` |
 | Public GitHub repository (bonus 1) | This repository | https://github.com/canardayetis-wq/incident-lens | Open the link without signing in. |
 | YouTube demo (bonus 1) | Not claimed | – | – |
-| Not claimed | Custom data source, WebSocket live data, extra panels, Superset | – | – |
+| Not claimed | Superset | – | – |
 
 ## Develop and test
 
@@ -247,7 +269,7 @@ cd plugin && npm ci && npm run typecheck && npm run lint && npm run test:ci && n
 ```
 
 ```bash
-deno test proxy/ scripts/
+deno test --allow-net=127.0.0.1 proxy/ scripts/
 ```
 
 ```bash
@@ -272,6 +294,12 @@ node scripts/browser-eval/run.cjs
 node scripts/browser-eval/layout.cjs
 ```
 
+Check of the data source, the WebSocket stream and the live panel. It needs the running stack with sample traffic, Google Chrome, Node and `npm ci` in `plugin/`; it writes `docs/screenshots/live-*` and `datasource-config.png`:
+
+```bash
+node scripts/live-check/check.cjs
+```
+
 Check of the 1.3.2 fixes (size limit, inference, notice); writes `docs/screenshots/fixes-1.3.2-*`:
 
 ```bash
@@ -294,4 +322,5 @@ Grafana loads `module.js?_cache=<version>`, so without a bump, browsers keep the
 - On the 16 GB test Mac, the first two raw-evidence runs in the browser crashed the window server and then the machine. Release 1.3.1 prefills 256 tokens per GPU step; after that, all runs completed. Release 1.3.2 also refuses evidence that would not fit the context window, before the model runs. Prompts near the limit on small machines remain a risk.
 - The server (Claude) provider in the panel was not exercised with a credential. The Claude results come from the terminal benchmark, which uses the same evidence and validation code.
 - The validator is deliberately strict. It rejected correct previous-window values in db-slowdown and an ambiguous number list in one summary answer.
-- Grafana runs with anonymous admin access for local use only.
+- The request history of the data source is in memory. It starts with the proxy and is lost when the proxy stops.
+- Grafana runs with anonymous admin access for local use only. Anyone who can open it on this machine can also change its data sources.

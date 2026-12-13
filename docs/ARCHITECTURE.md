@@ -7,6 +7,8 @@
 | `stack/` | Docker Compose for Grafana, Prometheus, Tasks API, metrics proxy. Grafana image with the built plugin. Provisioning. |
 | `demo-api/` | Snapshot of the Assignment 5 Tasks API (`src/`, `drizzle/`, `deno.json`, `deno.lock`, `Dockerfile`), so the project starts on its own. |
 | `proxy/` | Deno reverse proxy in front of the Tasks API. Records Prometheus metrics and injects controlled faults. `sample-traffic.ts` gives a fresh stack an hour of traffic with a repeating incident; the benchmark does not use it. |
+| `proxy/events*.ts` | Read-only history of every request, over REST and WebSocket (1.4.0). Contract: [DATASOURCE.md](DATASOURCE.md). |
+| `plugin/src/datasource/`, `plugin/src/live-panel/` | Data source plugin "Tasks API Events" and the second panel plugin "Live Requests" (1.4.0), built with the main plugin. |
 | `plugin/` | Grafana panel plugin `canardayetis-incidentlens-panel` ("Incident Lens"). Since 1.3.0 it can also run a small model in the browser on WebGPU (`src/evidence/browser.ts`, WebLLM as an on-demand chunk); that path uses no server. |
 | `ai-proxy/` | Deno service, the only component holding a model credential. Fixed system prompt and output schema, mock and live modes, call log `runs/ai-calls.jsonl`. Contract: [EVIDENCE.md](EVIDENCE.md). |
 | `scripts/browser-eval/` | Browser-model evaluation (`run.cjs`), layout check (`layout.cjs`) and 1.3.2 fixes check (`fixes-check.cjs`): Playwright drives the real Grafana panel in Chrome, results in `runs/browser-eval/`. |
@@ -20,11 +22,11 @@ Versions: Grafana 13.2.4 (matches the plugin's `@grafana/*` 13.2.4 SDK and `graf
 
 ## Ports (host)
 
-Grafana `3000` · proxy (API traffic) `8080` · proxy admin (`/metrics`, `/__chaos`) `9091` · Prometheus `9090` · ai-proxy `8787` (CORS only for `http://localhost:3000`). The Tasks API is reachable only inside Compose.
+Grafana `3000` · proxy (API traffic) `8080` · proxy admin (`/metrics`, `/__chaos`) `9091` · Prometheus `9090` · ai-proxy `8787` (CORS only for `http://localhost:3000`). The Tasks API and the events API (`proxy:9092`) are reachable only inside Compose; Grafana's data source proxy serves the events API to the browser.
 
 ## Metrics (from the proxy)
 
-- `tasks_http_requests_total{method, route, status}` — counter.
+- `tasks_http_requests_total{method, route, status}` — counter. Since 1.4.0 the series for 500, 502 and 503 are exported at 0 from the first request on a route. Before, a new error series lost its first increase in `rate()`, so `req` was too low at the start of an incident and the error ratio could pass 100%.
 - `tasks_http_errors_total{method, route}` — 5xx counter. It is exported at 0 from the first request on a route, so the first failure after a baseline scrape shows in `rate()`.
 - `tasks_http_request_duration_seconds_bucket{method, route, le}` — histogram (plus `_sum`, `_count`).
 - `route` is the normalised template: `/api/tasks`, `/api/tasks/{id}`, `/api/tasks/{id}/attachment`, `/auth/register`, `/auth/login`, `/health`, other paths become `other`.
