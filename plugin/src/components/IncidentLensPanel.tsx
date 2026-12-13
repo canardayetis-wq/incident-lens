@@ -295,7 +295,10 @@ export const IncidentLensPanel: React.FC<Props> = ({
         if (!loaded) {
           return;
         }
-        call = browserCall(loaded.engine, loaded.model);
+        // Another panel on the page may have loaded the model; show it as ready here too.
+        const l = loaded;
+        setBrowser((b) => ({ ...b, phase: 'ready', loaded: l }));
+        call = browserCall(l.engine, l.model);
       }
       const startedAt = new Date();
       const t0 = performance.now();

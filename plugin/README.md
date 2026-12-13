@@ -16,8 +16,17 @@ The full setup and demo are in the project README at the repository root.
 
 ## AI investigation
 
-The panel has an "Investigate" button between the cards and the charts. It builds an evidence document from the panel data (arm `selected`, `summary` or `raw`, set in the "AI investigation" options) and posts it to the local ai-proxy (`aiProxyUrl`, default `http://localhost:8787/investigate`). Findings are validated against the evidence and shown with the cited Grafana values; "Show on chart" highlights the range and "Zoom" sets the dashboard time range.
+The panel has an "Investigate" button between the cards and the charts. It builds an evidence document from the panel's Grafana data and sends it to the chosen provider. The panel has its own switches for the provider and the evidence method (`selected`, `summary`, `raw`); the "AI investigation" options set their defaults.
 
-- `mock` mode returns a deterministic answer with estimated tokens, labelled MOCK. No model is called.
-- `live` mode makes the proxy call the model. The proxy holds the credential and the prompt. The browser holds no credential and sends evidence only.
-- Contract: `docs/EVIDENCE.md`.
+- **Browser model** (since 1.3): `Qwen2.5-3B-Instruct-q4f16_1-MLC` runs in the Grafana browser tab on WebGPU through WebLLM (`src/evidence/browser.ts`).
+  - There is no server model and no API key, and the evidence stays in the browser. Only the model files are downloaded (about 2 GB, once).
+  - It needs a browser and GPU with WebGPU and `shader-f16`. The panel says why when they are missing.
+  - Several panels on one page share the loaded model, and their calls run one after another.
+- **Mock** returns a deterministic answer with estimated tokens, labelled MOCK. No model is called.
+- **Server (Claude)** posts the evidence to the local ai-proxy (`aiProxyUrl`, default `http://localhost:8787/investigate`), which holds the credential.
+
+Every finding is checked against the evidence and shown with the cited Grafana values. "Show on chart" highlights the range, and "Zoom" sets the dashboard time range. Contract: `docs/EVIDENCE.md`.
+
+## Layout
+
+The layout follows the panel's own size, not the browser window's. At 640 px or wider it shows cards, three charts and the endpoint table. Below 640 px it shows an incident status line, a one-line summary, one chart with a metric switcher, and an endpoint list.

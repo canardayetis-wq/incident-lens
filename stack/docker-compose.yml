@@ -26,6 +26,16 @@ services:
       - "127.0.0.1:9091:9091"
     depends_on: [tasks-api]
 
+  sample-traffic:
+    # Sample data, so a fresh stack shows an incident by itself: one minute of HTTP 500 on
+    # POST /api/tasks in every five, for an hour. Stop it before running the scripts in ../scripts.
+    image: denoland/deno:2.6.3
+    working_dir: /proxy
+    command: ["run", "--allow-net", "--allow-env", "sample-traffic.ts"]
+    volumes:
+      - ../proxy:/proxy:ro
+    depends_on: [proxy, tasks-api, prometheus]
+
   ai-proxy:
     # The only component that talks to the model provider (docs/EVIDENCE.md). The credential comes
     # from the host shell (export ANTHROPIC_API_KEY before `up`); nothing is stored in the project.
@@ -65,7 +75,7 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       GF_AUTH_DISABLE_LOGIN_FORM: "true"
       GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: canardayetis-incidentlens-panel
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/incident-lens.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/incident-lens-home.json
       GF_NEWS_NEWS_FEED_ENABLED: "false"
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro

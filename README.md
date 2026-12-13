@@ -2,7 +2,30 @@
 
 MIS 233 Final Project · Can Arda Yetiş
 
-Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.3.2) for investigating incidents in a small Tasks API. It works in four steps:
+## What changed after the feedback
+
+| Feedback | Change | Where |
+|---|---|---|
+| Run the AI in the browser, inside Grafana | Qwen2.5-3B runs in the Grafana tab on WebGPU. There is no server model and no API key, and the evidence stays in the browser. | `plugin/src/evidence/browser.ts` |
+| Show it live and evaluate it | A recorded live run, and 12 measured investigations through the real panel | [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) |
+| Adapt the panel to its own size | Below 640 px of panel width it switches to a compact layout | `plugin/src/components/IncidentLensPanel.tsx` |
+
+![Live run in Grafana: the model loads, investigates, and the panel switches layout when resized](docs/images/browser-ai-demo.gif)
+
+The home dashboard now opens with both: the browser model is selected, and the same panel is shown at two widths.
+
+![Home dashboard: the panel in its wide and compact layouts, with the browser model selected](docs/images/home-dashboard.png)
+
+A finding from the browser model, with its cited Grafana evidence:
+
+![A finding from the browser model](docs/images/browser-model-finding.png)
+
+- Code: [commit 3547ea0](https://github.com/canardayetis-wq/incident-lens/commit/3547ea0) (9 December) added both features. Release 1.3.3 (13 December) makes them visible as soon as Grafana opens. Details: [plugin/CHANGELOG.md](plugin/CHANGELOG.md).
+- The full clip is 84 s in real time on an Apple M4, with the model already in the browser cache; the animation above is a shortened version. It shows the controlled incident of 5 December. Full clip: [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4).
+
+## Overview
+
+Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, version 1.3.3) for investigating incidents in a small Tasks API. It works in four steps:
 
 1. Compare the selected time window with the preceding one, per endpoint, and flag threshold breaches.
 2. Select the relevant Grafana evidence with stable IDs.
@@ -10,10 +33,6 @@ Incident Lens is a Grafana panel plugin (`canardayetis-incidentlens-panel`, vers
 4. Show each accepted finding on its chart, along with the total token usage.
 
 The research question is whether incident-specific evidence needs fewer model tokens than raw data, without losing detection accuracy.
-
-**New in 1.3 (instructor feedback):**
-- **The model can run in the Grafana browser tab.** The "Browser model" provider runs Qwen2.5-3B on WebGPU through WebLLM. The evidence never leaves the browser, and there is no server model and no API key.
-- **The panel adapts to its own size.** Below 640 px it switches to a compact layout with one chart and a metric switcher.
 
 **Results, two separate experiments:**
 - **Claude Code benchmark** ([Benchmark results](#benchmark-results)): selected evidence used **17,469** tokens against raw data's **50,395**, **65.3% fewer**. Both passed **3 of 4** controlled scenarios. All three methods failed db-slowdown on a validator rule, and that failure is kept in the results.
@@ -38,13 +57,13 @@ The research question is whether incident-specific evidence needs fewer model to
 | Measured benchmark results | [docs/RESULTS.md](docs/RESULTS.md); run records in `runs/bench/` |
 | Design and contracts | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/EVIDENCE.md](docs/EVIDENCE.md), [docs/EVALUATION.md](docs/EVALUATION.md) |
 
-The demo video and screenshots are part of the course submission and are not in this repository. Account fields were removed from the benchmark records (`subscriptionType` is `null`); token usage, timings and hashes are unchanged.
+The demo clip and its screenshots are in `docs/demo/` and `docs/images/`. Account fields were removed from the benchmark records (`subscriptionType` is `null`); token usage, timings and hashes are unchanged.
 
 ## Setup and run
 
 Requirements:
 - Docker with Compose; that is all you need to run the panel.
-- Deno 2.x, to generate an incident and run the Deno tests.
+- Deno 2.x, only to generate your own incidents and run the Deno tests.
 - Node 24 with npm, only to build or test the plugin outside Docker.
 
 ### 1. Start the stack
@@ -56,7 +75,7 @@ docker compose up -d --build
 
 The first build installs the plugin's npm packages and builds the panel inside the Grafana image (`stack/grafana/Dockerfile`), so no prebuilt `plugin/dist` is needed. It takes a few minutes.
 
-Open http://localhost:3000. Grafana runs with anonymous admin access on localhost only. The home dashboard is "Incident Lens · Tasks API", and the panel header shows **Incident Lens · Can Arda Yetiş**.
+Open http://localhost:3000. Grafana runs with anonymous admin access on localhost only. The home dashboard is "Incident Lens · browser AI and adaptive layout". It shows the panel at two widths, wide and narrow, with the browser model selected. The link **Single full-width panel** opens the original dashboard, "Incident Lens · Tasks API". The panel header shows **Incident Lens · Can Arda Yetiş**.
 
 | Service | Address | Role |
 |---|---|---|
@@ -68,9 +87,11 @@ Open http://localhost:3000. Grafana runs with anonymous admin access on localhos
 
 The Tasks API is a snapshot of the author's Assignment 5 (`demo-api/`, see `demo-api/SOURCE.md`). It exports no metrics, so a small proxy in front of it counts requests, errors and latency per route (`proxy/`).
 
-### 2. Generate an incident
+### 2. Wait for the sample incident, or generate your own
 
-A fresh stack has no traffic. From the project root:
+For its first hour the stack makes its own sample traffic (the `sample-traffic` service). `POST /api/tasks` returns HTTP 500 for one minute in every five. About 6 minutes after the first start, the home dashboard (last 5 minutes) shows the breach, and you can go straight to step 3.2. To run the sample again: `docker compose restart sample-traffic`.
+
+For a single controlled incident with recorded fault times, stop the sample first (`cd stack && docker compose stop sample-traffic`). Then, from the project root:
 
 ```bash
 deno run -A scripts/demo-post-failure.ts 180 120 60
@@ -87,19 +108,19 @@ The benchmark scenarios use `deno run -A scripts/scenario.ts <error-spike|traffi
 
 ### 3. Investigate
 
-1. Set an **absolute** time range that lies inside the run's traffic. Take the fault times from the run record `runs/<run-id>.json`: `window` is the traffic period, and `expected.onset` / `expected.resolved` are the fault. For the command above, use 2 minutes before the onset to 1 minute after the resolution.
+1. For your own incident, set an **absolute** time range that lies inside the run's traffic. Take the fault times from the run record `runs/<run-id>.json`: `window` is the traffic period, and `expected.onset` / `expected.resolved` are the fault. For the command above, use 2 minutes before the onset to 1 minute after the resolution.
    - On a fresh stack, a range that starts before the traffic shows "partial" metrics and a "Not tested" notice instead of a breach. The panel does not judge a window it cannot fully see.
    - "No baseline" on the cards only means the stack was idle before the run; the breach is still flagged.
 2. The dashboard opens on `POST /api/tasks` (the panel's default-endpoint option). Pick another endpoint in the selector or in the endpoint table, which marks every breach.
-3. Click **Investigate (mock)**. The result is labelled "MOCK provider · estimated tokens" and lists the accepted finding with its cited evidence.
+3. For a quick run without a model, choose **Mock** and click **Investigate (mock)**. The result is labelled "MOCK provider · estimated tokens" and lists the accepted finding with its cited evidence.
 4. Click **Show on chart** to highlight the finding's interval, or **Zoom** to set the dashboard to it.
 5. **Browser model (live inference in the tab):** use a recent Chrome or Edge on a machine with a WebGPU GPU that supports `shader-f16` (Apple Silicon works).
-   - Choose **Browser model** and click **Load model**. The first load downloads about 2 GB from Hugging Face; later loads come from the browser cache in about 2 s.
+   - **Browser model** is already selected on the home dashboard. Click **Load model**; both panels share the loaded model. The first load downloads about 2 GB from Hugging Face; later loads come from the browser cache in about 2 s.
    - Pick an evidence method (**selected**, **summary** or **raw**) and click **Investigate (browser)**. The result shows the model, the runtime token counts and the prefill and decode speeds; **Download result (JSON)** saves the record.
    - An unsupported browser or GPU, a failed load and an inference error are shown in the panel; Mock stays available.
    - Raw evidence over the 6-minute window is about 13,000 prompt tokens, about 3 minutes on an M4. On a 16 GB machine, close other heavy apps first (see [Limitations](#limitations)).
    - Evidence that would not fit the model's context (more than 14,848 prompt tokens, estimated before the model runs) is refused with a message. This applies, for example, to raw evidence over an hour. Choose selected or summary evidence, or a shorter range.
-6. **Compact layout:** Edit the dashboard and drag the panel's corner to make it narrower than 640 px. Discard the change afterwards.
+6. **Compact layout:** the narrow panel on the home dashboard already shows it. To see a panel switch, open http://localhost:3000/d/incident-lens-home (Grafana's home page itself has no Edit button), press **Edit** and drag its corner past 640 px. Discard the change afterwards.
 
 To stop the stack: `cd stack && docker compose down`.
 
@@ -208,11 +229,11 @@ Each claim links to its evidence and to the steps a grader can follow to check i
 | Rubric item | Claim | Evidence | How to verify |
 |---|---|---|---|
 | Plugin builds, loads, shows the name (90%) | Builds with the create-plugin toolchain and loads in Grafana 13.2.4; the header shows "Can Arda Yetiş" | `plugin/`, `plugin/src/student.ts` | `cd plugin && npm ci && npm run build`, or `cd stack && docker compose up -d --build`. Then `docker compose logs grafana \| grep "Plugin registered"` and open http://localhost:3000. |
-| README and 1–2 minute demo (10%) | This README; a captioned demo of live in-browser inference and the compact layout (1.3), plus the earlier MOCK demo | The videos are submitted with the course submission, not stored here | Play the 1.3 video: the model loads and answers in the Grafana tab, the network note shows 0 ai-proxy requests, and the panel is resized to its compact layout. |
+| README and 1–2 minute demo (10%) | This README; a captioned real-time demo of in-browser inference in both layouts | [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4) | Play the clip: the model loads and answers in the Grafana tab, the note shows 0 ai-proxy requests, and the panel is resized to its compact layout. |
 | Panel operations (bonus 1–15) | Endpoint picker and table selection, window-vs-baseline cards, three comparison charts with thresholds, drag-to-zoom, Show on chart highlight, Zoom to finding, panel options, explicit no-data, sparse and baseline states; a compact layout from the panel's own size with a single chart and metric switcher (1.3) | `plugin/src/components/`, `plugin/src/analysis/` | Generate an incident (Setup step 2), then click a table row, drag across a chart, click Investigate, Show on chart and Zoom. |
 | AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence and checks every number, endpoint, metric and time range in a finding against it. It does not check whether a stated breach is real. Accepted findings are linked to the chart. Since 1.3 a real model runs in the Grafana browser tab (WebGPU); it was evaluated through that path on four scenarios × three methods. The server provider keeps its credential in the ai-proxy. | `plugin/src/evidence/` (`browser.ts`, `select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) | Setup step 3.5: choose Browser model, Load model, Investigate (browser), Show on chart. `npx jest src/evidence` runs the validation and browser-provider tests. |
 | Qualitative bonus (originality, research value) | Two measured token-budget experiments with three evidence methods and four controlled incidents, pinned expected results and an automatic scorer, failures included: Claude Code in the terminal, and a browser model through the Grafana panel | [RESULTS.md](docs/RESULTS.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md), [EVALUATION.md](docs/EVALUATION.md), `bench/`, `eval/`, `fixtures/`, `runs/bench/`, `runs/browser-eval/` | Rescore any run with `eval/score.ts` (commands above and in RESULTS-BROWSER.md). The totals match the tables. |
-| Tests (bonus 1) | 226 Jest tests for the plugin, including the browser provider and its size limit, browser mode in the panel and both layouts; Deno tests for the proxy and scripts (11), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/proxy_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
+| Tests (bonus 1) | 228 Jest tests for the plugin, including the browser provider, its size limit and its shared queue, browser mode in the panel and both layouts; Deno tests for the proxy and scripts (11), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/proxy_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
 | Data source usage and operations | Prometheus queries per route: request rate, 5xx rate and p95 from histogram buckets, plus the preceding window via `offset $__range`. The metrics come from a custom exporter in the proxy. | `stack/grafana/dashboards/incident-lens.json`, `proxy/metrics.ts`, [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Open the panel's queries (Edit), or http://localhost:9091/metrics. |
 | Code quality and documentation | TypeScript with typecheck and ESLint clean; contracts and decisions documented; changelog per release | `docs/`, [CHANGELOG](plugin/CHANGELOG.md) | `cd plugin && npm run typecheck && npm run lint` |
 | Public GitHub repository (bonus 1) | This repository | https://github.com/canardayetis-wq/incident-lens | Open the link without signing in. |

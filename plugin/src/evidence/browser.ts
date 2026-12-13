@@ -200,6 +200,14 @@ export function resetBrowserModel() {
   progressListener = null;
 }
 
+/** Panels on one page share the engine, so calls run one after another: a second one must not reset a running chat. */
+let queue: Promise<unknown> = Promise.resolve();
+function inTurn<T>(job: () => Promise<T>): Promise<T> {
+  const next = queue.then(job);
+  queue = next.catch(() => undefined);
+  return next;
+}
+
 /** One call to the in-browser model: a fresh chat, the shared instructions, grammar-constrained JSON output. */
 export function browserCall(
   engine: BrowserEngine,
@@ -212,20 +220,23 @@ export function browserCall(
     if (tooLarge) {
       throw new ProxyCallError(tooLarge, null, null, false);
     }
-    await engine.resetChat();
-    const t0 = now();
+    let t0 = now();
     let res: Awaited<ReturnType<BrowserEngine['chat']['completions']['create']>>;
     try {
-      res = await engine.chat.completions.create({
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: userMessage(req) },
-        ],
-        temperature: BROWSER_SETTINGS.temperature,
-        top_p: BROWSER_SETTINGS.top_p,
-        seed: BROWSER_SETTINGS.seed,
-        max_tokens: BROWSER_SETTINGS.max_tokens,
-        response_format: { type: 'json_object', schema: ANSWER_JSON_SCHEMA },
+      res = await inTurn(async () => {
+        await engine.resetChat();
+        t0 = now(); // inference time only, without the wait for another panel's call
+        return engine.chat.completions.create({
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: userMessage(req) },
+          ],
+          temperature: BROWSER_SETTINGS.temperature,
+          top_p: BROWSER_SETTINGS.top_p,
+          seed: BROWSER_SETTINGS.seed,
+          max_tokens: BROWSER_SETTINGS.max_tokens,
+          response_format: { type: 'json_object', schema: ANSWER_JSON_SCHEMA },
+        });
       });
     } catch (e) {
       throw new ProxyCallError(

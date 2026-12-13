@@ -225,6 +225,40 @@ describe('regression 1.3.2: browser provider prompt-size limit', () => {
   });
 });
 
+describe('browser provider: two panels on one page', () => {
+  it('runs calls one after another, so a second call never resets a running chat', async () => {
+    const log: string[] = [];
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const { e, create, resetChat } = engine(JSON.stringify(answer));
+    const reply = create.getMockImplementation()!;
+    resetChat.mockImplementation(async () => void log.push('reset'));
+    create.mockImplementation(async () => {
+      log.push('start');
+      await gate;
+      log.push('end');
+      return reply();
+    });
+    const call = browserCall(e, BROWSER_MODEL, now);
+    const req = { mode: 'browser' as const, arm: 'selected' as const, evidence: 'E1 x' };
+    const both = Promise.all([call(req), call(req)]);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(log).toEqual(['reset', 'start']);
+    release();
+    await both;
+    expect(log).toEqual(['reset', 'start', 'end', 'reset', 'start', 'end']);
+  });
+
+  it('a failed call does not block the next one', async () => {
+    const { e, create } = engine(JSON.stringify(answer));
+    create.mockImplementationOnce(async () => Promise.reject(new Error('device lost')));
+    const call = browserCall(e, BROWSER_MODEL, now);
+    const req = { mode: 'browser' as const, arm: 'selected' as const, evidence: 'E1 x' };
+    await expect(call(req)).rejects.toThrow(/device lost/);
+    await expect(call(req)).resolves.toMatchObject({ provider: 'webllm' });
+  });
+});
+
 describe('browser provider: prefill step', () => {
   const eng = (size?: number) => ({ loadedModelIdToPipeline: new Map([[BROWSER_MODEL, { prefillChunkSize: size }]]) });
 

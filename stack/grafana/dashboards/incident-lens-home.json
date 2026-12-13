@@ -1,0 +1,201 @@
+{
+  "uid": "incident-lens-home",
+  "title": "Incident Lens · browser AI and adaptive layout",
+  "tags": [
+    "mis233"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "refresh": "30s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "links": [
+    {
+      "type": "link",
+      "title": "Single full-width panel",
+      "url": "/d/incident-lens",
+      "keepTime": true,
+      "icon": "dashboard",
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "id": 10,
+      "type": "text",
+      "title": "What changed after the feedback",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "- **AI in this browser tab:** click **Load model** (about 2 GB, first time only), then **Investigate (browser)**. No server, no API key. No WebGPU? Choose **Mock**.\n- **Layout follows the panel's own size:** the same plugin is below at two widths. To see it switch at 640 px, open [the editable copy](/d/incident-lens-home), press **Edit** and drag a panel's corner.\n- **Sample data:** for its first hour the stack makes its own traffic, with a one-minute failure on POST /api/tasks every five minutes. After a fresh start, wait about 6 minutes."
+      }
+    },
+    {
+      "id": 1,
+      "type": "canardayetis-incidentlens-panel",
+      "title": "Incident Lens",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 16,
+        "h": 22
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "req",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m])))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "req_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m] offset $__range)))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ],
+      "options": {
+        "endpoint": "POST /api/tasks",
+        "errorRatioThreshold": 0.05,
+        "p95ThresholdMs": 500,
+        "trafficChangeThreshold": 1.0,
+        "minPoints": 4,
+        "aiMode": "browser",
+        "aiArm": "selected"
+      }
+    },
+    {
+      "id": 2,
+      "type": "canardayetis-incidentlens-panel",
+      "title": "Incident Lens · narrow panel",
+      "gridPos": {
+        "x": 16,
+        "y": 5,
+        "w": 8,
+        "h": 22
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "req",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m]))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m])))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "req_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_requests_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "err_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (method, route) (rate(tasks_http_errors_total[1m] offset $__range))",
+          "legendFormat": "{{method}} {{route}}"
+        },
+        {
+          "refId": "p95_prev",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(tasks_http_request_duration_seconds_bucket[1m] offset $__range)))",
+          "legendFormat": "{{method}} {{route}}"
+        }
+      ],
+      "options": {
+        "endpoint": "POST /api/tasks",
+        "errorRatioThreshold": 0.05,
+        "p95ThresholdMs": 500,
+        "trafficChangeThreshold": 1.0,
+        "minPoints": 4,
+        "aiMode": "browser",
+        "aiArm": "selected"
+      }
+    }
+  ]
+}

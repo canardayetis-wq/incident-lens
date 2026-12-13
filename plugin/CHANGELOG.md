@@ -2,6 +2,13 @@
 
 Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version`) whenever a changed bundle is released. Grafana loads the panel as `module.js?_cache=<version>`, so an unchanged version lets browsers keep the old bundle.
 
+## 1.3.3 (13 December 2026)
+
+Makes the 1.3 features visible as soon as Grafana opens. Prompts, model settings, evidence and validation are unchanged, so the browser evaluation still applies.
+- New home dashboard `incident-lens-home`: the same panel twice, in its wide and compact layouts, with the browser model as the starting provider. The original single-panel dashboard `incident-lens` is unchanged and linked from it.
+- The stack makes its own sample incident for the first hour (`sample-traffic` service, outside the plugin), so a fresh start no longer shows "No data".
+- Several panels on one page share the loaded model. Their calls now run one after another; before, a second call could reset the first one's chat. A panel also shows the model as ready when another panel loaded it.
+
 ## 1.3.2 (9 December 2026)
 
 Fixes from a code and evidence review of 1.3.1. Inference, prompts, settings and validation are unchanged; the browser evaluation's evidence and results still apply.
