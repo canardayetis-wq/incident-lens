@@ -42,6 +42,8 @@ curl "http://localhost:3000/api/datasources/proxy/uid/tasks-events/api/v1/health
 | `/requests` | `matched` (count before the limit) and `rows` |
 | `/stream` | the WebSocket |
 
+Every REST answer also carries `epoch` (an id of this history, new after a proxy restart), `since` (the history is complete from this time on; it moves forward when old events are evicted) and `now`.
+
 | Parameter | Used by | Values | Default |
 |---|---|---|---|
 | `from`, `to` | series, requests | ms; `from` included, `to` excluded | required |

@@ -11,6 +11,8 @@
 | `plugin/src/datasource/`, `plugin/src/live-panel/` | Data source plugin "Tasks API Events" and the second panel plugin "Live Requests" (1.4.0), built with the main plugin. |
 | `plugin/` | Grafana panel plugin `canardayetis-incidentlens-panel` ("Incident Lens"). Since 1.3.0 it can also run a small model in the browser on WebGPU (`src/evidence/browser.ts`, WebLLM as an on-demand chunk); that path uses no server. |
 | `ai-proxy/` | Deno service, the only component holding a model credential. Fixed system prompt and output schema, mock and live modes, call log `runs/ai-calls.jsonl`. Contract: [EVIDENCE.md](EVIDENCE.md). |
+| `superset-plugin/` | Superset chart plugin "Incident Lens" (1.5): error-ratio incidents per endpoint from a SQL dataset, cross-filter, compact layout. Tested with Jest inside a Superset checkout and with Deno (`test/analysis_test.ts`). |
+| `superset/` | Optional Compose profile `superset`: Superset 6.1.0 image with the plugin built into its frontend (`Dockerfile`, `install-plugin.mjs`), the loader that copies the request history into SQLite, and provisioning of the dataset, charts and dashboard. See [superset/README.md](../superset/README.md). |
 | `scripts/browser-eval/` | Browser-model evaluation (`run.cjs`), layout check (`layout.cjs`) and 1.3.2 fixes check (`fixes-check.cjs`): Playwright drives the real Grafana panel in Chrome, results in `runs/browser-eval/`. |
 | `bench/` | Stage 4 benchmark runner: Grafana snapshot, three arms through the panel's evidence code, one isolated `claude -p` call per model request, results in `runs/bench/`. Imports `plugin/src/evidence/` with a small `@grafana/data` shim. Tested with a stub CLI. |
 | `scripts/` | Repeatable demo scenarios that write run records to `runs/`. |
@@ -22,7 +24,7 @@ Versions: Grafana 13.2.4 (matches the plugin's `@grafana/*` 13.2.4 SDK and `graf
 
 ## Ports (host)
 
-Grafana `3000` · proxy (API traffic) `8080` · proxy admin (`/metrics`, `/__chaos`) `9091` · Prometheus `9090` · ai-proxy `8787` (CORS only for `http://localhost:3000`). The Tasks API and the events API (`proxy:9092`) are reachable only inside Compose; Grafana's data source proxy serves the events API to the browser.
+Grafana `3000` · proxy (API traffic) `8080` · proxy admin (`/metrics`, `/__chaos`) `9091` · Prometheus `9090` · ai-proxy `8787` (CORS only for `http://localhost:3000`) · Superset `8088` (profile `superset` only). The Tasks API and the events API (`proxy:9092`) are reachable only inside Compose; Grafana's data source proxy serves the events API to the browser.
 
 ## Metrics (from the proxy)
 

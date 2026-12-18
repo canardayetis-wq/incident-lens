@@ -124,6 +124,8 @@ Deno.test("REST: JSON answers, and 400, 404, 405 and 426 for bad calls", async (
     return [res.status, await res.json()] as const;
   };
   assertEquals((await call("/health"))[1].events, 1);
+  assertEquals((await call("/health"))[1].epoch, store.epoch);
+  assertEquals((await call(`/requests?from=${T0}&to=${T0 + 10}`))[1].epoch, store.epoch);
   assertEquals((await call("/endpoints"))[1].endpoints, [{ method: "GET", route: "/api/tasks", count: 1 }]);
   assertEquals((await call(`/requests?from=${T0}&to=${T0 + 10}`))[1].rows[0].route, "/api/tasks");
   assertEquals(await call("/series?from=1&to=2&metric=no").then(([s, b]) => [s, b.field]), [400, "metric"]);

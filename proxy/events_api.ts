@@ -142,7 +142,8 @@ export function eventsHandler(store: EventStore, { maxClients = MAX_CLIENTS } = 
     const known = ["/api/v1/health", "/api/v1/endpoints", "/api/v1/series", "/api/v1/requests", "/api/v1/stream"];
     if (!known.includes(pathname)) return json({ error: "not found" }, 404);
     if (req.method !== "GET") return json({ error: "method not allowed" }, 405, { allow: "GET" });
-    const history = () => ({ since: store.since, now: store.now() });
+    // `epoch` names this history; it changes only when the proxy restarts. `since` moves on eviction.
+    const history = () => ({ epoch: store.epoch, since: store.since, now: store.now() });
     try {
       switch (pathname) {
         case "/api/v1/health":

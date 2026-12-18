@@ -2,7 +2,20 @@
 
 MIS 233 Final Project · Can Arda Yetiş
 
-## New in this version (1.4.0, 13 December)
+## New in this version (1.5, 18 December): Superset
+
+| New | What you see | Where to check it |
+|---|---|---|
+| **Superset chart plugin** | "Incident Lens" for Superset 6.1.0, built into Superset's frontend. It finds intervals where an endpoint's error ratio is above a threshold and lists them with request and error counts and a timeline per endpoint. It shows the author's name. Clicking an endpoint cross-filters the dashboard. | http://localhost:8088/superset/dashboard/incident-lens/ (login `admin` / `admin`), [superset-plugin/README.md](superset-plugin/README.md) |
+| **Same traffic as Grafana** | A loader copies the proxy's request history into a table that Superset queries | [superset/README.md](superset/README.md) |
+
+![Incident Lens chart in Superset](docs/images/superset-dashboard.png)
+
+**Demo (50 s):** [docs/demo/incident-lens-superset-demo.mp4](docs/demo/incident-lens-superset-demo.mp4) shows the dashboard, the cross-filter, the chart editor and a threshold change in real time.
+
+**Run it:** the main stack first (below), then `cd stack && docker compose --profile superset up -d --build`. The first Superset build takes about 15–25 minutes, because it builds Superset's frontend with the plugin. The Grafana plugins (1.4.0) are unchanged.
+
+## Version 1.4.0 (13 December)
 
 | New | What you see | Where to check it |
 |---|---|---|
@@ -56,9 +69,11 @@ The research question is whether incident-specific evidence needs fewer model to
 | Plugin source, `plugin.json`, build scripts | `plugin/` (`src/plugin.json`, `package.json` scripts, `.config/` webpack and Jest setup) |
 | Browser model evaluation (separate experiment) | [docs/RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md); run records in `runs/browser-eval/` |
 | Browser evaluation, layout and fixes checks | `scripts/browser-eval/` |
+| **Demo clip, Superset** (chart plugin, cross-filter, chart editor) | [docs/demo/incident-lens-superset-demo.mp4](docs/demo/incident-lens-superset-demo.mp4) |
 | **Demo clip, 1.4.0** (live data, browser AI, data source) | [docs/demo/incident-lens-demo-1.4.0.mp4](docs/demo/incident-lens-demo-1.4.0.mp4) |
 | Demo clip, 1.3.3 (browser AI in both layouts, resize) | [docs/demo/incident-lens-demo-1.3.3.mp4](docs/demo/incident-lens-demo-1.3.3.mp4) |
 | Data source, WebSocket stream and second panel | [docs/DATASOURCE.md](docs/DATASOURCE.md); live check in `scripts/live-check/`, [last result](docs/screenshots/live-check.json) |
+| **Superset chart plugin** and its setup | `superset-plugin/` (plugin, tests, [README](superset-plugin/README.md)), `superset/` (image, loader, provisioning, [README](superset/README.md)); [dashboard](docs/images/superset-dashboard.png), [cross-filter](docs/images/superset-cross-filter.png), [compact](docs/images/superset-compact.png), [chart editor](docs/images/superset-explore.png), [rule controls](docs/images/superset-explore-rule.png), [check result](docs/screenshots/superset-check.json) |
 | Local stack (Grafana, Prometheus, Tasks API, proxies) | `stack/`, `demo-api/`, `proxy/`, `ai-proxy/` |
 | Incident scripts | `scripts/` |
 | Benchmark runner, scorer, expected results | `bench/`, `eval/`, `fixtures/` |
@@ -139,7 +154,16 @@ The benchmark scenarios use `deno run -A scripts/scenario.ts <error-spike|traffi
 4. To see the recovery, run `docker compose pause proxy` in `stack/`. Within about 15 s the panel says RECONNECTING. After `docker compose unpause proxy` it continues where it stopped.
 5. To query it yourself, open **Explore** and choose "Tasks API Events". The settings page has **Save & test**.
 
-To stop the stack: `cd stack && docker compose down`.
+### 5. Superset (optional)
+
+1. With the main stack running, in `stack/`: `docker compose --profile superset up -d --build`. The first build takes about 15–25 minutes, and Docker needs about 8 GB of memory for it. It builds Superset 6.1.0's frontend with the plugin (`superset/Dockerfile`).
+2. Open http://localhost:8088/superset/dashboard/incident-lens/ and sign in as `admin` / `admin` (local development defaults).
+3. The Incident Lens chart lists the sample incidents of the last 30 minutes. Click an endpoint to filter the bar chart and the table of failed requests; click it again to clear the filter.
+4. To see the controls, open the chart's menu → **Edit chart**. The query controls are on the **Data** tab. **Error ratio threshold** and **Minimum requests per bucket** are on the **Customize** tab and redraw without a new query.
+
+Details: [superset/README.md](superset/README.md) and [superset-plugin/README.md](superset-plugin/README.md).
+
+To stop the stack: `cd stack && docker compose --profile superset down` (or `docker compose down` without Superset).
 
 ## Panel features
 
@@ -252,7 +276,7 @@ Each claim links to its evidence and to the steps a grader can follow to check i
 | Panel operations (bonus 1–15) | Endpoint picker and table selection, window-vs-baseline cards, three comparison charts with thresholds, drag-to-zoom, Show on chart highlight, Zoom to finding, panel options, explicit no-data, sparse and baseline states; a compact layout from the panel's own size with a single chart and metric switcher (1.3) | `plugin/src/components/`, `plugin/src/analysis/` | Generate an incident (Setup step 2), then click a table row, drag across a chart, click Investigate, Show on chart and Zoom. |
 | AI using Grafana data (bonus 1–10) | The panel turns its Grafana frames into cited evidence and checks every number, endpoint, metric and time range in a finding against it. It does not check whether a stated breach is real. Accepted findings are linked to the chart. Since 1.3 a real model runs in the Grafana browser tab (WebGPU); it was evaluated through that path on four scenarios × three methods. The server provider keeps its credential in the ai-proxy. | `plugin/src/evidence/` (`browser.ts`, `select.ts`, `validate.ts`, `followUp.ts`, `investigate.ts`), `ai-proxy/`, [EVIDENCE.md](docs/EVIDENCE.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md) | Setup step 3.5: choose Browser model, Load model, Investigate (browser), Show on chart. `cd plugin && npx jest src/evidence` runs the validation and browser-provider tests. |
 | Qualitative bonus (originality, research value) | Two measured token-budget experiments with three evidence methods and four controlled incidents, pinned expected results and an automatic scorer, failures included: Claude Code in the terminal, and a browser model through the Grafana panel | [RESULTS.md](docs/RESULTS.md), [RESULTS-BROWSER.md](docs/RESULTS-BROWSER.md), [EVALUATION.md](docs/EVALUATION.md), `bench/`, `eval/`, `fixtures/`, `runs/bench/`, `runs/browser-eval/` | Rescore any run with `eval/score.ts` (commands above and in RESULTS-BROWSER.md). The totals match the tables. |
-| Tests (bonus 1) | 276 Jest tests for the three plugins, including the browser provider, its size limit and its shared queue, browser mode in the panel and both layouts, the data source, the WebSocket client and the live panel; Deno tests for the proxy and scripts (26, with a real WebSocket server), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2) | `plugin/src/**/*.test.ts*`, `proxy/*_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts` | Run the commands under [Develop and test](#develop-and-test). |
+| Tests (bonus 1) | 276 Jest tests for the three Grafana plugins, including the browser provider, its size limit and its shared queue, browser mode in the panel and both layouts, the data source, the WebSocket client and the live panel; Deno tests for the proxy and scripts (26, with a real WebSocket server), ai-proxy (8), benchmark runner (29, including the check that the browser copy of the prompt and schema is identical) and scorer (2). For the Superset chart: 15 Jest tests run inside a Superset 6.1.0 checkout after a type check against its sources, 12 Deno tests of its analysis, and 11 Python tests of the loader | `plugin/src/**/*.test.ts*`, `proxy/*_test.ts`, `scripts/*_test.ts`, `ai-proxy/handler_test.ts`, `bench/runner_test.ts`, `eval/score_test.ts`, `superset-plugin/test/`, `superset/test_loader.py` | Run the commands under [Develop and test](#develop-and-test). |
 | Data source usage and operations | Prometheus queries per route: request rate, 5xx rate and p95 from histogram buckets, plus the preceding window via `offset $__range`. The metrics come from a custom exporter in the proxy. | `stack/grafana/dashboards/incident-lens.json`, `proxy/metrics.ts`, [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Open the panel's queries (Edit), or http://localhost:9091/metrics. |
 | Custom data source (bonus 5) and its operations | "Tasks API Events" builds and loads in Grafana. It queries a real REST API with many parameters (range, step, metric, grouping, method, route, status, duration, limit, order), returns time series and tables, supports dashboard variables, and explains every failure | `plugin/src/datasource/`, `proxy/events.ts`, `proxy/events_api.ts`, [DATASOURCE.md](docs/DATASOURCE.md), [settings](docs/images/datasource-config.png) | Setup step 4: open the Live Requests dashboard, edit a chart to see the query editor, then run Save & test on the data source's settings page. |
 | WebSocket live data (bonus 5) | The live panel receives each request over a WebSocket through Grafana, notices a dead connection, reconnects and resumes after the last request. If requests were lost all the same, the panel says which part of its window is missing | `plugin/src/datasource/stream.ts`, `proxy/events_api.ts`, [live check](docs/screenshots/live-check.json) | Setup steps 4.1, 4.3 and 4.4, or `node scripts/live-check/check.cjs`. |
@@ -260,7 +284,7 @@ Each claim links to its evidence and to the steps a grader can follow to check i
 | Code quality and documentation | TypeScript with typecheck and ESLint clean; contracts and decisions documented; changelog per release | `docs/`, [CHANGELOG](plugin/CHANGELOG.md) | `cd plugin && npm run typecheck && npm run lint` |
 | Public GitHub repository (bonus 1) | This repository | https://github.com/canardayetis-wq/incident-lens | Open the link without signing in. |
 | YouTube demo (bonus 1) | Not claimed | – | – |
-| Not claimed | Superset | – | – |
+| Superset (bonus 5) | A chart plugin for Superset 6.1.0, registered and built into Superset's frontend the documented way. It shows the author's name, reads a real dataset (the Tasks API requests), has its own controls (time column and grain, endpoint, request and error metrics, threshold, minimum requests), finds incident intervals, cross-filters the dashboard and has a compact layout | `superset-plugin/`, `superset/` (Dockerfile, `install-plugin.mjs`, loader, provisioning), [dashboard](docs/images/superset-dashboard.png), [cross-filter](docs/images/superset-cross-filter.png), [chart editor](docs/images/superset-explore.png), [check](docs/screenshots/superset-check.json), [demo](docs/demo/incident-lens-superset-demo.mp4) | `cd stack && docker compose --profile superset up -d --build`, open http://localhost:8088/superset/dashboard/incident-lens/ as `admin` / `admin`, click an endpoint. Or `node scripts/superset-check/check.cjs`. |
 
 ## Develop and test
 
@@ -306,6 +330,26 @@ Check of the 1.3.2 fixes (size limit, inference, notice); writes `docs/screensho
 node scripts/browser-eval/fixes-check.cjs
 ```
 
+Superset plugin and loader (the Jest tests run inside a Superset 6.1.0 frontend checkout, in Docker):
+
+```bash
+deno test superset-plugin/test/analysis_test.ts
+```
+
+```bash
+python3 -m unittest superset/test_loader.py
+```
+
+```bash
+cd stack && docker build --target plugin-test --build-context plugin=../superset-plugin ../superset
+```
+
+Check of the Superset dashboard. It needs the stack with the `superset` profile and the sample traffic running, plus Google Chrome, Node and `npm ci` in `plugin/`. For 40 s it makes `GET /api/tasks` fail half the time, then restores the fault rules. It writes `docs/screenshots/superset-*`:
+
+```bash
+node scripts/superset-check/check.cjs
+```
+
 `test:ci` uses `--forceExit`, because Jest otherwise hangs on a React scheduler handle under Node 24.
 
 To release a changed panel:
@@ -324,3 +368,4 @@ Grafana loads `module.js?_cache=<version>`, so without a bump, browsers keep the
 - The validator is deliberately strict. It rejected correct previous-window values in db-slowdown and an ambiguous number list in one summary answer.
 - The request history of the data source is in memory. It starts with the proxy and is lost when the proxy stops.
 - Grafana runs with anonymous admin access for local use only. Anyone who can open it on this machine can also change its data sources.
+- Superset uses SQLite for its metadata and for the request table, and a development login. It suits one local user, not a shared server.

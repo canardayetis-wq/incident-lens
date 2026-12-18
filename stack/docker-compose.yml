@@ -86,6 +86,50 @@ services:
       - "127.0.0.1:3000:3000"
     depends_on: [prometheus]
 
+  superset:
+    # Optional (docker compose --profile superset up -d): Superset 6.1.0 with the Incident Lens
+    # chart plugin from ../superset-plugin built into its frontend (superset/Dockerfile).
+    # Local use only; the admin login and key are development defaults (superset/README.md).
+    profiles: ["superset"]
+    build:
+      context: ../superset
+      additional_contexts:
+        plugin: ../superset-plugin
+    image: mis233-incident-lens-superset:6.1.0
+    command: ["sh", "-c", "/app/incident-lens/init.sh && exec /app/docker/entrypoints/run-server.sh"]
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-incident-lens-local-dev-key}
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+      TASKS_DB: /app/superset_home/data/tasks.db
+    volumes:
+      - superset-home:/app/superset_home
+    ports:
+      - "127.0.0.1:8088:8088"
+    depends_on: [proxy]
+
+  superset-loader:
+    # Copies the proxy's request history into the SQLite table that Superset reads (superset/loader.py).
+    profiles: ["superset"]
+    image: mis233-incident-lens-superset:6.1.0
+    command: ["python", "/app/incident-lens/loader.py"]
+    environment:
+      EVENTS_URL: http://proxy:9092
+      TASKS_DB: /app/superset_home/data/tasks.db
+    volumes:
+      - superset-home:/app/superset_home
+    # Superset is healthy only after init.sh has created the table and provisioned the dashboard,
+    # so the two never initialise the SQLite file at the same time.
+    depends_on:
+      proxy:
+        condition: service_started
+      superset:
+        condition: service_healthy
+    # The image's health check asks the web server, which this container does not run.
+    healthcheck:
+      disable: true
+
 volumes:
   tasks-data:
   ai-proxy-deno:
+  superset-home:
